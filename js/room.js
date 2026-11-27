@@ -1563,6 +1563,8 @@ on('room-btn-deco', 'click', () => { renderSwatches(); renderThemes(); openOv('r
 on('room-info-btn', 'click', openInfo);
 on('rm-full-btn', 'click', enterImmersive);
 on('rm-full-exit', 'click', exitImmersive);
+window.addEventListener('resize', syncImmersiveOrientation);
+window.addEventListener('orientationchange', () => setTimeout(syncImmersiveOrientation, 250));
 document.addEventListener('fullscreenchange', () => {
 if (immersive && wantNativeFs && !document.fullscreenElement) exitImmersive();
 });
@@ -1822,6 +1824,11 @@ return rnd(pool);
 }
 let immersive = false;
 let wantNativeFs = false;
+function syncImmersiveOrientation() {
+const scene = $('room-scene');
+if (!scene) return;
+scene.classList.toggle('rm-portrait-rot', immersive && window.innerHeight > window.innerWidth);
+}
 function enterImmersive() {
 const scene = $('room-scene');
 if (!scene || immersive) return;
@@ -1832,6 +1839,7 @@ if (exitBtn) exitBtn.hidden = false;
 if (state.view !== 'flat') { state.view = 'flat'; }
 state.selected = null;
 renderRoom();
+syncImmersiveOrientation();
 if (scene.requestFullscreen) {
 wantNativeFs = true;
 const p = scene.requestFullscreen({ navigationUI: 'hide' });
@@ -1853,6 +1861,7 @@ const scene = $('room-scene');
 if (scene) scene.classList.remove('rm-immersive');
 const exitBtn = $('rm-full-exit');
 if (exitBtn) exitBtn.hidden = true;
+syncImmersiveOrientation();
 try { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen(); } catch (e) {}
 try { if (window.screen && screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (e) {}
 renderRoom();

@@ -97,6 +97,17 @@
 }
 .rm-scene:fullscreen { background: linear-gradient(150deg, #f6ecee 0%, #efe9f3 45%, #e7efe9 100%); }
 
+/* 竖屏里进全屏：房间是横幅的，直接铺会缩成中间一小条（上下大片空白）。
+   把整间屋连按钮一起旋转 90°：宽=视口高、高=视口宽，旋转后正好铺满；
+   手机横过来时若系统跟着转，rm-portrait-rot 会被移除，两种路径都是正的。 */
+.rm-scene.rm-immersive.rm-portrait-rot {
+  inset: auto; top: 50%; left: 50%;
+  width: 100vh; width: 100dvh; height: 100vw;
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+.rm-scene.rm-immersive.rm-portrait-rot .rm-hint { white-space: normal; text-align: center; }
+
+
 
 .rm-badge {
   position: absolute; left: 8px; top: 8px;

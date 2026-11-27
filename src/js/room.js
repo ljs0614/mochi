@@ -1643,6 +1643,8 @@
     on('room-info-btn', 'click', openInfo);
     on('rm-full-btn', 'click', enterImmersive);
     on('rm-full-exit', 'click', exitImmersive);
+    window.addEventListener('resize', syncImmersiveOrientation);
+    window.addEventListener('orientationchange', () => setTimeout(syncImmersiveOrientation, 250));
     document.addEventListener('fullscreenchange', () => {
       // 用户用手势/系统键退出原生全屏时，同步退出沉浸层，避免卡在只剩一间屋的状态
       if (immersive && wantNativeFs && !document.fullscreenElement) exitImmersive();
@@ -1926,6 +1928,12 @@
   // iOS Safari / 老内核没有元素全屏时退回页内沉浸层，同样铺满整屏。
   let immersive = false;
   let wantNativeFs = false;
+  function syncImmersiveOrientation() {
+    const scene = $('room-scene');
+    if (!scene) return;
+    // 竖屏视口（系统没跟着转/锁横屏失败）时，整间屋旋转 90° 铺满，避免中间一小条
+    scene.classList.toggle('rm-portrait-rot', immersive && window.innerHeight > window.innerWidth);
+  }
   function enterImmersive() {
     const scene = $('room-scene');
     if (!scene || immersive) return;
@@ -1936,6 +1944,7 @@
     if (state.view !== 'flat') { state.view = 'flat'; }
     state.selected = null;
     renderRoom();
+    syncImmersiveOrientation();
     if (scene.requestFullscreen) {
       wantNativeFs = true;
       const p = scene.requestFullscreen({ navigationUI: 'hide' });
@@ -1957,6 +1966,7 @@
     if (scene) scene.classList.remove('rm-immersive');
     const exitBtn = $('rm-full-exit');
     if (exitBtn) exitBtn.hidden = true;
+    syncImmersiveOrientation();
     try { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen(); } catch (e) {}
     try { if (window.screen && screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (e) {}
     renderRoom();
