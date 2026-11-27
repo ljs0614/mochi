@@ -1,62 +1,67 @@
-/* ===== 聊天主题：微信风格 v2（精准复刻微信截图） =====
-   只在 [data-chat-style="wechat"] 下生效；与 data-theme 独立，
-   两者可任意组合（浅色+微信 / 深色+微信绿气泡）。默认主题、深色主题完全不受影响。
-   配色参考：微信聊天背景 #EDEDED、发消息气泡绿 #95EC69、收消息气泡白 #FFFFFF、
-   顶栏/输入栏灰 #F7F7F7。气泡 10px 圆角、无描边无阴影、CSS 三角形小尾巴、
-   头像圆角方形 10px、输入栏内部白色圆角框。 */
+/* ===== 聊天主题：微信风格 v3（手机微信经典聊天页） =====
+   仅作用于 [data-chat-style="wechat"]。保留站内消息类型、壁纸、长按菜单与全部功能，
+   只还原微信的布局、配色、图标和输入区状态。 */
 
-/* ---- 聊天页面整体 ---- */
+/* 微信主题专用的「＋」面板图片入口与语音图标，默认主题不显示。 */
+.wechat-more-only,
+#chat-mic-btn .wx-voice-ico { display:none !important; }
+[data-chat-style="wechat"] .wechat-more-only:not([hidden]) { display:flex !important; }
+
+/* ---- 页面与消息区 ---- */
 [data-chat-style="wechat"] #page-chat {
   --bg-b: #EDEDED;
   --cs-bar-rgb: 247, 247, 247;
+  --msg-av-radius: 4px;
   background: #EDEDED !important;
 }
-[data-chat-style="wechat"] .chat-body {
+[data-chat-style="wechat"] #page-chat > .chat-body {
   background: transparent !important;
-  padding: 10px 12px;
-  gap: 12px;
+  padding: 12px 12px 20px;
+  gap: 14px;
+}
+[data-chat-style="wechat"] #page-chat .msg:not(.msg-center):not(.msg-ask) {
+  align-items: flex-start;
+  gap: 10px;
+  width: auto;
+  max-width: calc(100% - 52px);
+  padding-top: 0;
 }
 
-/* ---- 聊天气泡公共：扁平、无阴影、无描边 ---- */
+/* ---- 气泡：16px 正文、5px 圆角、扁平小尾巴 ---- */
 [data-chat-style="wechat"] .msg-bubble {
-  padding: 9px 12px;
-  border-radius: 10px;
+  padding: 10px 12px;
+  border-radius: 5px;
   box-shadow: none !important;
   border: none !important;
-  font-size: 15px;
+  font-size: 16px;
+  font-weight: 400;
   line-height: 1.5;
   position: relative;
 }
-
-/* 对方发来的气泡（左侧）：纯白、无边框、深色字 */
 [data-chat-style="wechat"] .msg-in .msg-bubble {
   background: #FFFFFF !important;
   color: #111111 !important;
   border: none !important;
 }
-/* 对方气泡左侧白色小尾巴 */
 [data-chat-style="wechat"] .msg-in .msg-bubble::before {
   content: '';
   position: absolute;
-  top: 14px;
+  top: 13px;
   left: -5px;
   width: 0; height: 0;
   border-top: 5px solid transparent;
   border-bottom: 5px solid transparent;
   border-right: 5px solid #FFFFFF;
 }
-
-/* 自己发出的气泡（右侧）：微信绿、黑字 */
 [data-chat-style="wechat"] .msg-out .msg-bubble {
   background: #95EC69 !important;
   color: #000000 !important;
   border: none !important;
 }
-/* 自己气泡右侧绿色小尾巴 */
 [data-chat-style="wechat"] .msg-out .msg-bubble::before {
   content: '';
   position: absolute;
-  top: 14px;
+  top: 13px;
   right: -5px;
   width: 0; height: 0;
   border-top: 5px solid transparent;
@@ -64,78 +69,174 @@
   border-left: 5px solid #95EC69;
 }
 
-/* ---- 聊天顶栏：扁平灰 + 细分隔线 ---- */
-[data-chat-style="wechat"] .chat-head,
-[data-chat-style="wechat"] .page.full .chat-head {
-  background: #F7F7F7 !important;
-  border-bottom: 1px solid #E5E5E5 !important;
-  box-shadow: none !important;
-  padding: 10px 16px;
-}
-
-/* ---- 输入栏：扁平灰、无圆角、无边框 ---- */
-[data-chat-style="wechat"] .chat-input-row,
-[data-chat-style="wechat"] .page.full .chat-input-row {
-  background: #F7F7F7 !important;
-  border: none !important;
-  border-radius: 0 !important;
-  padding: 8px 10px;
-  box-shadow: none !important;
-  margin-top: 0 !important;
-  gap: 8px;
-}
-
-/* 输入框本体：白色圆角框 */
-[data-chat-style="wechat"] .chat-input-row .chat-input,
-[data-chat-style="wechat"] .chat-input-row [contenteditable="true"] {
-  background: #FFFFFF !important;
-  border-radius: 6px !important;
-  padding: 8px 12px;
-  border: none !important;
-  box-shadow: none !important;
-  color: #111111 !important;
-}
-
-/* ---- 发送按钮：极简方角 ---- */
-[data-chat-style="wechat"] .chat-send {
+/* ---- 顶栏：返回、居中昵称、更多；不显示联系人头像 ---- */
+[data-chat-style="wechat"] #page-chat > .chat-head {
+  height: calc(52px + var(--mochi-safe-top, env(safe-area-inset-top, 0px)));
+  min-height: calc(52px + var(--mochi-safe-top, env(safe-area-inset-top, 0px)));
+  padding: var(--mochi-safe-top, env(safe-area-inset-top, 0px)) 12px 0;
+  gap: 0;
   background: #F7F7F7;
-  color: #000000;
-  border: 1px solid #C6C6C6;
-  border-radius: 4px;
-  padding: 8px 16px;
-  font-weight: 500;
+  border-bottom: 0.5px solid #DCDCDC !important;
   box-shadow: none !important;
 }
-[data-chat-style="wechat"] .chat-send:active {
-  background: #E8E8E8;
-}
-
-/* ---- 加号等图标按钮：透明底、无框 ---- */
-[data-chat-style="wechat"] .chat-plus-btn,
-[data-chat-style="wechat"] .chat-input-row button:not(.chat-send) {
+[data-chat-style="wechat"] #page-chat .ch-back,
+[data-chat-style="wechat"] #page-chat .ch-settings {
+  width: 36px;
+  height: 52px;
+  padding: 0;
   background: transparent !important;
   border: none !important;
-  box-shadow: none !important;
-  color: #333333;
-}
-
-/* ---- 时间戳 ---- */
-[data-chat-style="wechat"] .msg-time { color: #999999; font-size: 10px; opacity: 1; }
-[data-chat-style="wechat"] .msg-date-sep { color: #999999; }
-[data-chat-style="wechat"] .msg-date-sep span {
-  background: #EDEDED;
-  color: #999999;
   border-radius: 0;
-  padding: 1px 6px;
-  font-size: 11px;
+  box-shadow: none !important;
+  color: #111111;
+}
+[data-chat-style="wechat"] #page-chat .ch-back { margin-left: -4px; }
+[data-chat-style="wechat"] #page-chat .ch-back svg { width:22px; height:22px; stroke:currentColor; stroke-width:2.1; }
+[data-chat-style="wechat"] #page-chat .ch-settings { width:40px; margin-left:auto; }
+[data-chat-style="wechat"] #page-chat .ch-settings svg { width:23px; height:23px; }
+[data-chat-style="wechat"] #page-chat .ch-back:active,
+[data-chat-style="wechat"] #page-chat .ch-settings:active { opacity:.45; }
+[data-chat-style="wechat"] #page-chat #chat-partner-av { display:none !important; }
+[data-chat-style="wechat"] #page-chat #chat-partner-name {
+  position: absolute;
+  left: 68px;
+  right: 68px;
+  top: var(--mochi-safe-top, env(safe-area-inset-top, 0px));
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: #111111;
 }
 
-/* ---- 头像：圆角方形 ---- */
-[data-chat-style="wechat"] .msg-av,
-[data-chat-style="wechat"] .msg-av img,
-[data-chat-style="wechat"] .msg-av svg {
-  border-radius: 10px !important;
+/* ---- 时间：仅保留微信式居中分隔，不显示每条消息的小时间 ---- */
+[data-chat-style="wechat"] #page-chat .msg-side .msg-time { display:none !important; }
+[data-chat-style="wechat"] #page-chat .msg-time-divider {
+  display: flex !important;
+  justify-content: center;
+  align-items: center;
+  min-height: 18px;
+  margin: 2px 0;
 }
+[data-chat-style="wechat"] #page-chat .msg-time-divider span,
+[data-chat-style="wechat"] #page-chat .msg-date-sep span {
+  padding: 0;
+  border-radius: 0;
+  background: transparent !important;
+  color: #9A9A9A !important;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  letter-spacing: 0;
+  opacity: 1;
+  white-space: nowrap;
+}
+
+/* ---- 头像：40px、4px 小圆角方形，与气泡顶对齐 ---- */
+[data-chat-style="wechat"] #page-chat .msg-av {
+  width: 40px;
+  height: 40px;
+  border-radius: 4px !important;
+}
+[data-chat-style="wechat"] #page-chat .msg-av img,
+[data-chat-style="wechat"] #page-chat .msg-av svg { border-radius:4px !important; }
+
+/* ---- 输入栏：语音 / 输入框 / 表情 / ＋，56px 通栏贴底 ---- */
+[data-chat-style="wechat"] #page-chat > .chat-input-row {
+  min-height: calc(56px + var(--mochi-safe-bottom, env(safe-area-inset-bottom, 0px)));
+  align-items: flex-end;
+  gap: 6px;
+  padding: 7px 10px calc(7px + var(--mochi-safe-bottom, env(safe-area-inset-bottom, 0px)));
+  margin: 0 !important;
+  background: #F7F7F7;
+  border: none !important;
+  border-top: 0.5px solid #D8D8D8 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+[data-chat-style="wechat"] #page-chat .chat-input-row .chat-input {
+  flex: 1;
+  min-width: 0;
+  min-height: 42px;
+  max-height: 120px;
+  padding: 10px 12px;
+  background: #FFFFFF !important;
+  border: none !important;
+  border-radius: 6px !important;
+  box-shadow: none !important;
+  color: #111111 !important;
+  font-size: 16px;
+  line-height: 22px;
+  caret-color: #07C160;
+  order: 10 !important;
+}
+[data-chat-style="wechat"] #page-chat .chat-input:empty::before { content:''; }
+[data-chat-style="wechat"] #page-chat .chat-input-row .ch-input-btn {
+  width: 32px;
+  height: 42px;
+  padding: 0;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0;
+  box-shadow: none !important;
+  color: #111111;
+}
+[data-chat-style="wechat"] #page-chat .chat-input-row .ch-input-btn:active { background:transparent !important; opacity:.45; }
+[data-chat-style="wechat"] #page-chat .chat-input-row .ch-input-btn svg { width:28px; height:28px; }
+[data-chat-style="wechat"] #page-chat #chat-mic-btn { display:flex !important; order:0 !important; }
+[data-chat-style="wechat"] #page-chat #chat-mic-btn > svg:not(.wx-voice-ico) { display:none !important; }
+[data-chat-style="wechat"] #page-chat #chat-mic-btn .wx-voice-ico { display:block !important; }
+[data-chat-style="wechat"] #page-chat #chat-continue-btn { order:5 !important; }
+[data-chat-style="wechat"] #page-chat #chat-emoji-btn { order:20 !important; }
+[data-chat-style="wechat"] #page-chat #chat-batch-btn { order:30 !important; }
+[data-chat-style="wechat"] #page-chat #chat-img-btn { display:none !important; }
+[data-chat-style="wechat"] #page-chat #chat-more-btn {
+  position: relative;
+  order: 40 !important;
+}
+[data-chat-style="wechat"] #page-chat #chat-more-btn > svg { display:none !important; }
+[data-chat-style="wechat"] #page-chat #chat-more-btn::before {
+  content: '';
+  width: 27px;
+  height: 27px;
+  border: 1.7px solid currentColor;
+  border-radius: 50%;
+}
+[data-chat-style="wechat"] #page-chat #chat-more-btn::after {
+  content: '+';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -52%);
+  font-family: Arial, sans-serif;
+  font-size: 27px;
+  font-weight: 300;
+  line-height: 1;
+}
+
+/* 空输入时显示「＋」；有文字/图片/引用时换成微信绿发送键。 */
+[data-chat-style="wechat"] #page-chat #chat-send {
+  display: none;
+  height: 36px;
+  margin: 0 0 3px;
+  padding: 0 12px;
+  background: #07C160;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 5px;
+  box-shadow: none !important;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 36px;
+  order: 50 !important;
+}
+[data-chat-style="wechat"] #page-chat .chat-input-row.wechat-has-content #chat-send { display:block; }
+[data-chat-style="wechat"] #page-chat .chat-input-row.wechat-has-content #chat-more-btn { display:none !important; }
+[data-chat-style="wechat"] #page-chat #chat-send:active { background:#06AD56; }
 
 /* ---- 消息操作面板 ---- */
 [data-chat-style="wechat"] .msg-actions-panel {
@@ -283,11 +384,11 @@
    表现为设置里切到微信风格、聊天页却还是旧样子。
    做法：#page-chat + 双 .msg-bubble 提高优先级，再加 !important。 */
 [data-chat-style="wechat"] #page-chat .msg-bubble.msg-bubble {
-  padding: 9px 12px;
-  border-radius: 10px !important;
+  padding: 10px 12px;
+  border-radius: 5px !important;
   box-shadow: none !important;
   border: none !important;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.5;
   position: relative;
 }
@@ -320,4 +421,26 @@
 [data-chat-style="wechat"][data-theme="dark"] #page-chat .msg-in .msg-bubble.msg-bubble {
   background: #2C2C2E !important;
   color: #F0F0F0 !important;
+}
+
+/* 深色叠加态：上面的 ID 布局规则只负责尺寸，这里同步栏位、文字与图标色。 */
+[data-chat-style="wechat"][data-theme="dark"] #page-chat > .chat-head,
+[data-chat-style="wechat"][data-theme="dark"] #page-chat > .chat-input-row {
+  background: #2C2C2E !important;
+  border-color: #3A3A3C !important;
+}
+[data-chat-style="wechat"][data-theme="dark"] #page-chat .ch-back,
+[data-chat-style="wechat"][data-theme="dark"] #page-chat .ch-settings,
+[data-chat-style="wechat"][data-theme="dark"] #page-chat #chat-partner-name,
+[data-chat-style="wechat"][data-theme="dark"] #page-chat .chat-input-row .ch-input-btn {
+  color: #F0F0F0;
+}
+[data-chat-style="wechat"][data-theme="dark"] #page-chat .chat-input-row .chat-input {
+  background: #1C1C1E !important;
+  color: #F0F0F0 !important;
+}
+[data-chat-style="wechat"][data-theme="dark"] #page-chat .msg-time-divider span,
+[data-chat-style="wechat"][data-theme="dark"] #page-chat .msg-date-sep span {
+  background: transparent !important;
+  color: #777777 !important;
 }

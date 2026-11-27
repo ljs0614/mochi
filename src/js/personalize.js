@@ -4478,6 +4478,9 @@ try {
     }
     if (mode === 'wechat') document.documentElement.setAttribute('data-chat-style', 'wechat');
     else document.documentElement.removeAttribute('data-chat-style');
+    // 微信使用真实微信的五分钟居中时间分隔；切回默认主题时恢复原时间轴设置。
+    try { if (window.chatReRenderTime) window.chatReRenderTime(); } catch (eR) {}
+    try { document.dispatchEvent(new Event('chat-style-changed')); } catch (eS) {}
     try { if (window.__plog) window.__plog('applyChatStyle-after', { mode: mode, stored: localStorage.getItem(CHAT_STYLE_KEY), attr: document.documentElement.getAttribute('data-chat-style') }); } catch (eP) {}
     try { toast(mode === 'wechat' ? '已切换为微信聊天风格' : '已恢复默认聊天风格'); } catch (e) {}
   };

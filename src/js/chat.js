@@ -3529,7 +3529,8 @@ let normSnapTail = null;
 let windowRenderedLite = null;
 const TIME_DIVIDER_GAP = 5 * 60 * 1000;
 function maybeInsertDivider(idx) {
-if (store.get('cs-time-style') !== 'divider') return;
+const wechatStyle = document.documentElement.getAttribute('data-chat-style') === 'wechat';
+if (!wechatStyle && store.get('cs-time-style') !== 'divider') return;
 if (idx < 0 || idx >= msgs.length) return;
 const cur = msgs[idx];
 if (!cur || !cur.ts) return;
@@ -3541,7 +3542,7 @@ if (cur.ts - prev.ts < TIME_DIVIDER_GAP) return;
 const d = document.createElement('div');
 d.className = 'msg-time-divider';
 d.innerHTML = '<span>' + timeDividerText(cur.ts) + '</span>';
-body.appendChild(d);
+(appendTarget || body).appendChild(d);
 }
 let suppressScrollUntil = 0; // 程序化滚动后短暂忽略 scroll 事件（防渲染本身触发向上加载）
 // #718：整窗渲染分帧——冷路径（keepScroll=false）窗口 ≥80 条时，renderMsg 循环一口气建
@@ -13152,6 +13153,13 @@ renderDraft();
 bar.appendChild(xBtn);
 quoteEl.appendChild(bar);
 }
+function syncWechatComposer() {
+const row = input && input.closest('.chat-input-row');
+if (!row) return;
+let hasContent = draftImgs.length > 0 || !!lastQuote;
+try { hasContent = hasContent || !!readSendText(); } catch (e) {}
+row.classList.toggle('wechat-has-content', hasContent);
+}
 function renderDraft() {
 if (!draftEl || !draftItems) return;
 renderQuoteBar();
@@ -13175,6 +13183,7 @@ renderDraft();
 });
 draftItems.appendChild(it);
 });
+syncWechatComposer();
 }
 const imgBtn = document.getElementById('chat-img-btn');
 if (imgBtn) {
@@ -13283,6 +13292,12 @@ if (window.mochiFilePickGuard) window.mochiFilePickGuard(chatImgPickBridge(), _f
 else _fb();
 });
 }
+const moreImageBtn = document.getElementById('more-image');
+if (moreImageBtn) moreImageBtn.addEventListener('click', (e) => {
+e.stopPropagation();
+if (morePanel) morePanel.hidden = true;
+imgBtn.click();
+});
 function buildParts(text) {
 const parts = [];
 const t = (text || '').trim();
@@ -13453,7 +13468,7 @@ if (!e || typeof e.inputType !== 'string' || e.inputType.indexOf('insert') === 0
 // v3.26.x #215：最近输入快照（捕获阶段独立监听，守卫监听的 _mClearTxt 早退不影响它）——
 // 每次输入事件都刷新，含手动全删（快照归空＝不可能幻影恢复）；内核撕文本不发事件，
 // 撕掉前最后一次快照即恢复依据（见 readSendText）
-input.addEventListener('input', function () { try { input._mLastTyped = input.innerText || ''; } catch (e) {} }, true);
+input.addEventListener('input', function () { try { input._mLastTyped = input.innerText || ''; } catch (e) {} syncWechatComposer(); }, true);
 } catch (e) {}
 input.addEventListener('input', () => {
 if (!input._mClearTxt) return;
@@ -13464,6 +13479,7 @@ if (now === input._mClearTxt && Date.now() - lastSendTs < SEND_GUARD_MS) {
 if (userEditedAfterClear()) { input._mClearTxt = ''; return; }
 input.textContent = '';
 input._mClearTxt = '';
+syncWechatComposer();
 } else if (now && now !== input._mClearTxt) {
 input._mClearTxt = '';
 }
@@ -13477,6 +13493,7 @@ addMsg(readSendText());
 }
 });
 }
+syncWechatComposer();
 function bootAutoSend() {
 if (window.replyCfg) scheduleAutoSend();
 else setTimeout(bootAutoSend, 500);
