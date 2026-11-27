@@ -604,7 +604,6 @@ const FIX_SENTINELS = [
   { name: 'iOS Edge 视口事件盲区兜底（window resize/工具条显隐 + 1s 轮询并进自愈，修输入栏下空一大块/页面上移残留）', file: 'js/mobile-adapt.js', needle: "addEventListener('orientationchange', onIosVvEvent)" },
   { name: '位置面板返回按钮半屏也显示（.loc-back 默认 flex，修聊天寻踪半框入口无返回按钮无法关闭）', file: 'css/chat-pages.css', needle: '.loc-back {\ndisplay:flex;' },
   { name: '夜宵提醒专属字卡（nightcap 窗口抽「夜宵提醒/夜宵关心」池，不再复用"按时吃饭"文案）', file: 'js/p2-features.js', needle: 'DEF_EAT_REMIND_NIGHT' },
-  { name: '房间放置/移动横幅取消钮能真正隐藏（.r-banner[hidden] 补 display:none，修「取消」弹窗一直不消失）', file: 'index.html', needle: '.r-banner[hidden] { display: none; }' },
   { name: '桌面「已摸鱼」卡与「今日情话」卡文字水平对齐（.mini-card fish .mc-b 与情话等高，修两卡标题/正文错位）', file: 'css/home.css', needle: '.mini-card[data-card-bg="fish"] .mc-b' },
   { name: '单聊持久化改空闲调度（schedulePersist，修发消息/来消息/切页 2~3s 长任务卡顿）', file: 'js/chat.js', needle: 'function schedulePersist' },
   { name: '群聊持久化改空闲调度（gSchedulePersist，同上修大群聊全量同步写卡顿）', file: 'js/group-chat.js', needle: 'function gSchedulePersist' },
@@ -1088,7 +1087,6 @@ const FIX_SENTINELS = [
   { name: '#132 喝水字卡乘法门控接 dcf-water（删 dcfHit 门控行即回归——多档内部节奏不改，0=全关）', file: 'js/p2-features.js', needle: "if (!dcfHit('water')) return;" },
   { name: '#132 花园悄悄话概率接 dcf-garden（改回 Math.random()<0.4 硬编码即回归）', file: 'js/garden.js', needle: "if (Math.random() * 100 < _gP) {" },
   { name: '#132 查岗回应概率接 dcf-deskcheck（改回 Math.random()*100<50 硬编码即回归）', file: 'js/chat.js', needle: 'Math.random() * 100 < _dkP' },
-  { name: '#132 房间字卡门控接 dcf-room（删 sayLine 门控行即回归）', file: 'js/room.js', needle: "window.dcfGet('room')" },
   { name: '#132 此间字卡门控接 dcf-cjian（删 cjLine 门控行即回归）', file: 'js/cjian.js', needle: "window.dcfGet('cjian')" },
   { name: '#611 梦角档案管理·入口提醒（档案页管理弹窗顶部「梦角会跟着桌面联系人自动创建」，删这句即回归）', file: 'js/cjian.js', needle: "'梦角会跟着桌面联系人自动创建，一般不用手动添加'" },
   { name: '#611 梦角档案管理·arc 不带时辰（档案页添加梦角不弹时辰浮层、提示改指此间；改回「下一步还能限定 TA 常在的时辰区间」即回归）', file: 'js/cjian.js', needle: "'选一个时间偏移（想限定 TA 常在的时辰，去「此间」设）'" },
@@ -1139,7 +1137,6 @@ const FIX_SENTINELS = [
   { name: '#253 字卡导入全局崩溃修复·提取袋提升函数作用域（const bag 原声明在备份提取分支块内、函数尾部 #139 守卫读它必抛 ReferenceError=所有格式导入成功解析后必崩机型无关[华为Pro70+Edge 实证]；声明挪回分支块内此锚消失）', file: 'js/chatcard.js', needle: 'let bag = {}; // v3.26.x #253：从备份提取分支块内提升到函数作用域（仅备份分支填充，尾部 #139 守卫要读）' },
   { name: '#253 字卡导入全局崩溃修复·兜底标记提升函数作用域（fromPubFallback 同上提升，#139 专属页兜底置位语义不变）', file: 'js/chatcard.js', needle: 'let fromPubFallback = false; // v3.26.x #253：同上提升' },
   { name: '#254 音乐「去除VIP歌曲」改 meting 播放同源逐首探测（原 proxy.cors.sh 域名 DNS 已注销+allorigins 522=所有机型点击必失败；探测失败不计账绝不误删，与播放同依赖面不再有独立死点——判据锚随「可播/不可播」记账语义走）', file: 'js/music-player.js', needle: 'playable ? 0 : 1' },
-  { name: '#255 room.js 装扮地板第二步 floorPick 补齐（函数整体缺失=装扮选墙纸确定必抛 ReferenceError「Can\'t find variable: floorPick」诊断实证；删地板弹窗此锚消失）', file: 'js/room.js', needle: 'function floorPick() {' },
   { name: '#255 iOS 键盘期弹窗顶对齐·开关（mobile-adapt 键盘会话 _kbActive/_iProv 给 #modal-mask 挂 modal-kb-dock——居中弹窗随 .phone 高度变化反复取中=打字输入框上滑；删则顶对齐失效）', file: 'js/mobile-adapt.js', needle: "mk.classList.toggle('modal-kb-dock'" },
   { name: '#255 iOS 键盘期弹窗顶对齐·CSS（mask 顶对齐 + 安全区上边距；删则 JS 挂类无效果）', file: 'css/base.css', needle: '.modal-mask.modal-kb-dock { align-items: flex-start; }' },
   { name: '#255 批量导入弹窗放大（opts.big 宽版 420px/94vw + textareaRows=14 给足 14 行起始高度、安卓 ce-box min-height rows*1.5*16，超 52vh 框内滚动——272px 窄弹窗用户报障「太小了/加长可滑动」；删则回退窄小框）', file: 'js/chatcard.js', needle: 'textareaRows: 14' },
@@ -2328,12 +2325,7 @@ const FIX_SENTINELS = [
   // 锚点＝这条选择器本身（删掉或改成无条件隐藏即失配）。needle 须与 minifyCss 产物逐字一致
   //   （build.mjs 的 minifyCss 只去注释/空行、不压空白，故保留原空格与分号）。
   { name: '#541 开屏期遮挡被盖住的桌面（删/改＝WebKit 又逐帧合成被不透明开屏完全盖住的 .phone＝开屏滑动卡顿复发）', file: 'css/base.css', needle: '.splash:not(.hide) ~ .phone { visibility:hidden; }' },
-  // #546 房间夜间黑屏（vivo X200S+Edge 报障，用户明说其他机型也有；时段相关非机型相关）：
-  // lum() 夜间基础亮度曾被写成 0，新档无点灯时 --room-bright=0 → .r-scene brightness(0) 纯黑。
-  // 锚点＝基础亮度表达式本体（改回带 isNight 的 0 基或改小数即失配）
-  { name: '#546 场景基础亮度恒 1（夜间从 0 起算＝没开灯进房 brightness(0) 纯黑）', file: 'js/room.js', needle: 'let v = 1;' },
-  // 锚点＝CSS 兜底下限表达式（删掉 max() 兜底＝任何来源的 0 值又能把场景打成纯黑）
-  { name: '#546 场景亮度 CSS 兜底下限 .45（--room-bright 为 0 也不许渲染成纯黑）', file: 'css/room.css', needle: 'brightness(max(var(--room-bright, 1), .45))' },
+  // #546 房间夜间黑屏的亮度锚点随旧房间子系统一并下线（房间页已按新原型整体重写，见 #900 说明）
   // ==== 2026-09-15 #544 帮我决定/多人决定答案发到聊天被收件侧去重静默吞掉（红米 K80 Chrome 报「联系人发送的消息被吞了几条」，明说其他机型也有；纯时间窗判定零机型分支）：
   // 决策答案以 side:'in' 纯文本落聊天，快速重跑同一问题抽中同结果时同文撞进 addRec 收件侧 2500ms 文本窗被静默吞（in 侧无 toast＝用户零感知），
   // 且扫描只看最近 5 条时间差、第 1 条被吞后窗口不闭合＝连锁吞掉后续同文答案（「吞了几条」）。
@@ -3264,8 +3256,7 @@ const FIX_SENTINELS = [
   { name: '#723b 四子棋胜利金晕改棋子伪层（改回 filter:brightness+drop-shadow 插值＝胜利态常驻重绘回归）', file: 'css/chat-pages.css', needle: 'animation:c4winGlow .9s ease-in-out infinite alternate' },
   { name: '#723c 钓鱼收杆提亮改白洗伪层（改回 brightness 插值＝钓鱼页常驻重绘回归）', file: 'css/chat-pages.css', needle: 'animation:fishReelPulse 1s ease-in-out infinite' },
   { name: '#723d 稀有花呼吸光改晕盘伪层（改回 drop-shadow 插值＝花园页常驻重绘回归）', file: 'css/garden.css', needle: 'animation:gardenRareHalo 2s ease-in-out infinite' },
-  { name: '#723e 流星改 translateX 合成位移（改回 left 插值＝夜晚房间每帧 reflow 回归）', file: 'css/room.css', needle: '0% { transform: rotate(-22deg) translateX(0); opacity: 0; }' },
-  { name: '#723f 放置呼吸格底色改伪层 opacity（改回 background 插值＝放置模式常驻重绘回归）', file: 'css/room.css', needle: 'background: rgba(122,200,122,.28); opacity: .29; pointer-events: none;' },
+  // #723e/#723f 房间流星与放置呼吸格随旧房间子系统下线（房间页已整体重写）
   // ==== 2026-09-18 #725 聊天美化「边看边调」气泡透明度/圆角滑块无效甄别（用户报「滑动了，但没有任何区别」）——实测两滑块链路（store→applyChatSurfaces 写 --cs-in/out-surface 与 --chat-bubble-radius→CSS 消费）全通，真根因=自定义气泡 CSS（cs-bubble-css）写了底色/圆角声明：注入样式带 !important 或 head 末尾同特异性后胜，钉死气泡 background/border-radius，滑块变量照常写入但视觉零变化。设计仍是「CSS 为准」不改写用户模板，修复=抽屉气泡分区就地红字警示冲突====
   { name: '#725a 气泡 CSS 冲突警示检测锚（删掉底色/圆角冲突检测＝「滑块滑了没反应」再次无任何提示）', file: 'js/chat-settings.js', needle: '/(^|[^-\\w])background(-color|-image)?\\s*:/i.test(cssTxt)' },
   // ==== 2026-09-18 #726 卡顿自检·渲染层实测（用户「帮我做一个卡顿自检功能」；与 #411 数据层「一键优化」互补）——新增 src/js/perf-check.js（jsFiles 已登记）：点开始后 10 秒 rAF 帧间隔现场实测（可去任意页面复现），后台/锁屏冻结帧剔除（间隔>250ms 视为冻结，#707 同款教训）、键盘弹出期标记（可视高<85% 视口）、掉帧按可见 .app[data-app] 归因，判级 流畅/轻度/中度/重度 + 对症建议（本地数据大→指向 #411 一键优化）；长任务用窗口内自建 PerformanceObserver（iOS WebKit 不支持自动降级，不碰 device.js 常驻观察器）。零常驻开销（rAF/观察器只在窗口内存在）。入口 template #row-perf-check（#row-perf-optimize 上方）+ personalize 接线（进度浮条=开始后去任意页面用，结束自动弹报告）+ 开屏公告八章（template/notice.json 双份）====
@@ -3469,17 +3460,10 @@ const FIX_SENTINELS = [
   //     正是被这条挡死才没见光——两批必须同修）。
   //   ③ d.lit 按「家具类型」记 ⇒ 同种两盏灯（MAX_PER_TYPE=2）只能同开同关、地板重复投影；
   //     收回最后一盏灯不清键 ⇒ lum() 继续按「不存在的灯」给整屋增亮、买回来直接是亮的。
-  { name: '#759a 字卡分组经 GRP 表换算（删＝英文键又被当库分组名传进去，家具话术退回内置短句、逐张开关再度失效）', file: 'js/room.js', needle: 'GRP[group] || group' },
-  { name: '#759b 池与兜底双空时不出声（删＝rnd([]) 把字面量 "undefined" 吐进气泡）', file: 'js/room.js', needle: "if (!arr.length) return '';" },
-  { name: '#759c 双段话术首条短驻留（删/改回无参调用＝补话的让路守卫必命中，点灯与夜里点窗的第二句又变死代码）', file: 'js/room.js', needle: 'bubble(sayLine(c.grp, c.grp), BUB_SHORT);' },
-  { name: '#759d 补话时刻排在首条气泡之后（改回 900~1300ms＝又落进首条驻留期内被守卫吞掉）', file: 'js/room.js', needle: 'near ? BUB_AGAIN : BUB_AGAIN + 400' },
-  { name: '#759e bubble 支持自定义驻留时长（删掉 ms 形参＝双段话术无处安身，两拍节奏回归单拍常驻）', file: 'js/room.js', needle: 'bubT = setTimeout(() => { bubbleEl.hidden = true; }, ms || 3800);' },
-  { name: '#759f 灯光开关按实例记、关灯即删键（改回类型键＝同种两盏灯同开同关且残键继续增亮）', file: 'js/room.js', needle: 'if (on) d.lit[inst.i] = true; else delete d.lit[inst.i];' },
-  { name: '#759g 亮度只按在场实例的灯计（改回 Object.keys(d.lit)＝收回全部灯后房间仍按有灯增亮）', file: 'js/room.js', needle: 'd.fx.forEach(it => { if (d.lit[it.i]) v += 0.12; });' },
-  { name: '#759h 旧档 lit 类型键迁移到实例键（删＝升级后老存档的灯全灭、且类型残键永久赖在表里）', file: 'js/room.js', needle: 'if (o.fx.some(f => f.i === k)) return;' },
-  // 反哨兵（absent）：③的两处旧写法不得复活
-  { name: '#759z 禁止灯光状态回退为按类型记（出现 `d.lit[it.t]`/`d.lit[inst.t]`＝同种两盏灯又同开同关）', file: 'js/room.js', needle: 'd.lit[it.t]', absent: true },
-  { name: '#759y 禁止 sayLine 再收到库内不存在的分组名（回退为按 灯亮 作分组/兜底键＝池与兜底双空、气泡吐 undefined）', file: 'js/room.js', needle: "sayLine(g, '灯亮')", absent: true },
+  // v3.28.x #900 房间页按独立原型整体重写（四间屋 / 3D 与横屏平面 / 商场 / 衣柜 / 陪伴 / 心愿）：
+  //   旧房间子系统（sayLine+GRP 字卡话术、bubble 双段驻留、d.lit 逐灯状态、lum 亮度、流星、放置呼吸格、
+  //   装扮 floorPick 两步流、.r-banner 横幅）已随旧实现一并下线，对应锚点 #132(room)/#255(room)/#546/
+  //   #723e/#723f/#759a~#759h 与 .r-banner[hidden] 不再登记（新实现没有这些结构，留着只会让构建恒红）。
   // ==== 2026-09-18 #760 聊天美化「边看边调」抽屉遮挡自救批（用户派单「检查边看边调还能怎么优化」，全部落地）：
   //   ① 键盘抬升——抽屉是 fixed 层，安卓 resizes-visual 下键盘弹起时输入框缩到键盘后面（聊天版独有，
   //     桌面抽屉无文本输入）；② grip/标题行可竖向拖动＋会话内记忆（#562 只留了声明、grip 一直是装饰）；

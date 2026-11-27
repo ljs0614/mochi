@@ -6045,31 +6045,6 @@ border-radius:12px;
 .water-card { transition:box-shadow .3s, transform .3s; }
 .water-card.done { animation: waterDone .9s ease; }
 @keyframes waterDone { 0%{ transform:scale(1); } 30%{ transform:scale(1.035); box-shadow:0 0 0 6px rgba(74,159,212,.18); } 70%{ box-shadow:0 0 0 14px rgba(74,159,212,.05); } 100%{ transform:scale(1); box-shadow:none; } }
-.daka-body { flex:1; overflow-y:auto; box-sizing:border-box; padding:14px 14px 40px; }
-.daka-hero { padding:22px 18px 20px; border-radius:14px; text-align:center; margin-bottom:16px; transition:box-shadow .3s, transform .3s; }
-.daka-hero-num { font-size:40px; font-weight:700; color:var(--ink,#222); line-height:1.1; font-variant-numeric:tabular-nums; }
-.daka-hero-num i { font-style:normal; font-size:18px; color:var(--ink-soft,#999); }
-.daka-hero-sub { font-size:12px; color:var(--ink-soft,#999); margin-top:8px; }
-.daka-bar { height:8px; border-radius:4px; background:rgba(0,0,0,.08); overflow:hidden; margin-top:14px; }
-.daka-fill { height:100%; border-radius:4px; width:0; background:linear-gradient(90deg,#9be2b8,#4caf80); transition:width .4s; }
-.daka-hero.done { animation: dakaDone .9s ease; }
-@keyframes dakaDone { 0%{ transform:scale(1); } 30%{ transform:scale(1.035); box-shadow:0 0 0 6px rgba(76,175,128,.18); } 70%{ box-shadow:0 0 0 14px rgba(76,175,128,.05); } 100%{ transform:scale(1); box-shadow:none; } }
-.daka-streak { text-align:center; font-size:13px; color:#e8533d; font-weight:600; margin:-6px 0 10px; min-height:18px; }
-.daka-list { border-radius:14px; padding:6px 14px; margin-bottom:16px; }
-.daka-row { display:flex; align-items:center; gap:10px; padding:11px 0; }
-.daka-row + .daka-row { border-top:1px solid rgba(0,0,0,.05); }
-.daka-ck { width:26px; height:26px; border-radius:50%; border:2px solid rgba(0,0,0,.18); background:none; flex-shrink:0; font-size:14px; line-height:1; color:transparent; display:flex; align-items:center; justify-content:center; padding:0; -webkit-tap-highlight-color:transparent; transition:background .2s, border-color .2s; }
-.daka-ck.on { background:linear-gradient(135deg,#6fd3a0,#4caf80); border-color:#4caf80; color:#fff; }
-.daka-name { flex:1; min-width:0; font-size:15px; color:var(--ink,#333); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-.daka-row.done .daka-name { color:var(--ink-soft,#999); text-decoration:line-through; text-decoration-color:rgba(0,0,0,.25); }
-.daka-n { font-size:11px; color:#e8873d; background:rgba(232,135,61,.12); border-radius:8px; padding:3px 7px; white-space:nowrap; flex-shrink:0; }
-.daka-del { border:none; background:none; color:var(--ink-soft,#bbb); font-size:14px; padding:4px 2px 4px 8px; flex-shrink:0; -webkit-tap-highlight-color:transparent; }
-.daka-empty { text-align:center; font-size:13px; color:var(--ink-soft,#aaa); padding:16px 0 12px; }
-.daka-msg { padding:14px; border-radius:14px; text-align:center; font-size:15px; color:var(--ink,#555); min-height:22px; margin-bottom:16px; transition:opacity .2s; }
-.daka-msg.fade { opacity:0; }
-.daka-manage { text-align:center; margin-top:4px; }
-.daka-add, .daka-add-msg, .daka-send { font-size:13px; color:var(--ink-soft,#888); background:none; border:1px dashed rgba(0,0,0,.15); border-radius:10px; padding:8px 14px; margin:4px 4px 0; font-family:inherit; }
-.daka-send.on { color:#4caf80; border-color:rgba(76,175,128,.45); }
 .eat-card { padding:28px 18px; border-radius:14px; text-align:center; margin-bottom:8px; }
 .eat-label { font-size:13px; color:var(--ink-soft,#999); margin-bottom:8px; }
 .eat-dish { font-size:28px; font-weight:700; color:var(--ink,#222); min-height:36px; transition:opacity .2s; user-select:none; -webkit-user-select:none; }
@@ -8818,10 +8793,6 @@ radial-gradient(circle at calc(100% - 5px) calc(100% - 5px), rgba(255,255,255,.1
 [data-theme="dark"] .water-col em { color:#aaa; }
 [data-theme="dark"] .water-col.today em { color:#ddd; }
 [data-theme="dark"] .water-msg { color:#ccc; }
-[data-theme="dark"] .daka-ck { border-color:rgba(255,255,255,.25); }
-[data-theme="dark"] .daka-row + .daka-row { border-top-color:rgba(255,255,255,.07); }
-[data-theme="dark"] .daka-msg { color:#ccc; }
-[data-theme="dark"] .daka-bar { background:rgba(255,255,255,.1); }
 [data-theme="dark"] .eat-change { background:var(--dark-hover); color:#ccc; }
 [data-theme="dark"] .eat-send { background:var(--btn-bg); color:var(--btn-ink); }
 [data-theme="dark"] .pmp-menu button { border-color:var(--dark-border); background:var(--dark-card-97); color:var(--ink); }
@@ -9558,325 +9529,418 @@ border-radius:12px; background:var(--card-bg); border:1px solid var(--card-borde
 .nsr-head { display:block; font-size:11px; color:#4a9fd4; }
 .nsr-text { display:block; margin-top:3px; font-size:13.5px; color:var(--ink); line-height:1.5; word-break:break-word; }
 #page-room { overflow: hidden; }
-.room-stage {
-flex: 1; display: flex; flex-direction: column; gap: 10px;
-padding: 10px 14px calc(12px + var(--mochi-safe-bottom,env(safe-area-inset-bottom,0px)));
-min-height: 0;
+.rm-scroll {
+flex: 1; min-height: 0;
+overflow-y: auto; overflow-x: hidden;
+overscroll-behavior: contain;
+-webkit-overflow-scrolling: touch;
+padding: 8px 14px calc(16px + var(--mochi-safe-bottom, env(safe-area-inset-bottom, 0px)));
+display: flex; flex-direction: column; gap: 11px;
+scrollbar-width: none; -ms-overflow-style: none;
 }
-.r-hud { display: flex; flex-wrap: wrap; gap: 6px; }
-.r-chip {
-position: relative;
-font-size: 11px; color: var(--ink); opacity: .85;
-background: var(--glass-bg, rgba(255,255,255,.55));
-border: 1px solid rgba(0,0,0,.06); border-radius: 999px;
-padding: 4px 10px;
+.rm-scroll::-webkit-scrollbar { display: none; }
+.rm-card {
+background: #fffdfb; border: 1px solid rgba(255,255,255,.9);
+border-radius: 22px; padding: 11px;
+box-shadow: 0 10px 28px rgba(105,78,92,.10);
+min-width: 0;
 }
-.r-fly {
-position: absolute; top: -13px; right: 4px; z-index: 5;
-font-size: 11.5px; font-weight: 800; color: #c08a1e;
-text-shadow: 0 1px 0 rgba(255,255,255,.7);
-pointer-events: none;
-animation: rFly .82s ease-out forwards;
+.rm-meta { display: flex; align-items: center; gap: 6px; margin-bottom: 9px; min-width: 0; }
+.rm-title { display: flex; align-items: center; gap: 6px; margin-right: auto; min-width: 0; }
+.rm-title h2 {
+margin: 0; font-size: 13px; font-weight: 700; color: #51434f;
+white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
-@keyframes rFly { from { transform: translateY(2px); opacity: 1; } to { transform: translateY(-17px); opacity: 0; } }
-.r-scene {
-position: relative; flex: none;
-height: clamp(238px, 54vw, 330px);
-border-radius: 16px; overflow: hidden;
-box-shadow: 0 10px 28px rgba(60,45,25,.16), 0 2px 6px rgba(0,0,0,.08);
-transform: translateZ(0);
-transition: filter .6s ease;
-}
-.r-scene {
-filter: saturate(calc(var(--room-bright, 1) * .86 + .14)) brightness(max(var(--room-bright, 1), .45));
-}
-.r-wall {
-position: absolute; left: 0; right: 0; top: 0; height: 44%;
-transition: filter .6s ease;
-}
-.r-floor {
-position: absolute; left: 0; right: 0; top: 44%; bottom: 0;
-transition: filter .6s ease;
-}
-.wall-cream  { background: linear-gradient(#f7f0e2, #eee3cf); }
-.wall-cloud  { background: radial-gradient(60px 26px at 22% 68%, #fff 55%, transparent 56%), radial-gradient(80px 30px at 72% 30%, #fff 55%, transparent 56%), linear-gradient(#dcebfb, #eef5fe); }
-.wall-cabin  { background: repeating-linear-gradient(180deg, #caa06b 0 12px, #bd9160 12px 14px, #c39a67 14px 26px, #b98d5c 26px 28px); }
-.wall-gardenw{ background: radial-gradient(7px 7px at 12% 30%, #f9a8c5 46%, transparent 50%), radial-gradient(6px 6px at 34% 66%, #f9a8c5 46%, transparent 50%), radial-gradient(7px 7px at 58% 24%, #ffd479 46%, transparent 50%), radial-gradient(6px 6px at 82% 60%, #f9a8c5 46%, transparent 50%), radial-gradient(5px 5px at 70% 84%, #fff 46%, transparent 50%), linear-gradient(#e4f4dd, #f0faea); }
-.wall-starw  { background: radial-gradient(1.6px 1.6px at 14% 26%, #fff 50%, transparent 52%), radial-gradient(1.4px 1.4px at 32% 64%, #ffe9b8 50%, transparent 52%), radial-gradient(1.8px 1.8px at 55% 20%, #fff 50%, transparent 52%), radial-gradient(1.3px 1.3px at 74% 52%, #cfe4ff 50%, transparent 52%), radial-gradient(1.7px 1.7px at 88% 30%, #fff 50%, transparent 52%), radial-gradient(1.2px 1.2px at 44% 82%, #fff 50%, transparent 52%), linear-gradient(#232c54, #171d3c); }
-.wall-nightw { background: linear-gradient(#2b3050, #191c33); }
-.wall-stripe { background: repeating-linear-gradient(90deg, #faf3e6 0 26px, #f2e5d0 26px 52px); }
-.wall-dusk   { background: linear-gradient(#f6c99f 0%, #e79a9e 38%, #8f7bb8 72%, #5d5a93 100%); }
-.wall-checkerw{ background: conic-gradient(#efe3d2 25%, #e0cdb2 0 50%, #efe3d2 0 75%, #e0cdb2 0) 0 0/44px 44px; }
-.r-wall::after {
-content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 4px;
-background: linear-gradient(rgba(74,56,34,.42), rgba(74,56,34,.24));
-border-radius: 1px;
-}
-.wall-starw::after, .wall-nightw::after { background: linear-gradient(rgba(12,14,30,.75), rgba(12,14,30,.45)); }
-.wall-starw::before {
-content: ''; position: absolute; inset: 0; pointer-events: none;
-background:
-radial-gradient(2px 2px at 22% 38%, #fff 50%, transparent 55%),
-radial-gradient(1.6px 1.6px at 62% 62%, #fff8dc 50%, transparent 55%),
-radial-gradient(2.2px 2.2px at 84% 18%, #fff 50%, transparent 55%);
-animation: rTwinkle 2.6s ease-in-out infinite alternate;
-}
-@keyframes rTwinkle { from { opacity: .25; } to { opacity: 1; } }
-.floor-wood   { background: repeating-linear-gradient(90deg, #dcbd8e 0 15.8%, #d0ae7d 15.8% 16%, #d5b483 16% 33%, #c9a673 33% 33.2%); background-size: 100% 100%; }
-.floor-light  { background: linear-gradient(#eef0f4, #e4e8ee); }
-.floor-carpet { background: radial-gradient(120% 140% at 50% 0%, #f2dade 60%, #e9cbD2 61%); }
-.floor-stone  { background: conic-gradient(#cfd3d8 25%, #c2c7cd 0 50%, #cfd3d8 0 75%, #c2c7cd 0) 0 0/34% 50%; }
-.r-scene.night .r-wall { filter: brightness(.52) saturate(.85); }
-.r-scene.night .r-floor { filter: brightness(.55) saturate(.85); }
-.r-scene.night .wall-starw, .r-scene.night .wall-nightw { filter: brightness(.8); }
-.r-scene.night.r-manual-light .r-wall,
-.r-scene.night.r-manual-light .r-floor { filter: none; transition: none; }
-.r-scene.r-manual-light.room-in { animation: none; }
-.r-scene.r-manual-light { transition: none; }
-.r-brightness { display: flex; align-items: center; gap: 8px; flex: none; min-width: 0; color: var(--ink); font-size: 12px; }
-.r-brightness label { flex: none; }
-.r-brightness output { display: inline-block; min-width: 34px; }
-.r-brightness input[type="range"] { flex: 1; min-width: 0; width: 0; height: 32px; padding: 0; accent-color: var(--ink); }
-.r-brightness button { flex: none; min-height: 32px; padding: 4px 8px; color: var(--ink); background: var(--glass-bg, rgba(255,255,255,.55)); border: 1px solid var(--card-border); border-radius: 8px; }
-.r-brightness button:disabled { opacity: .5; }
-.r-door {
-position: absolute; left: 3.5%; top: 8%;
-width: 17%; height: 84%;
-background: linear-gradient(#a97c4f, #96693f);
-border: 2px solid #7d5732; border-radius: 8px 8px 0 0;
-box-shadow: inset 0 0 0 3px rgba(255,255,255,.08);
-}
-.r-door::after {
-content: ''; position: absolute; right: 7px; top: 48%;
-width: 6px; height: 6px; border-radius: 50%; background: #f4d98b;
-}
-.r-window {
-position: absolute; top: 12%;
-width: 21%; height: 66%;
-border-radius: 8px;
-border: 3px solid rgba(255,255,255,.75);
-background: linear-gradient(#bfe0f8, #e8f4fd);
-box-shadow: 0 2px 6px rgba(0,0,0,.12), inset 0 0 0 1px rgba(0,0,0,.06);
-overflow: hidden;
-}
-.r-window.wa { left: 30%; }
-.r-window.wb { right: 6%; }
-.r-window.nw { background: linear-gradient(#1c2748, #31406e); border-color: rgba(210,220,255,.35); }
-.r-sky {
-position: absolute; inset: 0;
-display: flex; align-items: center; justify-content: center;
-font-size: 17px;
-}
-.r-window.wb::before, .r-window.wa::before {
-content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px;
-margin-left: -1px; background: rgba(255,255,255,.7);
-}
-.r-window::after {
-content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 2px;
-margin-top: -1px; background: rgba(255,255,255,.7);
-}
-.r-window.nw .r-sky::after {
-content: ''; position: absolute; top: 22%; left: -34%;
-width: 36%; height: 2px; border-radius: 1px;
-background: linear-gradient(90deg, transparent, #fff);
-transform: rotate(-22deg); opacity: 0;
-animation: rMeteor 7s linear infinite;
-}
-.r-window.wb.nw .r-sky::after { animation-delay: 3.4s; }
-@keyframes rMeteor {
-0% { transform: rotate(-22deg) translateX(0); opacity: 0; }
-5% { opacity: .95; }
-11% { transform: rotate(-22deg) translateX(450%); opacity: 0; }
-100% { transform: rotate(-22deg) translateX(450%); opacity: 0; }
-}
-.r-scene.raining .r-sky::before {
-content: ''; position: absolute; left: 0; right: 0; top: -120%; height: 340%;
-background: repeating-linear-gradient(172deg, transparent 0 8px, rgba(205,228,250,.85) 8px 9.5px);
-animation: rRainfall .55s linear infinite;
-pointer-events: none;
-}
-@keyframes rRainfall { to { transform: translateY(29.4%); } }
-.r-cell { position: absolute; box-sizing: border-box; border-radius: 6px; }
-.r-cell:hover { background: rgba(255,255,255,.18); }
-.r-scene.placing .r-cell.ok {
-outline: 1.5px solid rgba(96,168,96,.65); outline-offset: -3px;
-}
-.r-scene.placing .r-cell.ok::before {
-content: ''; position: absolute; inset: 0; border-radius: inherit;
-background: rgba(122,200,122,.28); opacity: .29; pointer-events: none;
-animation: rBreath 1.6s ease-in-out infinite;
-}
-.r-scene.placing .r-cell.bad {
-outline: 1.5px solid rgba(150,140,130,.35); outline-offset: -3px;
-background: rgba(120,110,100,.10);
-}
-.r-scene.placing .r-cell.tgt {
-outline: 2px solid rgba(80,170,90,.85); outline-offset: -3px;
-background: rgba(110,200,110,.26);
-animation: none;
-}
-.r-scene.placing .r-cell.tgt::before { animation: none; } @keyframes rBreath { 0%,100% { opacity: .29; } 50% { opacity: 1; } } .r-furn {
-position: absolute; z-index: 5;
-transform: translate(-50%, -92%);
-font-size: clamp(24px, 7vw, 34px);
-line-height: 1; cursor: pointer; user-select: none; -webkit-user-select: none;
--webkit-touch-callout: none; touch-action: none;
-filter: drop-shadow(0 4px 3px rgba(40,30,15,.25));
-transition: filter .3s ease;
-}
-.r-furn::before {
-content: ''; position: absolute; left: 50%; bottom: -5px; z-index: -1;
-width: 74%; height: 9px; transform: translateX(-50%);
-background: radial-gradient(ellipse at center, rgba(60,45,20,.30), transparent 68%);
-border-radius: 50%;
-}
-.r-furn:active { transform: translate(-50%, -86%); }
-.r-furn.r-flip { transform: translate(-50%, -92%) scaleX(-1); }
-.r-furn.r-flip:active { transform: translate(-50%, -86%) scaleX(-1); }
-.r-furn.r-lit { filter: drop-shadow(0 4px 3px rgba(40,30,15,.25)) drop-shadow(0 0 9px rgba(255,208,112,.95)); }
-.r-furn.r-lit.r-flkc { animation: rFlicker 1.7s ease-in-out infinite; }
-@keyframes rFlicker { 0%,100% { opacity: 1; } 45% { opacity: .82; } 62% { opacity: .92; } }
-.r-furn.dragging { z-index: 12; opacity: .88; cursor: grabbing; filter: drop-shadow(0 10px 8px rgba(40,30,15,.32)) drop-shadow(0 0 6px rgba(255,220,150,.5)); }
-.r-pool {
-position: absolute; z-index: 3; pointer-events: none;
-width: 74px; height: 44px; transform: translate(-50%, -50%);
-background: radial-gradient(ellipse at center, rgba(255,196,100,.38) 0%, rgba(255,196,100,.16) 46%, transparent 72%);
-animation: rPoolIn .5s ease-out;
-}
-.r-pool-f { animation: rPoolIn .5s ease-out, rFlicker 1.7s ease-in-out infinite; }
-@keyframes rPoolIn { from { opacity: 0; transform: translate(-50%, -50%) scale(.6); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
-.r-bloom {
-position: absolute; top: -9px; right: -7px;
-font-size: 13px; text-decoration: none; line-height: 1;
-animation: rBloomPop .5s cubic-bezier(.2,1.6,.4,1);
-}
-@keyframes rBloomPop { from { transform: scale(0) rotate(-40deg); } to { transform: scale(1) rotate(0); } }
-#room-ta {
-position: absolute; z-index: 7;
-width: 44px; height: 50px;
-transform: translate(-50%, -96%);
-transition: left .68s ease, top .68s ease;
+.rm-live { width: 6px; height: 6px; border-radius: 50%; background: #9fbea7; box-shadow: 0 0 0 4px #e7f0e9; flex: 0 0 auto; }
+.rm-mini {
+flex: 0 0 auto; min-height: 32px; padding: 0 9px;
+border: 1px solid rgba(94,70,87,.12); border-radius: 10px;
+background: #fff; color: #6f5c6b; font-size: 11px; white-space: nowrap;
 cursor: pointer;
 }
-.r-ta-glow {
-position: absolute; left: 50%; top: 58%;
-width: 46px; height: 46px; transform: translate(-50%, -50%);
-border-radius: 50%;
-background: radial-gradient(circle, rgba(255,222,150,.55) 0%, rgba(255,222,150,.18) 45%, transparent 70%);
-animation: rGlow 3.2s ease-in-out infinite;
+.rm-mini:disabled { opacity: .42; }
+.rm-mini:active { background: #f4eef5; }
+.rm-view-switch {
+display: flex; gap: 3px; padding: 3px; margin-bottom: 8px;
+border-radius: 11px; background: #f4eef2; width: fit-content;
+}
+.rm-view {
+min-height: 32px; padding: 0 11px; border: 0; border-radius: 8px;
+background: transparent; color: #958692; font-size: 11px; cursor: pointer;
+}
+.rm-view.active { background: #fff; color: #75617a; box-shadow: 0 3px 9px rgba(82,60,74,.08); }
+.rm-scene {
+position: relative; border-radius: 16px; overflow: hidden;
+background: linear-gradient(150deg, #f3e8e8 0%, #eee8f0 45%, #e4ece7 100%);
+line-height: 0;
+}
+#roomSvg, #flatRoomSvg {
+display: block; width: 100%; height: auto;
+touch-action: none; user-select: none; -webkit-user-select: none;
+-webkit-tap-highlight-color: transparent;
+}
+#roomSvg[hidden], #flatRoomSvg[hidden] { display: none; }
+#flatRoomSvg { background: linear-gradient(145deg, #eee5ed, #e6eee9); }
+.rm-badge {
+position: absolute; left: 8px; top: 8px;
+padding: 4px 8px; border-radius: 9px;
+background: rgba(255,255,255,.74); color: #887783;
+font-size: 9.5px; letter-spacing: .05em; line-height: 1.4;
+pointer-events: none; max-width: 60%;
+white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.rm-speech {
+position: absolute; right: 5%; bottom: 27%; max-width: 55%;
+background: rgba(255,253,251,.96); border: 1px solid #fff;
+padding: 7px 10px; border-radius: 12px 12px 4px 12px;
+box-shadow: 0 8px 24px rgba(75,55,67,.12);
+font-size: 10.5px; line-height: 1.6; color: #51434f;
+opacity: 0; transform: translateY(5px); transition: opacity .25s, transform .25s;
 pointer-events: none;
 }
-@keyframes rGlow { 0%,100% { opacity: .75; } 50% { opacity: 1; } }
-.r-ta-av {
-position: absolute; left: 50%; top: 0;
-width: 34px; height: 34px; transform: translateX(-50%);
-border-radius: 50%;
-background-color: #efe6d6; background-size: cover; background-position: center;
-box-shadow: 0 0 0 2px rgba(255,255,255,.75), 0 2px 6px rgba(0,0,0,.18);
-opacity: .92;
-pointer-events: none;
+.rm-speech.show { opacity: 1; transform: translateY(0); }
+.rm-hint {
+position: absolute; left: 50%; bottom: 5px; transform: translateX(-50%);
+max-width: 94%; padding: 4px 9px; border-radius: 20px;
+background: rgba(255,255,255,.64); color: #8f818b;
+font-size: 9px; line-height: 1.5; white-space: nowrap;
+overflow: hidden; text-overflow: ellipsis; pointer-events: none;
 }
-.r-ta-av.r-ta-sil {
-background: linear-gradient(160deg, rgba(90,84,110,.85), rgba(60,58,86,.85));
+.rm-status {
+padding: 8px 2px 2px; text-align: center;
+font-size: 11.5px; color: #8a7686; min-height: 17px;
+cursor: pointer;
 }
-#room-ta.r-faint .r-ta-av { opacity: .16; filter: blur(1.5px) grayscale(.5); }
-#room-ta.r-faint .r-ta-glow { animation-duration: 5s; background: radial-gradient(circle, rgba(200,205,255,.4) 0%, rgba(200,205,255,.12) 45%, transparent 70%); }
-#room-ta.walking .r-ta-av { animation: rBob .46s ease-in-out infinite; }
-#room-ta.walking .r-ta-glow { animation-duration: 1.6s; }
-@keyframes rBob { 0%,100% { transform: translateX(-50%); } 50% { transform: translateX(-50%) translateY(-4px); } }
-#room-ta.seated .r-ta-av { width: 29px; height: 29px; margin-top: 7px; opacity: .95; }
-#room-ta.seated .r-ta-glow { width: 40px; height: 40px; top: 62%; }
-.r-scene.room-in { animation: roomIn .95s ease-out; }
-@keyframes roomIn { from { filter: brightness(.32); } to { filter: brightness(1); } }
-.r-fete {
-position: absolute; inset: 0; z-index: 20;
-pointer-events: none; overflow: hidden; border-radius: inherit;
-background: radial-gradient(circle at 50% 42%, rgba(255,240,198,.28), transparent 62%);
+.rm-status:active { opacity: .65; }
+.rm-sel {
+display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+margin-top: 7px; padding: 7px;
+background: #f8f3f5; border-radius: 13px;
 }
-.r-fete-t {
-position: absolute; top: 34%; left: 50%;
-transform: translate(-50%, -50%);
-font-size: 19px; font-weight: 800; color: #7a5a1e;
-text-shadow: 0 1px 0 #fff, 0 0 16px rgba(255,215,130,.95);
-white-space: nowrap;
-animation: rFeteT 2.4s ease forwards;
+.rm-sel[hidden] { display: none; }
+.rm-sel-name {
+flex: 1 1 100%; font-size: 11px; color: #6f5c6b;
+white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
-@keyframes rFeteT {
-0% { opacity: 0; transform: translate(-50%, -50%) scale(.55); }
-14% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-78% { opacity: 1; }
-100% { opacity: 0; transform: translate(-50%, -62%) scale(1); }
-}
-.r-fete i {
-position: absolute; bottom: -24px; line-height: 1; opacity: 0;
-animation: rFeteStar 1.9s ease-in forwards;
-}
-@keyframes rFeteStar {
-0% { transform: translateY(0) rotate(0); opacity: 0; }
-14% { opacity: 1; }
-100% { transform: translateY(-270px) rotate(48deg); opacity: 0; }
-}
-.r-bubble {
-position: absolute; z-index: 9; top: 8px; left: 50%;
-transform: translateX(-50%);
-max-width: 76%;
-background: rgba(255,255,255,.94); color: #333;
-border: 1px solid rgba(0,0,0,.07); border-radius: 12px;
-padding: 7px 12px; font-size: 12.5px; line-height: 1.5;
-box-shadow: 0 4px 12px rgba(0,0,0,.12);
-white-space: pre-wrap; word-break: break-word;
-pointer-events: none;
-}
-.r-bubble.pop { animation: rPop .28s ease; }
-@keyframes rPop { from { transform: translateX(-50%) scale(.85); opacity: 0; } to { transform: translateX(-50%) scale(1); opacity: 1; } }
-.r-banner {
-position: absolute; z-index: 10; bottom: 8px; left: 50%;
-transform: translateX(-50%);
-display: flex; align-items: center; gap: 8px;
-max-width: 92%;
-background: rgba(28,26,22,.82); color: #fff;
-border-radius: 999px; padding: 7px 8px 7px 14px;
-font-size: 12px; white-space: nowrap;
-}
-.r-banner span { overflow: hidden; text-overflow: ellipsis; }
-.r-banner button {
-border: 0; border-radius: 999px; padding: 4px 12px;
-font-size: 12px; background: rgba(255,255,255,.92); color: #333; font-weight: 600;
-}
-.r-banner[hidden] { display: none; }
-.r-status {
-text-align: center; font-size: 12.5px; color: var(--ink); opacity: .72;
-min-height: 18px;
-}
-.r-sense-out {
-white-space: pre-line;
-font-size: 12.5px; line-height: 1.7; color: var(--ink);
-background: var(--glass-bg, rgba(255,255,255,.55));
-border: 1px solid rgba(0,0,0,.06); border-radius: 12px;
-padding: 10px 12px; }
-.r-bar { display: flex; gap: 8px; }
+.rm-sel .rm-mini { flex: 1 1 0; padding: 0 6px; }
+.r-bar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
 .r-bar button {
-flex: 1; border: 0; border-radius: 14px;
-padding: 11px 0; font-size: 13.5px; font-weight: 600;
-background: var(--glass-bg, rgba(255,255,255,.66));
-color: var(--ink);
-border: 1px solid rgba(0,0,0,.06);
-box-shadow: 0 2px 8px rgba(0,0,0,.06);
-cursor: pointer;
+min-height: 38px; padding: 0 3px;
+border: 1px solid rgba(94,70,87,.08); border-radius: 13px;
+background: #fffdfb; color: #5c4b57;
+font-size: 11.5px; font-weight: 600; font-family: inherit;
+box-shadow: 0 3px 10px rgba(105,78,92,.06);
+cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .r-bar button:active { transform: translateY(1px); }
+.rm-progress {
+padding: 13px 14px; border-radius: 22px;
+background: #fffdfb; border: 1px solid rgba(255,255,255,.9);
+box-shadow: 0 8px 26px rgba(105,78,92,.07);
+}
+.rm-eyebrow { font-size: 9px; letter-spacing: .16em; color: #ad92a1; margin-bottom: 3px; }
+.rm-comfort-head { display: flex; align-items: center; gap: 10px; }
+.rm-comfort-copy { margin-right: auto; min-width: 0; }
+.rm-comfort-copy strong { font-size: 12.5px; color: #51434f; }
+.rm-comfort-copy p { margin: 3px 0 0; font-size: 9.5px; color: #958692; line-height: 1.5; }
+.rm-comfort-score { flex: 0 0 auto; color: #8b6f91; font-size: 23px; font-family: Georgia, serif; white-space: nowrap; }
+.rm-comfort-score small { font-family: inherit; font-size: 9.5px; color: #958692; }
+.rm-track { height: 5px; margin: 9px 0 11px; border-radius: 8px; background: #eee7ed; overflow: hidden; }
+.rm-track i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #d9b7c6, #b7a5cf, #afc4b5); transition: width .35s; }
+.rm-goal-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11px; margin-bottom: 7px; }
+.rm-goal-heading strong { color: #51434f; font-size: 11.5px; }
+.rm-goal-heading span { color: #958692; font-size: 9px; }
+.rm-goals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+.rm-goal {
+min-width: 0; padding: 9px 8px; border-radius: 13px; background: #faf6f4;
+display: flex; flex-direction: column; gap: 5px;
+}
+.rm-goal.done { background: #f0f5ef; }
+.rm-goal-name { font-size: 10px; color: #51434f; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rm-goal-track { height: 4px; border-radius: 4px; background: #eae2e7; overflow: hidden; }
+.rm-goal-track i { display: block; height: 100%; border-radius: inherit; background: #b6a2c3; }
+.rm-goal-num { font-size: 9px; color: #958692; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rm-claim {
+min-height: 32px; border: 0; border-radius: 9px;
+background: #e9e0ed; color: #75617e; font-size: 10px; cursor: pointer;
+}
+.rm-claim:disabled { opacity: .48; cursor: default; }
+.rm-claim.ready { background: #75617e; color: #fff; opacity: 1; }
+.rm-coin {
+flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px;
+padding: 4px 9px; border-radius: 999px;
+background: #fff8e8; color: #987344; font-size: 11px; font-weight: 700;
+}
+.rm-goal-heading .rm-coin { color: #987344; font-size: 11px; }
+.rm-ov {
+position: fixed; top: 0; bottom: 0; left: 50%;
+transform: translateX(-50%);
+width: min(390px, 100vw);
+z-index: 60;
+display: flex; align-items: flex-end; justify-content: center;
+background: rgba(65,50,61,.34);
+}
+.rm-ov[hidden] { display: none; }
+.rm-sheet {
+width: 100%; max-height: 88dvh;
+overflow-y: auto; overflow-x: hidden;
+overscroll-behavior: contain;
+-webkit-overflow-scrolling: touch;
+background: #fffaf7; color: #51434f;
+border-radius: 24px 24px 0 0;
+padding: 16px 15px calc(18px + var(--mochi-safe-bottom, env(safe-area-inset-bottom, 0px)));
+box-shadow: 0 -12px 40px rgba(66,48,59,.18);
+scrollbar-width: thin; scrollbar-color: #e6dce3 transparent;
+position: relative;
+}
+.rm-sheet-head { padding-right: 40px; margin-bottom: 12px; }
+.rm-sheet-head h2 { margin: 2px 0 3px; font-size: 17px; color: #51434f; }
+.rm-sheet-head p { margin: 0; font-size: 10.5px; color: #958692; line-height: 1.6; }
+.rm-x {
+position: absolute; top: 10px; right: 10px; z-index: 2;
+width: 34px; height: 34px; border: 0; border-radius: 50%;
+background: rgba(255,255,255,.85); color: #958692; font-size: 14px;
+cursor: pointer;
+}
+.rm-h3 { margin: 14px 0 8px; font-size: 12px; color: #51434f; }
+.rm-h3 small { font-weight: 400; color: #958692; font-size: 9.5px; }
+.rm-note { margin: 8px 0 0; font-size: 10px; color: #958692; line-height: 1.65; }
+.rm-soft, .rm-primary {
+border: 0; border-radius: 12px; min-height: 36px; padding: 0 12px;
+font-size: 11.5px; cursor: pointer; font-family: inherit;
+}
+.rm-soft { background: #f3ecf1; color: #7d697a; }
+.rm-soft:active { background: #e8ddec; }
+.rm-primary { background: #51434f; color: #fff; }
+.rm-primary:active { opacity: .86; }
+.rm-block { display: block; width: 100%; margin-top: 12px; }
+.rm-search {
+flex: 1 1 auto; min-width: 0; min-height: 36px;
+border: 1px solid rgba(94,70,87,.12); border-radius: 11px;
+background: #fff; padding: 0 10px; font-size: 11.5px; color: #51434f; font-family: inherit;
+}
+.rm-toggle {
+flex: 0 0 auto; min-height: 36px; padding: 0 9px;
+border: 1px solid rgba(94,70,87,.12); border-radius: 11px;
+background: #fff; color: #958692; font-size: 10.5px; cursor: pointer;
+}
+.rm-toggle.active { background: #e7f0e9; color: #668271; border-color: #d5e3d8; }
+.rm-shop-tools { display: flex; gap: 7px; }
+.rm-cats { display: flex; gap: 5px; overflow-x: auto; padding: 10px 0 2px; scrollbar-width: none; }
+.rm-cats::-webkit-scrollbar { display: none; }
+.rm-cat {
+flex: 0 0 auto; min-height: 32px; padding: 0 11px;
+border: 0; border-radius: 10px; background: transparent;
+color: #958692; font-size: 11px; cursor: pointer;
+}
+.rm-cat.active { background: #eee8f5; color: #796588; font-weight: 700; }
+.rm-goods { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; padding: 10px 0 4px; }
+.rm-good {
+border: 1px solid rgba(94,70,87,.10); border-radius: 15px;
+background: #fff; padding: 8px; min-width: 0; position: relative;
+}
+.rm-good-art { height: 74px; border-radius: 11px; display: grid; place-items: center; overflow: hidden; background: #f8f1f1; }
+.rm-good-art svg { width: 100%; height: 100%; }
+.rm-good-name { margin: 7px 1px 2px; font-size: 11px; color: #51434f; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rm-good-desc { margin: 0 1px 8px; font-size: 9px; color: #958692; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rm-good-foot { display: flex; align-items: center; justify-content: space-between; gap: 5px; }
+.rm-price { font-size: 10.5px; color: #a27e4f; font-weight: 700; white-space: nowrap; }
+.rm-buy {
+border: 0; border-radius: 9px; min-height: 32px; padding: 0 9px;
+background: #f3edf3; color: #7d697a; font-size: 10px;
+cursor: pointer; white-space: nowrap;
+}
+.rm-buy.owned { background: #e7f0e9; color: #668271; }
+.rm-owned-badge {
+position: absolute; top: 12px; left: 12px;
+font-size: 8.5px; background: rgba(255,255,255,.86);
+padding: 2px 5px; border-radius: 6px; color: #8b7c85;
+}
+.rm-empty { grid-column: 1 / -1; padding: 30px 10px; text-align: center; color: #958692; font-size: 11.5px; }
+.rm-empty button { margin-top: 10px; }
+.rm-wtabs { display: flex; width: fit-content; margin: 0 auto 12px; padding: 3px; border-radius: 12px; background: #f1e9ef; }
+.rm-wtab {
+min-height: 32px; padding: 0 14px; border: 0; border-radius: 9px;
+background: transparent; color: #958692; font-size: 11px; cursor: pointer;
+}
+.rm-wtab.active { background: #fff; color: #725f77; box-shadow: 0 3px 10px rgba(82,60,74,.08); }
+.rm-dress { display: flex; gap: 11px; align-items: stretch; }
+.rm-preview {
+flex: 0 0 104px; border-radius: 18px;
+background: linear-gradient(160deg, #f3e5e8, #e9e5f1);
+display: flex; flex-direction: column; align-items: center; justify-content: center;
+padding: 12px 7px; text-align: center;
+}
+.rm-pav {
+width: 66px; height: 66px; border-radius: 50%; overflow: hidden;
+background: #dec7d5; border: 4px solid rgba(255,255,255,.9);
+display: grid; place-items: center; color: #fff; font-size: 22px;
+box-shadow: 0 8px 20px rgba(88,61,79,.13);
+}
+.rm-pav img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rm-pname { margin-top: 9px; font-size: 12px; font-weight: 700; color: #51434f; }
+.rm-plook {
+margin-top: 6px; padding: 4px 7px; border-radius: 9px;
+background: rgba(255,255,255,.75); font-size: 9.5px;
+color: #6f5c76; display: flex; align-items: center; gap: 4px;
+max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.rm-plook svg { width: 15px; height: 15px; flex: 0 0 auto; }
+.rm-plook span { overflow: hidden; text-overflow: ellipsis; }
+.rm-upload {
+margin-top: 8px; border: 0; background: transparent;
+color: #8c7686; font-size: 9px; cursor: pointer; padding: 5px 2px;
+}
+.rm-dress-main { flex: 1 1 auto; min-width: 0; }
+.rm-wcats { display: flex; gap: 5px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: none; }
+.rm-wcats::-webkit-scrollbar { display: none; }
+.rm-wcat {
+flex: 0 0 auto; min-height: 32px; padding: 0 10px;
+border: 0; border-radius: 9px; background: #f5eff3; color: #958692;
+font-size: 10px; cursor: pointer;
+}
+.rm-wcat.active { background: #e5d9eb; color: #725d7c; }
+.rm-outfits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+.rm-outfit {
+border: 1px solid rgba(94,70,87,.10); border-radius: 12px;
+background: #fff; padding: 8px 3px; cursor: pointer;
+font-size: 9px; color: #958692; min-height: 62px;
+white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.rm-outfit svg { display: block; width: 32px; height: 32px; margin: 0 auto 4px; }
+.rm-outfit.active { border-color: #bca5c8; background: #f4edf6; color: #6f5c76; }
+.rm-dress-actions { display: flex; gap: 7px; margin-top: 9px; }
+.rm-dress-actions button { flex: 1 1 0; min-width: 0; }
+.rm-lookbook { margin-top: 14px; padding: 11px; border-radius: 16px; background: #f4f0f5; }
+.rm-lookbook-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 9px; font-size: 11px; color: #51434f; }
+.rm-lookbook-head .rm-soft { min-height: 32px; font-size: 10px; }
+.rm-look-slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.rm-look-slot { display: flex; min-width: 0; border: 1px solid rgba(94,70,87,.10); border-radius: 10px; background: #fff; overflow: hidden; }
+.rm-look-load {
+flex: 1 1 auto; min-width: 0; min-height: 32px; border: 0; background: transparent;
+padding: 0 6px; color: #766373; font-size: 9px; cursor: pointer;
+white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.rm-look-save {
+flex: 0 0 auto; min-height: 32px; border: 0; border-left: 1px solid rgba(94,70,87,.10);
+background: #faf7fa; color: #958692; font-size: 9px; padding: 0 6px; cursor: pointer;
+}
+.rm-chance { margin-top: 13px; padding: 12px; border-radius: 17px; background: #f7f0f3; }
+.rm-chance-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 11.5px; color: #51434f; }
+.rm-chance-val { color: #80688b; font-family: Georgia, serif; font-size: 19px; font-weight: 700; }
+.rm-range { width: 100%; height: 30px; margin: 6px 0 0; accent-color: #ad96be; cursor: pointer; }
+.rm-chance-labels { display: flex; justify-content: space-between; font-size: 8.5px; color: #958692; }
+.rm-beh-row { display: grid; grid-template-columns: 66px 1fr 38px; align-items: center; gap: 8px; margin-top: 6px; font-size: 10px; color: #6f5c6b; }
+.rm-beh-row input { width: 100%; height: 28px; accent-color: #9db9a8; }
+.rm-beh-row output { text-align: right; font-weight: 700; color: #668271; font-size: 10px; }
+.rm-try-row { display: flex; gap: 7px; margin-top: 9px; }
+.rm-try-row button { flex: 1 1 0; min-width: 0; font-size: 10px; padding: 0 6px; }
+.rm-trial { min-height: 15px; margin: 8px 0 0; text-align: center; font-size: 10px; color: #7d6879; line-height: 1.5; }
+.rm-plan { padding: 9px; border-radius: 18px; background: #f1e9ee; }
+.rm-plan svg { display: block; width: 100%; height: auto; }
+.rm-map-room { cursor: pointer; }
+.rm-map-room rect { fill: #fffaf7; stroke: #b8a4b1; stroke-width: 3; transition: fill .18s; }
+.rm-map-room.active rect { fill: #e4d9eb; stroke: #967da5; }
+.rm-map-room text { fill: #75616e; pointer-events: none; }
+.rm-map-room.active text { fill: #68526f; font-weight: bold; }
+.rm-plan-cur { margin: 9px 0 0; text-align: center; font-size: 10px; color: #958692; }
+.rm-themes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.rm-theme {
+border: 1px solid rgba(94,70,87,.10); border-radius: 13px;
+background: #fff; padding: 10px 6px; cursor: pointer; text-align: center;
+min-height: 74px;
+}
+.rm-theme.active { border-color: #bba4c4; background: #f8f3fa; }
+.rm-theme strong { display: block; font-size: 10.5px; color: #51434f; margin: 6px 0 2px; }
+.rm-theme small { color: #958692; font-size: 8.5px; line-height: 1.4; display: block; }
+.rm-theme-colors { display: flex; justify-content: center; gap: 4px; }
+.rm-theme-colors i { width: 20px; height: 20px; border-radius: 7px; border: 2px solid #fff; box-shadow: 0 2px 7px rgba(70,50,60,.1); }
+.rm-swatches { display: flex; gap: 8px; flex-wrap: wrap; }
+.rm-swatch {
+width: 46px; height: 46px; border-radius: 14px; border: 2px solid #fff;
+box-shadow: 0 3px 10px rgba(70,50,60,.12); cursor: pointer; padding: 0;
+position: relative;
+}
+.rm-swatch.active::after {
+content: '✓'; position: absolute; inset: 0;
+display: grid; place-items: center;
+color: #fff; font-size: 16px; text-shadow: 0 1px 4px rgba(0,0,0,.35);
+}
+.rm-focus-intro { text-align: center; margin-bottom: 2px; }
+.rm-focus-intro h2 { margin: 3px 0 3px; font-size: 17px; }
+.rm-focus-intro p { margin: 0; font-size: 10.5px; color: #958692; }
+.rm-timer-scene { height: 82px; display: grid; place-items: end center; }
+.rm-timer-scene svg { width: 168px; height: 96px; overflow: visible; }
+.rm-tmode { display: flex; width: fit-content; margin: 6px auto 10px; padding: 3px; border-radius: 12px; background: #f0e8ee; }
+.rm-tmode-btn {
+min-height: 32px; padding: 0 13px; border: 0; border-radius: 9px;
+background: transparent; color: #958692; font-size: 10.5px; cursor: pointer;
+}
+.rm-tmode-btn.active { background: #fff; color: #735f7d; box-shadow: 0 3px 9px rgba(82,60,74,.08); }
+.rm-ring {
+width: 156px; height: 156px; border-radius: 50%; margin: 0 auto 10px;
+display: grid; place-items: center; position: relative;
+background: conic-gradient(#b7a5cf var(--progress, 0%), #eee6ed 0);
+}
+.rm-ring::before { content: ''; position: absolute; inset: 6px; border-radius: 50%; background: #fffaf7; }
+.rm-ring-in { position: relative; text-align: center; }
+.rm-timer-text { font-family: Georgia, serif; font-size: 34px; line-height: 1.1; font-variant-numeric: tabular-nums; color: #51434f; }
+.rm-timer-state { margin-top: 5px; font-size: 9.5px; color: #958692; }
+.rm-presets { display: flex; justify-content: center; gap: 7px; margin: 0 0 10px; }
+.rm-presets[hidden] { display: none; }
+.rm-preset {
+min-height: 32px; padding: 0 12px; border: 1px solid rgba(94,70,87,.12);
+border-radius: 11px; background: #fff; color: #6f5c6b; font-size: 10.5px; cursor: pointer;
+}
+.rm-preset.active { background: #eee8f5; border-color: #d7c9e4; color: #7a6489; }
+.rm-task {
+width: 100%; min-height: 38px; border: 1px solid rgba(94,70,87,.12);
+border-radius: 12px; background: #fff; padding: 0 11px;
+font-size: 11.5px; color: #51434f; font-family: inherit; margin-bottom: 9px;
+}
+.rm-focus-actions { display: flex; gap: 8px; }
+.rm-focus-actions .rm-primary { flex: 1 1 auto; }
+.rm-focus-actions .rm-soft { flex: 0 0 auto; }
+.rm-companion { margin: 10px 0 0; text-align: center; font-size: 10.5px; color: #887381; min-height: 16px; line-height: 1.6; }
+.rm-reward { margin: 7px 0 0; text-align: center; font-size: 9.5px; color: #958692; line-height: 1.6; }
+.rm-focus-sum { margin-top: 11px; padding: 11px; border-radius: 15px; background: #f5f0f4; }
+.rm-focus-sum-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 10.5px; color: #51434f; }
+.rm-focus-sum-head strong { color: #806c89; }
+.rm-flog {
+display: flex; justify-content: space-between; gap: 10px;
+padding-top: 8px; margin-top: 8px;
+border-top: 1px solid rgba(94,70,87,.07);
+color: #958692; font-size: 9.5px;
+}
+.rm-flog span:first-child { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.rm-flog span:last-child { flex: 0 0 auto; color: #7b6875; }
+.rm-fempty { margin: 8px 0 0; text-align: center; font-size: 9.5px; color: #958692; }
+.rm-sense-acts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 4px; }
+.rm-sense-acts button { min-height: 40px; }
+.rm-info-body { white-space: pre-line; font-size: 11px; line-height: 1.9; color: #6f5c6b; }
+.rm-toast {
+position: fixed; left: 50%; bottom: calc(26px + var(--mochi-safe-bottom, env(safe-area-inset-bottom, 0px)));
+transform: translate(-50%, 14px);
+z-index: 75; max-width: min(340px, calc(100vw - 32px));
+padding: 10px 15px; border-radius: 13px;
+background: rgba(75,61,72,.94); color: #fff;
+font-size: 11.5px; line-height: 1.6; text-align: center;
+opacity: 0; pointer-events: none; transition: opacity .22s, transform .22s;
+box-shadow: 0 10px 35px rgba(58,43,53,.18);
+}
+.rm-toast.show { opacity: 1; transform: translate(-50%, 0); }
+.room-avatar { transition: transform .68s ease; }
+.room-avatar .avatar-motion { transform-box: fill-box; transform-origin: center bottom; transition: transform .25s ease; }
+.room-avatar.walking .avatar-motion { animation: rmBob .46s ease-in-out infinite; }
+.room-avatar.seated .avatar-motion { transform: translateY(6px) scale(.92); }
+@keyframes rmBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
 @media (prefers-reduced-motion: reduce) {
-#page-room *,
-#page-room *::before,
-#page-room *::after {
+#page-room *, #page-room *::before, #page-room *::after {
 animation-duration: .01ms !important;
 animation-iteration-count: 1 !important;
 transition-duration: .01ms !important;
 }
 }
-[data-theme="dark"] .r-chip,
-[data-theme="dark"] .r-sense-out,
-[data-theme="dark"] .r-bar button { color: #eee; background: rgba(40,40,48,.66); border-color: rgba(255,255,255,.08); }
 #page-drift { overflow: hidden; }
 .drift-scroll {
 flex: 1; overflow-y: auto;
@@ -10175,16 +10239,16 @@ background: transparent !important;
 padding: 10px 12px;
 gap: 12px;
 }
-[data-chat-style="wechat"] #page-chat .msg-bubble.msg-bubble {
+[data-chat-style="wechat"] .msg-bubble {
 padding: 9px 12px;
-border-radius: 10px !important;
+border-radius: 10px;
 box-shadow: none !important;
 border: none !important;
 font-size: 15px;
 line-height: 1.5;
 position: relative;
 }
-[data-chat-style="wechat"] #page-chat .msg-in .msg-bubble.msg-bubble {
+[data-chat-style="wechat"] .msg-in .msg-bubble {
 background: #FFFFFF !important;
 color: #111111 !important;
 border: none !important;
@@ -10199,7 +10263,7 @@ border-top: 5px solid transparent;
 border-bottom: 5px solid transparent;
 border-right: 5px solid #FFFFFF;
 }
-[data-chat-style="wechat"] #page-chat .msg-out .msg-bubble.msg-bubble {
+[data-chat-style="wechat"] .msg-out .msg-bubble {
 background: #95EC69 !important;
 color: #000000 !important;
 border: none !important;
@@ -10278,9 +10342,9 @@ background: #F7F7F7;
 border: 1px solid #E5E5E5;
 border-radius: 4px;
 }
-[data-chat-style="wechat"] #page-chat .msg-bubble.msg-bubble:has(> .msg-img:only-child),
-[data-chat-style="wechat"] #page-chat .msg-bubble.msg-bubble:has(> .msg-img-big:only-child),
-[data-chat-style="wechat"] #page-chat .msg-bubble.msg-bubble:has(> .msg-img-sm:only-child) {
+[data-chat-style="wechat"] .msg-bubble:has(> .msg-img:only-child),
+[data-chat-style="wechat"] .msg-bubble:has(> .msg-img-big:only-child),
+[data-chat-style="wechat"] .msg-bubble:has(> .msg-img-sm:only-child) {
 background: transparent !important;
 border: none !important;
 box-shadow: none !important;
@@ -10293,12 +10357,6 @@ display: inline-block !important;
 [data-chat-style="wechat"] .msg-bubble:has(> .msg-img-big:only-child)::before,
 [data-chat-style="wechat"] .msg-bubble:has(> .msg-img-sm:only-child)::before {
 display: none !important;
-}
-/* 微信风格：表情/图片消息改为顶部对齐，让图片上端与头像上端齐平（同真实微信） */
-[data-chat-style="wechat"] .msg:has(> .msg-bubble > .msg-img:only-child),
-[data-chat-style="wechat"] .msg:has(> .msg-bubble > .msg-img-big:only-child),
-[data-chat-style="wechat"] .msg:has(> .msg-bubble > .msg-img-sm:only-child) {
-align-items: flex-start !important;
 }
 [data-chat-style="wechat"] .msg-img-big,
 [data-chat-style="wechat"] .msg-bubble:has(> .msg-img-big:only-child) .msg-img {
@@ -10358,7 +10416,7 @@ border-radius: 10px !important;
 border: none !important;
 box-shadow: none !important;
 }
-[data-chat-style="wechat"][data-theme="dark"] #page-chat .msg-in .msg-bubble.msg-bubble {
+[data-chat-style="wechat"][data-theme="dark"] .msg-in .msg-bubble {
 background: #2C2C2E !important;
 color: #F0F0F0 !important;
 }
@@ -10396,17 +10454,44 @@ color: #777;
 [data-chat-style="wechat"][data-theme="dark"] .chat-input-row button:not(.chat-send) {
 color: #CCC;
 }
-/* 非微信风格：彻底禁掉气泡尖角尾巴。默认设计本身没有尾巴，这里兜底防止
-   切换风格/导入美化后残留的 ::before 三角（如绿色小尖角）继续显示。 */
-html:not([data-chat-style="wechat"]) .msg-bubble::before,
-html:not([data-chat-style="wechat"]) #page-chat .msg-in .msg-bubble.msg-bubble::before,
-html:not([data-chat-style="wechat"]) #page-chat .msg-out .msg-bubble.msg-bubble::before,
-html:not([data-chat-style="wechat"]) #page-fav .msg-in .msg-bubble.msg-bubble::before,
-html:not([data-chat-style="wechat"]) #page-fav .msg-out .msg-bubble.msg-bubble::before,
-html:not([data-chat-style="wechat"]) #page-group-chat .msg-in .msg-bubble.msg-bubble::before,
-html:not([data-chat-style="wechat"]) #page-group-chat .msg-out .msg-bubble.msg-bubble::before {
-content: none !important;
-display: none !important;
+[data-chat-style="wechat"] #page-chat .msg-bubble.msg-bubble {
+padding: 9px 12px;
+border-radius: 10px !important;
+box-shadow: none !important;
+border: none !important;
+font-size: 15px;
+line-height: 1.5;
+position: relative;
+}
+[data-chat-style="wechat"] #page-chat .msg-in .msg-bubble.msg-bubble {
+background: #FFFFFF !important;
+color: #111111 !important;
+border: none !important;
+}
+[data-chat-style="wechat"] #page-chat .msg-out .msg-bubble.msg-bubble {
+background: #95EC69 !important;
+color: #000000 !important;
+border: none !important;
+}
+[data-chat-style="wechat"] #page-chat .msg-bubble.msg-bubble:has(> .msg-img:only-child),
+[data-chat-style="wechat"] #page-chat .msg-bubble.msg-bubble:has(> .msg-img-big:only-child),
+[data-chat-style="wechat"] #page-chat .msg-bubble.msg-bubble:has(> .msg-img-sm:only-child) {
+background: transparent !important;
+border: none !important;
+box-shadow: none !important;
+border-radius: 0 !important;
+padding: 0 !important;
+max-width: none !important;
+display: inline-block !important;
+}
+[data-chat-style="wechat"] .msg:has(> .msg-bubble > .msg-img:only-child),
+[data-chat-style="wechat"] .msg:has(> .msg-bubble > .msg-img-big:only-child),
+[data-chat-style="wechat"] .msg:has(> .msg-bubble > .msg-img-sm:only-child) {
+align-items: flex-start !important;
+}
+[data-chat-style="wechat"][data-theme="dark"] #page-chat .msg-in .msg-bubble.msg-bubble {
+background: #2C2C2E !important;
+color: #F0F0F0 !important;
 }
 </style>
 </head>
@@ -10650,9 +10735,9 @@ display: none !important;
     <div class="splash-footcard">
       <!-- v3.8.y：底部版本块——两行：名称+版本 / 部署时间+实时秒数（实时秒写入 #splash-ver-live） -->
       <!-- #570：第三行开屏新版检测（ver-check.js 渲染）：检测中 / ✓已是最新 / ⇩有新版本可点更新 -->
-      <div class="splash-ver" id="splash-ver" data-build-ts="1794743528204">
-        <span class="sv-app">Mochi 字卡传讯 <b>v3.26.570</b></span>
-        <span class="sv-deploy">部署于 2026-11-15 19:52<span id="splash-ver-live"></span></span>
+      <div class="splash-ver" id="splash-ver" data-build-ts="1795774435377">
+        <span class="sv-app">Mochi 字卡传讯 <b>v3.26.584</b></span>
+        <span class="sv-deploy">部署于 2026-11-27 18:13<span id="splash-ver-live"></span></span>
         <span class="sv-check" id="splash-ver-check" hidden></span>
       </div>
       <!-- v3.5.120：数据（IndexedDB 回填）加载完成前不显示「点击进入」按钮，
@@ -10974,7 +11059,7 @@ display: none !important;
 <div class="app-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11L12 4l8.5 7"/><path d="M5.8 9.6V20h12.4V9.6"/><path d="M10 20v-5.4h4V20"/></svg></div>
 <div class="app-name">房间</div>
 </div>
-<!-- 本页动态注入 喝水/吃什么/计划打卡/番茄钟（p2-features.js，喝水排在本页静态图标之后；存钱罐已让位给计划打卡，可在桌面编辑模式加回） -->
+<!-- 本页动态注入 喝水/吃什么/存钱罐/番茄钟（p2-features.js，喝水排在本页静态图标之后） -->
 </div>
       </div><!-- /page-slide 第三页 -->
       </div><!-- /desktop-pages -->
@@ -12132,7 +12217,7 @@ display: none !important;
         <div class="set-row" id="row-changelog">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 12c0-5.5 3.5-10 10-10 3.7 0 7 2 8.8 5M22 12c0 5.5-3.5 10-10 10-3.7 0-7-2-8.8-5"/></svg></div>
           <div class="txt">版本与更新<span class="sub">当前版本 · 一键更新到最新（更新摘要见开屏公告）</span></div>
-          <div class="val" id="about-ver-val">v3.26.570</div>
+          <div class="val" id="about-ver-val">v3.26.584</div>
           <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></div>
         </div>
         <!-- #606 开源与致谢：开源/私有部署说明 + 灵感来源与致谢（内容与功能介绍页同源，做成独立入口） -->
@@ -12201,7 +12286,7 @@ display: none !important;
         </div>
       </div>
       </div><!-- /them-sec about -->
-      <div class="ver">Mochi 字卡传讯 v3.26.570</div>
+      <div class="ver">Mochi 字卡传讯 v3.26.584</div>
       <div class="ver-credit">原版小红书@言序（1842523578）</div>
       <!-- v3.27.x：设置页底部防骗声明 -->
       <div class="set-alert">
@@ -12595,7 +12680,7 @@ display: none !important;
             <div class="lic-hero-top">
               <div class="lic-title">Mochi 字卡传讯</div>
               <span class="lic-badge">原版</span>
-              <span class="lic-ver">v3.26.570</span>
+              <span class="lic-ver">v3.26.584</span>
             </div>
             <div class="lic-p">原创极简风情侣字卡传讯，不是小手机：黑白灰简约设计，数据全部保存在本地、无需联网；所有内容均为代码触发、按概率运行，联系方可主动发送聊天消息。代码从零编写并完全开源——本作即原版。</div>
             <!-- v3.26.x #648：原版口径澄清——唯一原版使用网站＋其他版本均为开放二传二改产生的二传/二改版 -->
@@ -12797,7 +12882,7 @@ display: none !important;
           <div class="lic-li">和 TA 一起摸鱼打卡：摸鱼值 / 工作值双方随机增长，打卡横幅统计摸鱼天数，摸鱼抓包彩蛋涨值翻倍</div>
           <div class="lic-li">第一页图标：聊天、群聊（开启群聊模式后显示）、主页、信箱、朋友圈、日历、纪念、占卜（开启群聊模式期间收起，改用 设置 → 工具 → 占卜 打开）、收藏</div>
           <div class="lic-li">第二页：音乐播放器卡、本周日常、周末倒计时；图标——音乐、聊天统计、提问记录、寻踪、花园、此间、同频、伸手</div>
-          <div class="lic-li">第三页：经期倒计时大卡、今日备忘 / 今天的心情、备忘录状态横幅；图标——经期记录、记账、梦角档案、我的档案、房间、备忘录、喝水、吃什么、计划打卡、番茄钟</div>
+          <div class="lic-li">第三页：经期倒计时大卡、今日备忘 / 今天的心情、备忘录状态横幅；图标——经期记录、记账、梦角档案、我的档案、房间、备忘录、喝水、吃什么、存钱罐、番茄钟</div>
           <div class="lic-li">心意市集 / 心意柜图标成组自动注入桌面</div>
           <div class="lic-li">装修模式：编辑布局、添加卡片、点图标换图、卡片设背景、长按拖拽跨页摆放、恢复图标</div>
           <div class="lic-li">手机桌面美化：主题色、桌面字号、卡片大小、组件圆角、内置壁纸预设、背景模糊遮罩、每页独立背景图</div>
@@ -12903,7 +12988,6 @@ display: none !important;
           <div class="lic-li">【喝水】今日杯数进度环 + 近 7 天柱状图，目标杯数 / 杯量自定义；TA 定时催喝水、达标夸奖，战报可发到聊天</div>
           <div class="lic-li">【吃什么】随机抽菜或转盘抽取，多菜单管理与批量编辑，「问 TA」把菜名发到聊天征求意见；饭点有吃饭提醒（概率可调）</div>
           <div class="lic-li">【存钱罐】存取 + 多个小心愿目标（可请 TA 当监督人），25% / 50% / 75% 进度里程碑庆祝，TA 碎碎念回应与偷偷塞硬币彩蛋</div>
-          <div class="lic-li">【计划打卡】每日计划列表，点一下打卡，单计划连续天数与全勤连续天数，TA 鼓励字卡，全部完成时 TA 发消息夸你</div>
           <div class="lic-li">【番茄钟】专注 / 小憩 / 长休三档计时（时长可调），🍅 今日与累计统计，铃声 / 本地通知，退回桌面有陪伴模式悬浮条</div>
           <div class="lic-li">【记账】支出收入与自定义分类、月 / 周 / 年视角切换、月度预算进度条、收支柱状图、分类占比环形图与 TOP 排行、流水搜索过滤</div>
             </div>
@@ -16366,35 +16450,297 @@ display: none !important;
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>
         </span>
       </div>
-      <div class="room-stage">
-        <div class="r-hud">
-          <span class="r-chip" id="room-chip-lv">🏡 Lv.1</span>
-          <span class="r-chip" id="room-chip-cf">舒适度 ★☆☆☆☆</span>
-          <span class="r-chip" id="room-chip-cap">家具 0/9</span>
-          <span class="r-chip" id="room-chip-pt">🏠 0</span>
-        </div>
-        <div class="r-scene" id="room-scene">
-          <div class="r-wall wall-cream" id="room-wall">
-            <div class="r-door"></div>
-            <div class="r-window wa" id="room-win-a"><span class="r-sky" id="room-sky-a">☀️</span></div>
-            <div class="r-window wb" id="room-win-b"><span class="r-sky" id="room-sky-b">☀️</span></div>
+      <div class="rm-scroll" id="rm-scroll">
+        <section class="rm-card" aria-label="小屋场景">
+          <div class="rm-meta">
+            <div class="rm-title"><i class="rm-live" aria-hidden="true"></i><h2 id="rm-room-name">午后奶油小屋</h2></div>
+            <button class="rm-mini" id="rm-undo-btn" type="button" disabled title="撤销上一步布置">↶ 撤销</button>
+            <button class="rm-mini" id="rm-map-btn" type="button">▦ 地图</button>
           </div>
-          <div class="r-floor floor-wood" id="room-floor"></div>
-          <div id="room-ta"><i class="r-ta-glow"></i></div>
-          <div class="r-bubble" id="room-bubble" hidden></div>
-          <div class="r-banner" id="room-banner" hidden>
-            <span id="room-banner-txt"></span>
-            <button id="room-banner-cancel" type="button">取消</button>
+          <div class="rm-view-switch" id="rm-view-switch" aria-label="房间视角">
+            <button class="rm-view active" data-view="iso" type="button">3D 立体</button>
+            <button class="rm-view" data-view="flat" type="button">横屏平面</button>
           </div>
+          <div class="rm-scene" id="room-scene">
+            <svg id="roomSvg" viewBox="0 0 1100 730" role="img" aria-label="立体房间">
+              <defs>
+                <linearGradient id="rmWindowSky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#cbdcf0"/><stop offset="1" stop-color="#fae1c4"/></linearGradient>
+                <linearGradient id="rmFloorShine" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+                <filter id="rmSoftShadow" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#6d5360" flood-opacity=".16"/></filter>
+                <filter id="rmItemShadow" x="-40%" y="-40%" width="180%" height="200%"><feDropShadow dx="0" dy="7" stdDeviation="5" flood-color="#5c424e" flood-opacity=".20"/></filter>
+                <filter id="rmGlow"><feGaussianBlur stdDeviation="12"/></filter>
+                <clipPath id="rmWindowClip"><polygon points="703,173 895,225 895,394 703,328"/></clipPath>
+                <clipPath id="rmFloorClip"><polygon points="120,535 550,385 980,540 550,716"/></clipPath>
+              </defs>
+              <ellipse cx="550" cy="679" rx="442" ry="39" fill="#8f7884" opacity=".12" filter="url(#rmGlow)"/>
+              <g id="rmIsoScene"></g>
+              <g id="rmFurnLayer"></g>
+              <g id="rmAvatarLayer"></g>
+            </svg>
+            <svg id="flatRoomSvg" viewBox="0 0 1100 650" role="img" aria-label="横屏平面房间" hidden>
+              <defs>
+                <linearGradient id="rmFlatWindowSky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#cbdcf0"/><stop offset="1" stop-color="#fae1c4"/></linearGradient>
+                <filter id="rmFlatItemShadow" x="-40%" y="-40%" width="180%" height="200%"><feDropShadow dx="0" dy="7" stdDeviation="5" flood-color="#5c424e" flood-opacity=".20"/></filter>
+                <clipPath id="rmFlatWindowClip"><rect x="734" y="128" width="208" height="218" rx="3"/></clipPath>
+              </defs>
+              <g id="rmFlatScene"></g>
+              <g id="rmFlatFurnLayer"></g>
+              <g id="rmFlatAvatarLayer"></g>
+            </svg>
+            <div class="rm-badge" id="rm-badge">ROOM 01 · 3D 晴日</div>
+            <div class="rm-speech" id="rm-speech"></div>
+            <div class="rm-hint">点地面走过去 · 拖家具调位置 · 点梦角聊聊天</div>
+          </div>
+          <div class="rm-status" id="room-status">…</div>
+          <div class="rm-sel" id="rm-sel" hidden>
+            <span class="rm-sel-name" id="rm-sel-name">家具</span>
+            <button class="rm-mini" id="rm-use-btn" type="button">使用</button>
+            <button class="rm-mini" id="rm-color-btn" type="button">换色</button>
+            <button class="rm-mini" id="rm-store-btn" type="button">收回</button>
+            <button class="rm-mini" id="rm-done-btn" type="button">完成</button>
+          </div>
+        </section>
+
+        <div class="r-bar" id="rm-tools">
+          <button id="room-btn-inv" type="button">🛒 商场</button>
+          <button id="rm-wardrobe-btn" type="button">👗 衣柜</button>
+          <button id="rm-map-tool" type="button">▦ 地图</button>
+          <button id="rm-focus-btn" type="button">⏱ 陪伴</button>
+          <button id="rm-wish-btn" type="button">⭐ 心愿</button>
+          <button id="room-btn-sense" type="button">💫 感应</button>
+          <button id="room-btn-deco" type="button">🎨 装扮</button>
         </div>
-        <div class="r-status" id="room-status">…</div>
-        <div class="r-sense-out" id="room-sense-out" hidden></div>
-        <div class="r-bar">
-          <button id="room-btn-inv" type="button">家具仓</button>
-          <button id="room-btn-sense" type="button">感应</button>
-          <button id="room-btn-deco" type="button">装扮</button>
-        </div>
+
+        <section class="rm-progress" id="rm-wish" aria-label="小屋心动值与今日小心愿">
+          <div class="rm-comfort-head">
+            <div class="rm-comfort-copy">
+              <div class="rm-eyebrow">OUR COZY HOME</div>
+              <strong>小屋心动值</strong>
+              <p id="rm-comfort-note">每一件喜欢的家具，都让这里更像家</p>
+            </div>
+            <div class="rm-comfort-score"><span id="rm-comfort-score">0</span><small> / 100</small></div>
+          </div>
+          <div class="rm-track" aria-hidden="true"><i id="rm-comfort-fill" style="width:0%"></i></div>
+          <div class="rm-goal-heading"><strong>今日小心愿</strong><span class="rm-coin" id="rm-coins">🪙 0</span></div>
+          <div class="rm-goals" id="rm-goals"></div>
+        </section>
       </div>
+
+      <div class="rm-ov" id="rm-shop-ov" hidden>
+        <section class="rm-sheet" role="dialog" aria-modal="true" aria-label="云朵家居商场">
+          <button class="rm-x" id="rm-shop-close" type="button" aria-label="关闭">✕</button>
+          <div class="rm-sheet-head">
+            <div class="rm-eyebrow">MOCHI FURNITURE</div>
+            <h2>云朵家居商场</h2>
+            <p id="rm-shop-note">“如果铺一张软软的地毯，午后就可以坐在阳光下看书了。”</p>
+          </div>
+          <div class="rm-shop-tools">
+            <input class="rm-search" id="rm-shop-search" type="search" maxlength="20" placeholder="搜索家具，例如：书架" aria-label="搜索家具">
+            <button class="rm-toggle" id="rm-shop-inv" type="button" aria-pressed="false">只看仓库</button>
+          </div>
+          <div class="rm-cats" id="rm-shop-cats"></div>
+          <div class="rm-goods" id="rm-shop-grid"></div>
+        </section>
+      </div>
+
+      <div class="rm-ov" id="rm-wardrobe-ov" hidden>
+        <section class="rm-sheet" role="dialog" aria-modal="true" aria-label="我们的衣柜">
+          <button class="rm-x" id="rm-wardrobe-close" type="button" aria-label="关闭">✕</button>
+          <div class="rm-sheet-head">
+            <div class="rm-eyebrow">OUR LITTLE WARDROBE</div>
+            <h2>我们的衣柜</h2>
+            <p>聊天头像配一条服饰带，不画人物形象</p>
+          </div>
+          <div class="rm-wtabs" id="rm-who-tabs">
+            <button class="rm-wtab active" data-person="me" type="button">给自己换装</button>
+            <button class="rm-wtab" data-person="partner" type="button">给梦角换装</button>
+          </div>
+          <div class="rm-dress">
+            <div class="rm-preview">
+              <div class="rm-pav" id="rm-preview-avatar">我</div>
+              <div class="rm-pname" id="rm-preview-name">我</div>
+              <div class="rm-plook" id="rm-preview-look"></div>
+              <button class="rm-upload" id="rm-upload-btn" type="button">上传聊天头像</button>
+              <input id="rm-avatar-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+            </div>
+            <div class="rm-dress-main">
+              <h3 class="rm-h3">服饰衣橱 · 自由搭配</h3>
+              <div class="rm-wcats" id="rm-wcats">
+                <button class="rm-wcat active" data-cat="set" type="button">套装</button>
+                <button class="rm-wcat" data-cat="top" type="button">上衣</button>
+                <button class="rm-wcat" data-cat="bottom" type="button">裤子</button>
+                <button class="rm-wcat" data-cat="shoes" type="button">鞋子</button>
+                <button class="rm-wcat" data-cat="held" type="button">手持物</button>
+              </div>
+              <div class="rm-outfits" id="rm-outfits"></div>
+              <div class="rm-dress-actions">
+                <button class="rm-soft" id="rm-random-outfit" type="button">随机搭一套</button>
+                <button class="rm-primary" id="rm-dress-done" type="button">好了，回房间</button>
+              </div>
+            </div>
+          </div>
+          <div class="rm-lookbook">
+            <div class="rm-lookbook-head"><strong>我们的搭配收藏</strong><button class="rm-soft" id="rm-match-look" type="button">双方穿同款</button></div>
+            <div class="rm-look-slots" id="rm-look-slots"></div>
+          </div>
+          <div class="rm-chance">
+            <div class="rm-chance-head"><strong>梦角自动换装概率</strong><span class="rm-chance-val" id="rm-chance-val">35%</span></div>
+            <input class="rm-range" id="rm-chance" type="range" min="0" max="100" step="5" value="35" aria-label="梦角自动换装概率">
+            <div class="rm-chance-labels"><span>0% · 只手动换</span><span>100% · 每次都换</span></div>
+            <p class="rm-note">每次完成番茄陪伴后，梦角会按这个概率换一套衣服。</p>
+          </div>
+          <div class="rm-chance">
+            <div class="rm-chance-head"><strong>梦角的小主意</strong><span>主动布置概率</span></div>
+            <div class="rm-beh-row"><label for="rm-beh-move">移动家具</label><input id="rm-beh-move" data-beh="move" type="range" min="0" max="100" step="5" value="30"><output id="rm-beh-move-val">30%</output></div>
+            <div class="rm-beh-row"><label for="rm-beh-recolor">家具换色</label><input id="rm-beh-recolor" data-beh="recolor" type="range" min="0" max="100" step="5" value="25"><output id="rm-beh-recolor-val">25%</output></div>
+            <div class="rm-beh-row"><label for="rm-beh-renovate">更换装修</label><input id="rm-beh-renovate" data-beh="renovate" type="range" min="0" max="100" step="5" value="15"><output id="rm-beh-renovate-val">15%</output></div>
+            <p class="rm-note">完成番茄陪伴后分别判断；设为 0% 就完全不会主动改动。</p>
+            <div class="rm-try-row">
+              <button class="rm-soft" id="rm-try-chance" type="button">按换装概率试一次</button>
+              <button class="rm-soft" id="rm-try-beh" type="button">按布置概率试一次</button>
+            </div>
+            <p class="rm-trial" id="rm-trial"></p>
+          </div>
+        </section>
+      </div>
+
+      <div class="rm-ov" id="rm-map-ov" hidden>
+        <section class="rm-sheet" role="dialog" aria-modal="true" aria-label="小屋地图">
+          <button class="rm-x" id="rm-map-close" type="button" aria-label="关闭">✕</button>
+          <div class="rm-sheet-head">
+            <div class="rm-eyebrow">OUR HOME MAP</div>
+            <h2>我们的小屋地图</h2>
+            <p>点户型图里的位置，就一起走过去</p>
+          </div>
+          <div class="rm-plan" id="rm-plan">
+            <svg viewBox="0 0 700 460" aria-label="可点击的小屋户型图">
+              <path d="M30 30H670V450H30Z" fill="#e6dce3" stroke="#9c8795" stroke-width="7"/>
+              <g class="rm-map-room active" data-room="living" role="button" tabindex="0">
+                <rect x="48" y="48" width="360" height="246" rx="8"/>
+                <text x="228" y="142" text-anchor="middle" font-size="23">客厅</text>
+                <text x="228" y="170" text-anchor="middle" font-size="12">一起发呆和喝茶</text>
+                <path d="M155 220v-38q0-15 15-15h116q15 0 15 15v38M145 183v42h166v-42" fill="none" stroke="#c3a9b6" stroke-width="6" stroke-linecap="round"/>
+              </g>
+              <g class="rm-map-room" data-room="bedroom" role="button" tabindex="0">
+                <rect x="408" y="48" width="244" height="184" rx="8"/>
+                <text x="530" y="112" text-anchor="middle" font-size="22">卧室</text>
+                <text x="530" y="139" text-anchor="middle" font-size="12">晚安和好梦</text>
+                <path d="M473 194v-42h114v42M465 195h130" fill="none" stroke="#c3a9b6" stroke-width="6" stroke-linecap="round"/>
+              </g>
+              <g class="rm-map-room" data-room="study" role="button" tabindex="0">
+                <rect x="408" y="232" width="244" height="200" rx="8"/>
+                <text x="530" y="300" text-anchor="middle" font-size="22">书房</text>
+                <text x="530" y="327" text-anchor="middle" font-size="12">安静陪伴的时光</text>
+                <path d="M466 378h128M480 378v27M580 378v27M510 350h45v28" fill="none" stroke="#c3a9b6" stroke-width="6" stroke-linecap="round"/>
+              </g>
+              <g class="rm-map-room" data-room="balcony" role="button" tabindex="0">
+                <rect x="48" y="294" width="360" height="138" rx="8"/>
+                <text x="228" y="348" text-anchor="middle" font-size="22">阳台</text>
+                <text x="228" y="375" text-anchor="middle" font-size="12">绿植、风和日落</text>
+                <path d="M325 410q-35-30 0-55q35 30 0 55M325 410v-55" fill="none" stroke="#9db9a8" stroke-width="5"/>
+              </g>
+            </svg>
+          </div>
+          <p class="rm-plan-cur" id="rm-plan-cur">当前位置：客厅 · 每个房间单独保存布置</p>
+          <h3 class="rm-h3">全屋风格套装 <small>只调整配色，不清空家具</small></h3>
+          <div class="rm-themes" id="rm-themes"></div>
+        </section>
+      </div>
+
+      <div class="rm-ov" id="rm-deco-ov" hidden>
+        <section class="rm-sheet" role="dialog" aria-modal="true" aria-label="小屋装修">
+          <button class="rm-x" id="rm-deco-close" type="button" aria-label="关闭">✕</button>
+          <div class="rm-sheet-head">
+            <div class="rm-eyebrow">RENOVATION</div>
+            <h2>小屋装修</h2>
+            <p>换一种墙漆和地板，今天的小家又不一样了</p>
+          </div>
+          <h3 class="rm-h3">墙漆</h3>
+          <div class="rm-swatches" id="rm-wall-swatches"></div>
+          <h3 class="rm-h3">地板</h3>
+          <div class="rm-swatches" id="rm-floor-swatches"></div>
+          <h3 class="rm-h3">全屋风格套装 <small>只调配色</small></h3>
+          <div class="rm-themes" id="rm-deco-themes"></div>
+        </section>
+      </div>
+
+      <div class="rm-ov" id="rm-focus-ov" hidden>
+        <section class="rm-sheet" role="dialog" aria-modal="true" aria-label="陪伴模式">
+          <button class="rm-x" id="rm-focus-close" type="button" aria-label="关闭">✕</button>
+          <div class="rm-focus-intro">
+            <div class="rm-eyebrow">STAY WITH YOU</div>
+            <h2>这一刻，我陪着你</h2>
+            <p>不用一直说话，安静做事也是一种陪伴</p>
+          </div>
+          <div class="rm-timer-scene">
+            <svg viewBox="0 0 240 135" aria-hidden="true">
+              <ellipse cx="120" cy="121" rx="85" ry="11" fill="#b8a1ae" opacity=".13"/>
+              <path d="M62 115L68 66Q120 44 172 66L178 115" fill="#d7bda9"/>
+              <rect x="54" y="63" width="132" height="14" rx="7" fill="#f0ded0"/>
+              <path d="M74 78L68 118M166 78L172 118" stroke="#b79582" stroke-width="8" stroke-linecap="round"/>
+              <path d="M108 62L113 33H143L148 62" fill="#e7e1ed" stroke="#b8a9c5" stroke-width="2"/>
+              <path d="M107 62H150" stroke="#a28ca9" stroke-width="5" stroke-linecap="round"/>
+              <path d="M96 54Q80 36 91 21Q104 20 105 38Q107 18 121 19Q130 37 108 55" fill="#9eb8a6"/>
+              <rect x="94" y="51" width="23" height="16" rx="4" fill="#dfb2ac"/>
+              <g id="rmTimerAvatars"></g>
+            </svg>
+          </div>
+          <div class="rm-tmode" id="rm-tmode">
+            <button class="rm-tmode-btn active" data-tmode="countdown" type="button">番茄倒计时</button>
+            <button class="rm-tmode-btn" data-tmode="stopwatch" type="button">正向计时</button>
+          </div>
+          <div class="rm-ring" id="rm-ring"><div class="rm-ring-in"><div class="rm-timer-text" id="rm-timer-text">25:00</div><div class="rm-timer-state" id="rm-timer-state">准备好就开始吧</div></div></div>
+          <div class="rm-presets" id="rm-presets">
+            <button class="rm-preset" data-min="15" type="button">15 分钟</button>
+            <button class="rm-preset active" data-min="25" type="button">25 分钟</button>
+            <button class="rm-preset" data-min="45" type="button">45 分钟</button>
+          </div>
+          <input class="rm-task" id="rm-task" maxlength="30" placeholder="这段时间想做什么？（例如：读完一章书）">
+          <div class="rm-focus-actions">
+            <button class="rm-primary" id="rm-timer-start" type="button">开始一起专注</button>
+            <button class="rm-soft" id="rm-timer-end" type="button" hidden>结束</button>
+          </div>
+          <p class="rm-companion" id="rm-companion">“去忙吧，我会在这里等你。”</p>
+          <p class="rm-reward" id="rm-reward">完成一次专注可获得 80 梦境币 · 关闭窗口不会停止计时</p>
+          <div class="rm-focus-sum">
+            <div class="rm-focus-sum-head"><span>今天一起度过</span><strong id="rm-today-focus">0 分钟</strong></div>
+            <div id="rm-focus-logs"></div>
+          </div>
+        </section>
+      </div>
+
+      <div class="rm-ov" id="rm-sense-ov" hidden>
+        <section class="rm-sheet" role="dialog" aria-modal="true" aria-label="梦角状态">
+          <button class="rm-x" id="rm-sense-close" type="button" aria-label="关闭">✕</button>
+          <div class="rm-sheet-head">
+            <div class="rm-eyebrow">SENSE</div>
+            <h2 id="rm-sense-title">梦角在做什么</h2>
+            <p id="rm-sense-desc">…</p>
+          </div>
+          <div class="rm-sense-acts" id="rm-sense-acts">
+            <button class="rm-soft" data-act="near" type="button">靠近一点</button>
+            <button class="rm-soft" data-act="beside" type="button">坐到旁边</button>
+            <button class="rm-soft" data-act="look" type="button">看看 TA</button>
+            <button class="rm-soft" data-act="greet" type="button">打个招呼</button>
+          </div>
+          <p class="rm-trial" id="rm-sense-line"></p>
+        </section>
+      </div>
+
+      <div class="rm-ov" id="rm-info-ov" hidden>
+        <section class="rm-sheet" role="dialog" aria-modal="true" aria-label="我们的小屋">
+          <button class="rm-x" id="rm-info-close" type="button" aria-label="关闭">✕</button>
+          <div class="rm-sheet-head">
+            <div class="rm-eyebrow">ABOUT</div>
+            <h2>我们的小屋</h2>
+            <p>一个可以待着的地方</p>
+          </div>
+          <div class="rm-info-body" id="rm-info-body"></div>
+          <button class="rm-primary rm-block" id="rm-info-ok" type="button">好</button>
+        </section>
+      </div>
+
+      <div class="rm-toast" id="rm-toast" role="status"></div>
     </div>
 
     <!-- 漂流瓶：两个世界之间的海（聊天更多功能【互动】进入；src/js/drift-bottle.js） -->
@@ -17307,7 +17653,7 @@ display: none !important;
   // v3.5.123：readonly 起手（防 Chrome 密码弹条破坏表单签名）——这里立即解除，
   // 早于所有功能模块，任何设备都不会出现输入框不可用的情况
   (function () { var _ci = document.getElementById('chat-input'); if (_ci) _ci.readOnly = false; })();
-window.__jsErrors = window.__jsErrors || []; window.__mochiLoaded = window.__mochiLoaded || []; window.__mochiJsFiles = ["device.js","idb.js","contacts.js","applock.js","card-lock.js","dcp-master.js","media-pool.js","storage-slim.js","perf-check.js","img-compress.js","clock.js","tabs.js","desktop-slider.js","quote-cards.js","personalize.js","chat.js","group-chat.js","chatcard.js","chat-settings.js","reply-settings.js","fav-settings.js","default-cards-data.js","dict-ext-data.js","default-cards.js","quote-spell.js","dream-free.js","mood-followup-data.js","mood-reply-cards.js","ta-mood-data.js","ta-mood.js","qmc-decrypt.js","music-player.js","calendar.js","divination.js","avatar-lib.js","ta-ask.js","ck-question.js","incoming-requests.js","ta-invite.js","bg-keep.js","records.js","call.js","mail.js","feed.js","loc-lib.js","p2-features.js","gift-shop.js","memo-app.js","memo-arc.js","my-arc.js","period.js","accounting.js","garden.js","room.js","drift-bottle.js","decision.js","group-decision.js","pong.js","snake-game.js","breakout.js","connect-four.js","coop-mine.js","fishing.js","memory-game.js","gomoku.js","linkup.js","match3.js","auction.js","arcade.js","truth-spin.js","guess-number.js","chat-fx.js","mood-diary.js","sfx.js","fullscreen.js","data-backup.js","feature-data.js","pwa.js","ver-check.js","cjian.js","feature-hub.js","settings-help.js","onboarding.js","page-coach.js","card-audit.js","mobile-adapt.js"]; window.__mochiExtFiles = ["calendar.js","mail.js","memo-app.js","memo-arc.js","my-arc.js","accounting.js","garden.js","room.js","drift-bottle.js","decision.js","group-decision.js","mood-diary.js","pong.js","snake-game.js","breakout.js","connect-four.js","coop-mine.js","fishing.js","memory-game.js","gomoku.js","linkup.js","match3.js","arcade.js","settings-help.js","onboarding.js","card-audit.js","divination.js","loc-lib.js","ck-question.js","ta-invite.js","gift-shop.js","feed.js","cjian.js","call.js","music-player.js"];
+window.__jsErrors = window.__jsErrors || []; window.__mochiLoaded = window.__mochiLoaded || []; window.__mochiJsFiles = ["device.js","idb.js","contacts.js","applock.js","card-lock.js","dcp-master.js","media-pool.js","storage-slim.js","perf-check.js","img-compress.js","clock.js","tabs.js","desktop-slider.js","quote-cards.js","personalize.js","chat.js","group-chat.js","chatcard.js","chat-settings.js","reply-settings.js","fav-settings.js","default-cards-data.js","dict-ext-data.js","default-cards.js","quote-spell.js","dream-free.js","mood-followup-data.js","mood-reply-cards.js","ta-mood-data.js","ta-mood.js","qmc-decrypt.js","music-player.js","calendar.js","divination.js","avatar-lib.js","ta-ask.js","ck-question.js","incoming-requests.js","ta-invite.js","bg-keep.js","records.js","call.js","mail.js","feed.js","loc-lib.js","p2-features.js","gift-shop.js","memo-app.js","memo-arc.js","my-arc.js","period.js","accounting.js","garden.js","room.js","room-chat.js","drift-bottle.js","decision.js","group-decision.js","pong.js","snake-game.js","breakout.js","connect-four.js","coop-mine.js","fishing.js","memory-game.js","gomoku.js","linkup.js","match3.js","auction.js","arcade.js","truth-spin.js","guess-number.js","chat-fx.js","mood-diary.js","sfx.js","fullscreen.js","data-backup.js","feature-data.js","pwa.js","ver-check.js","cjian.js","feature-hub.js","settings-help.js","onboarding.js","page-coach.js","card-audit.js","mobile-adapt.js"]; window.__mochiExtFiles = ["calendar.js","mail.js","memo-app.js","memo-arc.js","my-arc.js","accounting.js","garden.js","room.js","room-chat.js","drift-bottle.js","decision.js","group-decision.js","mood-diary.js","pong.js","snake-game.js","breakout.js","connect-four.js","coop-mine.js","fishing.js","memory-game.js","gomoku.js","linkup.js","match3.js","arcade.js","settings-help.js","onboarding.js","card-audit.js","divination.js","loc-lib.js","ck-question.js","ta-invite.js","gift-shop.js","feed.js","cjian.js","call.js","music-player.js"];
 (function () { try {
 (function () {
 try { window.__jsErrors = window.__jsErrors || []; } catch (e0) {}
@@ -20993,7 +21339,8 @@ if (window.__mochiLoaded) window.__mochiLoaded.push("idb.js");
 (function () { try {
 (function () {
 const G = 'xy-home-v2';
-const EXCLUDE = ['contacts', 'active-contact', 'feed-posts', 'migrated-v1', 'js-errors', 'theme-mode', 'accent-color', 'chat-style',
+const EXCLUDE = ['contacts', 'active-contact', 'feed-posts', 'migrated-v1', 'js-errors', 'theme-mode', 'accent-color',
+'chat-style',
 'fish-log', 'fish-log-global-migrated',
 'incoming-requests', 'desk-checkin-en', 'desk-call-en', 'desk-freq-mode', 'call-hold',
 'night-mode-en',
@@ -29094,15 +29441,7 @@ refreshChatStyleVal();
 if (ctl && ctl.pills) ctl.pills(CHAT_STYLE_PILLS, cur);
 });
 }
-// 数据恢复/导入后：把 <html> 上的风格属性按存储值重新同步一次，
-// 避免出现「设置显示默认、页面还停留在微信模式」的错位（会残留微信绿尾巴等）。
-const syncChatStyleAttr = () => {
-try {
-if (getChatStyle() === 'wechat') document.documentElement.setAttribute('data-chat-style', 'wechat');
-else document.documentElement.removeAttribute('data-chat-style');
-} catch (eS) {}
-};
-document.addEventListener('mochi-restore-done', () => { syncChatStyleAttr(); refreshChatStyleVal(); });
+document.addEventListener('mochi-restore-done', refreshChatStyleVal);
 } catch (e) {}
 const ACCENT_KEY = 'xy-home-v2:accent-color';
 const openHexColorModal = (title, cur, apply) => {
@@ -29992,9 +30331,6 @@ try { console.info('[mochi] desk-layout 校验失败（损坏/空壳），忽略
 try { store.remove('desk-layout'); } catch (e) {}
 return null;
 }
-let mig = false;
-a.forEach(function (page, pi) { (page || []).forEach(function (w, wi) { if (w === 'app-piggy') { a[pi][wi] = 'app-daka'; mig = true; } }); });
-if (mig) { try { store.set('desk-layout', JSON.stringify(a)); } catch (e) {} }
 return a;
 };
 const buildDeskPages = () => {
@@ -30225,7 +30561,7 @@ setupDeskCountdownClick();
 document.addEventListener('contact-switched', renderDeskTexts);
 document.addEventListener('contact-switched', renderDeskCountdowns);
 const WIDGET_IDS = ['deco', 'quote-row', 'checkin', 'apps', 'music', 'p2apps', 'memo-row', 'week', 'weekend', 'desk-clock', 'desk-calendar', 'desk-timer', 'desk-anniv', 'desk-period',
-'app-chat', 'app-group-chat', 'app-home', 'app-mail', 'app-feed', 'app-calendar', 'app-memory', 'app-divination', 'app-note', 'app-music', 'app-stats', 'app-interact', 'app-checkin', 'p3apps', 'app-period', 'app-accounting', 'app-garden',     'app-tongpin', 'app-shenshou', 'app-water', 'app-eat', 'app-pomo', 'app-cjian', 'app-memo-arc', 'app-my-arc', 'app-room', 'app-piggy', 'app-daka', 'app-memo'];
+'app-chat', 'app-group-chat', 'app-home', 'app-mail', 'app-feed', 'app-calendar', 'app-memory', 'app-divination', 'app-note', 'app-music', 'app-stats', 'app-interact', 'app-checkin', 'p3apps', 'app-period', 'app-accounting', 'app-garden',     'app-tongpin', 'app-shenshou', 'app-water', 'app-eat', 'app-pomo', 'app-cjian', 'app-memo-arc', 'app-my-arc', 'app-room', 'app-piggy', 'app-memo'];
 const WIDGET_NAMES = {
 deco: '纪念日卡', 'quote-row': '今日情话 / 已摸鱼', checkin: '打卡横幅', apps: '功能图标(整组)',
 music: '音乐播放器', p2apps: '第二页功能图标(整组)', 'memo-row': '今日备忘 / 心情', week: '本周日常', weekend: '摸鱼倒计时（周末）',
@@ -30234,7 +30570,7 @@ music: '音乐播放器', p2apps: '第二页功能图标(整组)', 'memo-row': '
 'app-calendar': '日历图标', 'app-memory': '纪念图标', 'app-divination': '占卜图标', 'app-note': '收藏图标',
 'app-music': '音乐图标', 'app-stats': '聊天统计图标', 'app-interact': '提问记录图标', 'app-checkin': '寻踪图标',
 'p3apps': '第三页功能图标(整组)', 'app-period': '经期记录图标', 'app-accounting': '记账图标', 'app-garden': '花园图标',     'app-tongpin': '同频图标', 'app-shenshou': '伸手图标', 'app-water': '喝水图标', 'app-eat': '吃什么图标', 'app-pomo': '番茄钟图标',
-'app-cjian': '此间图标', 'app-memo-arc': '梦角档案图标', 'app-my-arc': '我的档案图标', 'app-room': '房间图标', 'app-piggy': '存钱罐图标', 'app-daka': '打卡图标', 'app-memo': '备忘录图标',
+'app-cjian': '此间图标', 'app-memo-arc': '梦角档案图标', 'app-my-arc': '我的档案图标', 'app-room': '房间图标', 'app-piggy': '存钱罐图标', 'app-memo': '备忘录图标',
 };
 const PREV_BOX = 'display:flex;align-items:center;justify-content:center;width:78px;height:58px;border-radius:10px;background:linear-gradient(135deg,#fff,#f6f6f6);border:1px solid rgba(0,0,0,.07);box-shadow:0 1px 3px rgba(0,0,0,.06);flex-shrink:0;overflow:hidden;padding:4px;box-sizing:border-box';
 const _av = '<span style="width:15px;height:15px;border-radius:50%;background:#f2f2f2;display:flex;align-items:center;justify-content:center"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#bbb" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.5-6 8-6s8 2 8 6"/></svg></span>';
@@ -30271,7 +30607,7 @@ weekend: '<span style="display:flex;flex-direction:column;align-items:center;jus
 'app-calendar': _appIcoPrev('日历'), 'app-memory': _appIcoPrev('纪念'), 'app-divination': _appIcoPrev('占卜'), 'app-note': _appIcoPrev('收藏'),
 'app-music': _appIcoPrev('音乐'), 'app-stats': _appIcoPrev('统计'), 'app-interact': _appIcoPrev('提问'), 'app-checkin': _appIcoPrev('寻踪'),
 'app-period': _appIcoPrev('经期'), 'app-accounting': _appIcoPrev('记账'), 'app-garden': _appIcoPrev('花园'),     'app-tongpin': _appIcoPrev('同频'), 'app-shenshou': _appIcoPrev('伸手'), 'app-water': _appIcoPrev('喝水'), 'app-eat': _appIcoPrev('吃什么'), 'app-pomo': _appIcoPrev('番茄钟'), 'p3apps': _appIcoPrev('经期'),
-'app-cjian': _appIcoPrev('此间'), 'app-memo-arc': _appIcoPrev('梦角档案'), 'app-my-arc': _appIcoPrev('我的档案'), 'app-room': _appIcoPrev('房间'), 'app-piggy': _appIcoPrev('存钱罐'), 'app-daka': _appIcoPrev('打卡'), 'app-memo': _appIcoPrev('备忘录'),
+'app-cjian': _appIcoPrev('此间'), 'app-memo-arc': _appIcoPrev('梦角档案'), 'app-my-arc': _appIcoPrev('我的档案'), 'app-room': _appIcoPrev('房间'), 'app-piggy': _appIcoPrev('存钱罐'), 'app-memo': _appIcoPrev('备忘录'),
 };
 function ensureWidgetPool() {
 let pool = document.getElementById('desk-widget-pool');
@@ -36443,7 +36779,7 @@ if (msgs.length !== len) { try { renderWindow(false, false, true); } catch (e) {
 const end = Math.min(i + RENDER_CHUNK, len);
 for (; i < end; i++) {
 const _rm = msgs[i];
-if (!_rm || typeof _rm !== 'object') continue;
+if (!_rm || typeof _rm !== 'object') continue; // 空位/坏记录跳过，绝不让整窗渲染中断
 maybeInsertDivider(i);
 if (_rm._lsLite || _rm.img === '' || _rm.voice === '' ||
 (Array.isArray(_rm.parts) && _rm.parts.some(p => p && typeof p.v === 'string' && p.v === ''))) {
@@ -36461,7 +36797,7 @@ return;
 }
 for (; i < len; i++) {
 const _rm = msgs[i];
-if (!_rm || typeof _rm !== 'object') continue;
+if (!_rm || typeof _rm !== 'object') continue; // 空位/坏记录跳过，绝不让整窗渲染中断
 maybeInsertDivider(i);
 if (_rm._lsLite || _rm.img === '' || _rm.voice === '' ||
 (Array.isArray(_rm.parts) && _rm.parts.some(p => p && typeof p.v === 'string' && p.v === ''))) {
@@ -54242,9 +54578,6 @@ const rad = store.get('cs-bubble-radius');
 if (rad != null && String(rad).trim() !== '' && String(rad) !== BUBBLE_RADIUS_DEFAULT) {
 rules.push('#page-chat .msg-bubble.msg-bubble{border-radius:var(--chat-bubble-radius,18px)!important}');
 }
-// 气泡框大小 / 字号 / 双方文字颜色同理：用户显式改过（≠ 默认值）时补强制层。
-// 不加这层，自定义气泡 CSS（!important）和微信风格覆盖（更高特异性 / !important）
-// 会把这几项压回原样，表现为「设置里改了、聊天页没反应」。
 const sc = (sel) => sel + ',[data-chat-style="wechat"] ' + sel;
 const padV = store.get('cs-bubble-size');
 if (padV != null && String(padV).trim() !== '' && String(padV) !== '11px 14px') {
@@ -69798,14 +70131,13 @@ const ssApp = makeApp('shenshou', '伸手', '<svg viewBox="0 0 24 24" fill="none
 const waterApp = makeApp('water', '喝水', '<svg viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5C8 7 5.5 11 5.5 14.5a6.5 6.5 0 0013 0C18.5 11 16 7 12 2.5z"/></svg>');
 const eatApp = makeApp('eat', '吃什么', '<svg viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2.5v7c0 1.1.9 2 2 2h4c1.1 0 2-.9 2-2v-7"/><path d="M5.7 2.5v8.3"/><path d="M8.3 2.5v8.3"/><path d="M7 11.5v10"/><path d="M21 15V2.5a5 5 0 00-5 5v5.5c0 1.1.9 2 2 2h3z"/><path d="M21 15v6.5"/></svg>');
 const piggyApp = makeApp('piggy', '存钱罐', '<svg viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7h6"/><path d="M5 13.5C5 10.4 8.1 8 12 8s7 2.4 7 5.5c0 1.6-.9 3.1-2.3 4.1V20h-2.4l-.4-1.2a9.3 9.3 0 01-3.8 0L9.7 20H7.3v-2.4C5.9 16.6 5 15.1 5 13.5z"/><circle cx="9.3" cy="12.7" r=".55" fill="#111111" stroke="none"/><path d="M18.8 12.3l1.7-.9"/></svg>');
-const dakaApp = makeApp('daka', '打卡', '<svg viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M8 3.5v3"/><path d="M16 3.5v3"/><path d="M8.5 12.6l2.4 2.4 4.6-4.8"/></svg>');
 const pomoApp = makeApp('pomo', '番茄钟', '<svg viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.8" r="7.2"/><path d="M12 6.6V4.6"/><path d="M12 6.6C10.6 5.4 9 5.3 7.8 6.1"/><path d="M12 6.6c1.4-1.2 3-1.3 4.2-.5"/></svg>');
 const pagesBox = document.getElementById('desktop-pages');
 const st0 = curStore();
 let layArr = null;
 try { if (st0) layArr = JSON.parse(st0.get('desk-layout') || 'null'); } catch (e) {}
 const hasLayout = Array.isArray(layArr);
-const alreadyInLay = hasLayout && layArr.some(p => (p || []).some(w => w === 'app-tongpin' || w === 'app-shenshou' || w === 'app-water' || w === 'app-eat' || w === 'app-pomo' || w === 'app-piggy' || w === 'app-daka'));
+const alreadyInLay = hasLayout && layArr.some(p => (p || []).some(w => w === 'app-tongpin' || w === 'app-shenshou' || w === 'app-water' || w === 'app-eat' || w === 'app-pomo' || w === 'app-piggy'));
 let placed = false;
 if (hasLayout && !alreadyInLay && pagesBox) {
 const curCnt = pagesBox.querySelectorAll('.page-slide').length;
@@ -69816,12 +70148,12 @@ slide.dataset.desk = String(curCnt);
 const grid = document.createElement('div');
 grid.className = 'app-grid';
 grid.setAttribute('data-app', 'tp-page');
-grid.appendChild(tpApp); grid.appendChild(ssApp); grid.appendChild(waterApp); grid.appendChild(eatApp); grid.appendChild(pomoApp); grid.appendChild(dakaApp);
+grid.appendChild(tpApp); grid.appendChild(ssApp); grid.appendChild(waterApp); grid.appendChild(eatApp); grid.appendChild(pomoApp); grid.appendChild(piggyApp);
 slide.appendChild(grid);
 pagesBox.appendChild(slide);
 try {
 st0.set('desk-page-count', String(curCnt + 1));
-layArr.push(['app-tongpin', 'app-shenshou', 'app-water', 'app-eat', 'app-pomo', 'app-daka']);
+layArr.push(['app-tongpin', 'app-shenshou', 'app-water', 'app-eat', 'app-pomo', 'app-piggy']);
 st0.set('desk-layout', JSON.stringify(layArr));
 } catch (e) {}
 try { if (window.deskRebuild) window.deskRebuild(); } catch (e) {}
@@ -69834,8 +70166,8 @@ const p3g = document.querySelector('.app-grid.p3-grid');
 if (p2Grid) {
 p2Grid.appendChild(tpApp); p2Grid.appendChild(ssApp);
 } else if (p3g) { p3g.appendChild(tpApp); p3g.appendChild(ssApp); }
-if (p3g) { p3g.appendChild(waterApp); p3g.appendChild(eatApp); p3g.appendChild(dakaApp); p3g.appendChild(pomoApp); }
-else if (p2Grid) { p2Grid.appendChild(waterApp); p2Grid.appendChild(eatApp); p2Grid.appendChild(dakaApp); p2Grid.appendChild(pomoApp); }
+if (p3g) { p3g.appendChild(waterApp); p3g.appendChild(eatApp); p3g.appendChild(piggyApp); p3g.appendChild(pomoApp); }
+else if (p2Grid) { p2Grid.appendChild(waterApp); p2Grid.appendChild(eatApp); p2Grid.appendChild(piggyApp); p2Grid.appendChild(pomoApp); }
 try { if (window.applyDeskLayout) window.applyDeskLayout(); } catch (e) {}
 }
 const DEF_STATUS = ['在听雨', '在看你写东西', '没睡，在发呆', '刚路过你身边', '在想你', '在发呆', '在看你', '在等你看我'];
@@ -71477,161 +71809,6 @@ const row = t.closest ? t.closest('[data-coinpick]') : null;
 if (row) { if (editingNow()) return; piggySetCoinCur(parseInt(row.getAttribute('data-coinpick'), 10)); piggyCoinRender(); }
 });
 document.getElementById('piggy-coin-hist').addEventListener('click', function (e) { if (e.target && e.target.id === 'coin-more') { piggyCoinHistAll = !piggyCoinHistAll; piggyCoinRender(); } });
-// ===== 每日计划打卡（桌面图标位：替换原存钱罐；存钱罐页面与数据保留，可在桌面编辑模式加回） =====
-const dakaPage = document.createElement('div');
-dakaPage.className = 'page'; dakaPage.id = 'page-daka'; dakaPage.hidden = true;
-dakaPage.innerHTML =
-'<div class="chat-head"><span class="ch-back" id="daka-back"><svg viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></span><span class="ch-name">计划打卡</span></div>' +
-'<div class="daka-body">' +
-'<div class="daka-hero glass" id="daka-hero"><div class="daka-hero-num" id="daka-hero-num">0<i>/0</i></div><div class="daka-bar"><div class="daka-fill" id="daka-fill"></div></div><div class="daka-hero-sub" id="daka-hero-sub">今天也一点一点来</div></div>' +
-'<div class="daka-streak" id="daka-streak"></div>' +
-'<div class="daka-list glass" id="daka-list"></div>' +
-'<div class="daka-msg glass" id="daka-msg">点左边的小圆，完成一个就打个勾</div>' +
-'<div class="daka-manage"><button class="daka-add" id="daka-add">＋ 新计划</button><button class="daka-add-msg" id="daka-add-msg">+ 鼓励字卡</button><button class="daka-send on" id="daka-send">发到聊天：开</button></div>' +
-'</div>';
-host.appendChild(dakaPage);
-const DEF_DAKA_MSGS = ['好，记下了', '今天也做到了', '我在看，继续', '这一笔算数', '嗯，又完成一件', '慢慢来，但别停'];
-const DEF_DAKA_ALL = ['全部完成，厉害', '今天满分，陪你歇会儿', '都做到了，我在', '收工啦，辛苦了'];
-function dakaDayStr(offset) { const d = new Date(); if (offset) d.setDate(d.getDate() + offset); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
-function dakaPlans() { const s = curStore(); if (!s) return []; try { const a = JSON.parse(s.get('daka-plans') || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
-function dakaSavePlans(a) { const s = curStore(); if (s) try { s.set('daka-plans', JSON.stringify(a)); } catch (e) {} }
-function dakaLog() { const s = curStore(); if (!s) return {}; try { return JSON.parse(s.get('daka-log') || '{}') || {}; } catch (e) { return {}; } }
-function dakaSaveLog(log) {
-const s = curStore(); if (!s) return;
-try {
-const keys = Object.keys(log).sort();
-while (keys.length > 40) { delete log[keys.shift()]; }
-s.set('daka-log', JSON.stringify(log));
-} catch (e) {}
-}
-function dakaMsgs() { const s = curStore(); if (!s) return DEF_DAKA_MSGS.slice(); try { const a = JSON.parse(s.get('daka-msgs') || '[]'); return a.length ? a : DEF_DAKA_MSGS.slice(); } catch (e) { return DEF_DAKA_MSGS.slice(); } }
-function dakaSendOn() { const s = curStore(); try { return s.get('daka-send-chat') !== '0'; } catch (e) { return true; } }
-function dakaDoneArr(ds) { const log = dakaLog(); const a = log[ds]; return Array.isArray(a) ? a : []; }
-function dakaAllDoneOn(ds) {
-const plans = dakaPlans();
-const dayEnd = new Date(ds + 'T23:59:59').getTime();
-const list = plans.filter(p => !p.t || p.t <= dayEnd);
-if (!list.length) return false;
-const done = dakaDoneArr(ds);
-return list.every(p => done.indexOf(p.id) >= 0);
-}
-function dakaFullStreak() {
-let n = 0; let off = dakaAllDoneOn(dakaDayStr(0)) ? 0 : 1;
-while (dakaAllDoneOn(dakaDayStr(-off))) { n++; off++; }
-return n;
-}
-function dakaPlanStreak(id) {
-let n = 0; let off = dakaDoneArr(dakaDayStr(0)).indexOf(id) >= 0 ? 0 : 1;
-while (dakaDoneArr(dakaDayStr(-off)).indexOf(id) >= 0) { n++; off++; }
-return n;
-}
-function dakaShowMsg(txt) { const el = document.getElementById('daka-msg'); if (el) { el.classList.add('fade'); setTimeout(() => { el.textContent = '“' + txt + '”'; el.classList.remove('fade'); }, 200); } }
-function dakaRender() {
-const plans = dakaPlans();
-const today = dakaDayStr(0);
-const done = dakaDoneArr(today);
-const dn = plans.filter(p => done.indexOf(p.id) >= 0).length;
-const numEl = document.getElementById('daka-hero-num'); if (numEl) numEl.innerHTML = dn + '<i>/' + plans.length + '</i>';
-const fill = document.getElementById('daka-fill'); if (fill) fill.style.width = plans.length ? Math.min(100, dn / plans.length * 100) + '%' : '0%';
-const sub = document.getElementById('daka-hero-sub');
-if (sub) {
-if (!plans.length) sub.textContent = '先加一个想每天坚持的小事吧';
-else if (!dn) sub.textContent = '今天也一点一点来';
-else if (dn < plans.length) sub.textContent = '还差 ' + (plans.length - dn) + ' 个，可以的';
-else sub.textContent = '今天全部完成 🎉';
-}
-const st = document.getElementById('daka-streak');
-if (st) { const n = dakaFullStreak(); st.textContent = (n >= 1 && dn === plans.length && plans.length) ? '🔥 连续全勤 ' + n + ' 天' : ''; }
-const box = document.getElementById('daka-list');
-if (box) {
-if (!plans.length) { box.innerHTML = '<div class="daka-empty">还没有计划，点下面「＋ 新计划」加一个</div>'; }
-else {
-let h = '';
-plans.forEach(p => {
-const on = done.indexOf(p.id) >= 0;
-const n = dakaPlanStreak(p.id);
-h += '<div class="daka-row' + (on ? ' done' : '') + '" data-dk="' + p.id + '">' +
-'<button class="daka-ck' + (on ? ' on' : '') + '">✓</button>' +
-'<span class="daka-name">' + dakaEsc(p.name) + '</span>' +
-(n >= 2 ? '<span class="daka-n">🔥 连 ' + n + ' 天</span>' : '') +
-'<button class="daka-del" data-dkdel="' + p.id + '">✕</button></div>';
-});
-box.innerHTML = h;
-}
-}
-}
-function dakaEsc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
-function dakaToggle(id) {
-const log = dakaLog(); const today = dakaDayStr(0);
-const arr = Array.isArray(log[today]) ? log[today].slice() : [];
-const i = arr.indexOf(id);
-const wasAll = dakaAllDoneOn(today);
-let checked;
-if (i >= 0) { arr.splice(i, 1); checked = false; } else { arr.push(id); checked = true; }
-log[today] = arr; dakaSaveLog(log);
-dakaRender();
-if (checked) {
-try { if (navigator.vibrate) navigator.vibrate(25); } catch (e) {}
-const nowAll = dakaAllDoneOn(today);
-const pool = nowAll ? DEF_DAKA_ALL : dakaMsgs();
-const m = pool[Math.floor(Math.random() * pool.length)];
-dakaShowMsg(m);
-if (nowAll && !wasAll) {
-const hero = document.getElementById('daka-hero');
-if (hero) { hero.classList.remove('done'); void hero.offsetWidth; hero.classList.add('done'); }
-if (dakaSendOn() && window.chatAddIn) {
-try { window.chatAddIn(window.taFit ? window.taFit(m) : m, { tag: '打卡' }); } catch (e) {}
-}
-}
-}
-}
-if (dakaApp) dakaApp.addEventListener('click', () => { if (editingNow()) return; openPage(dakaPage); dakaRender(); });
-document.getElementById('daka-back').addEventListener('click', () => backHome(dakaPage));
-document.getElementById('daka-list').addEventListener('click', function (e) {
-const t = e.target; if (!t || !t.closest) return;
-const del = t.closest('[data-dkdel]');
-if (del) {
-if (editingNow() || !window.openModal) return;
-const plans = dakaPlans();
-const p = plans.find(x => x.id === del.getAttribute('data-dkdel'));
-if (!p) return;
-window.openModal('删除计划「' + p.name + '」？', '', function () {
-dakaSavePlans(dakaPlans().filter(x => x.id !== p.id));
-dakaRender(); toast('已删除');
-}, { noInput: true });
-return;
-}
-const row = t.closest('[data-dk]');
-if (row) { if (editingNow()) return; dakaToggle(row.getAttribute('data-dk')); }
-});
-document.getElementById('daka-add').addEventListener('click', function () {
-if (editingNow() || !window.openModal) return;
-window.openModal('新计划', '', function (v) {
-const name = String(v || '').trim();
-if (!name) return;
-const plans = dakaPlans();
-plans.push({ id: 'dk' + Date.now().toString(36), name: name, t: Date.now() });
-dakaSavePlans(plans); dakaRender(); toast('已添加');
-}, { maxlength: 20, placeholder: '比如：背 20 个单词' });
-});
-document.getElementById('daka-add-msg').addEventListener('click', function () {
-if (editingNow() || !window.openModal) return;
-window.openModal('添加鼓励字卡', '', function (v) {
-const t = String(v || '').trim();
-if (!t) return;
-const s = curStore(); if (!s) return;
-let a = []; try { a = JSON.parse(s.get('daka-msgs') || '[]'); } catch (e) {}
-a.push(t);
-try { s.set('daka-msgs', JSON.stringify(a)); } catch (e) {}
-toast('已添加');
-}, { maxlength: 30, placeholder: '打卡时 TA 说的话' });
-});
-const dakaSendBtn = document.getElementById('daka-send');
-if (dakaSendBtn) {
-const dakaSendSync = () => { const on = dakaSendOn(); dakaSendBtn.textContent = '发到聊天：' + (on ? '开' : '关'); dakaSendBtn.classList.toggle('on', on); };
-dakaSendSync();
-dakaSendBtn.addEventListener('click', () => { const s = curStore(); const on = !dakaSendOn(); if (s) try { s.set('daka-send-chat', on ? '1' : '0'); } catch (e) {} dakaSendSync(); });
-}
 const PMP_GREET = ['好，我陪着你', '去吧，我在这等你', '专注吧，我不吵你', '嗯，一起加油'];
 const PMP_ENC = ['在呢', '继续哦', '摸摸头', '嗯嗯，陪你', '快了快了', '我在看你专注'];
 const PMP_DONE = ['🍅 完成一个！为你骄傲', '🍅 太棒了，去休息一下吧', '🍅 收工！今天也超认真'];
@@ -74854,8 +75031,6 @@ st.textContent =
 '.chat-fx-add{display:flex;gap:6px;margin-top:10px}' +
 '.chat-fx-add input{flex:1;min-width:0;padding:8px 10px;border:1px solid rgba(128,128,128,.35);border-radius:10px;background:var(--card-bg,#fff);color:inherit;font-size:14px}' +
 '.chat-fx-btn{border:0;background:#111;color:#fff;border-radius:10px;padding:8px 14px;cursor:pointer;font-size:14px}' +
-'.chat-fx-play{cursor:pointer}'+
-'.chat-fx-play:active{background:rgba(0,0,0,.06)}'+
 '.chat-fx-hint{color:#999;font-size:12px;margin-top:8px;line-height:1.6}';
 document.head.appendChild(st);
 }
@@ -74912,7 +75087,7 @@ if (!hits) return;
 for (var i = 0; i < hits.length; i++) fireFx(hits[i].emojis, hits[i].kw);
 }
 function watchChat() {
-var box = document.getElementById('chat-body');
+var box = document.getElementById('chat-msgs');
 if (!box) { setTimeout(watchChat, 1200); return; } // 聊天页可能后建
 if (box.__cfxWatched) return;
 box.__cfxWatched = true;
@@ -74927,7 +75102,7 @@ if (!last || last.nodeType !== 1) continue;
 var txt = (last.textContent || '').trim();
 if (txt) fireForText(txt.slice(0, 400));
 }
-}).observe(box, { childList: true, subtree: true });
+}).observe(box, { childList: true });
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watchChat);
 else watchChat();
@@ -74944,7 +75119,7 @@ panel.innerHTML =
 '<label class="chat-fx-row" style="cursor:pointer"><input type="checkbox" id="chat-fx-on"> <span>开启彩蛋动画</span></label>' +
 '<div id="chat-fx-rules"></div>' +
 '<div class="chat-fx-add"><input id="chat-fx-new-kw" placeholder="触发词，如：抱抱" maxlength="30"><input id="chat-fx-new-em" placeholder="表情，如：🤗💞" maxlength="12"><button class="chat-fx-btn" data-fx="add">添加</button></div>' +
-'<div class="chat-fx-hint">点击任一规则行，立刻播放对应特效。<br>聊天消息里包含触发词时也会自动触发；预设规则开箱即用，自定义规则点「删除」可移除。</div>' +
+'<div class="chat-fx-hint">聊天里发出或收到包含触发词的消息时，屏幕会飘对应表情。<br>预设规则（爱心·早安·晚安·想你·生日·亲亲·庆祝·大笑）无需添加即生效，不可删除；下方是自定义规则，点删除可移除。</div>' +
 '</div>';
 (document.getElementById('page-chat') || document.body).appendChild(panel);
 panel.addEventListener('click', function (e) { if (e.target === panel) panel.hidden = true; });
@@ -74964,17 +75139,11 @@ var box = panel.querySelector('#chat-fx-rules');
 if (!box) return;
 var custom = loadCustom();
 var html = '';
-html += '<div class="chat-fx-hint" style="margin:6px 0 2px">预设规则（点一下播放）：</div>';
-for (var p = 0; p < PRESETS.length; p++) {
-var pr = PRESETS[p];
-html += '<div class="chat-fx-row chat-fx-play" data-fx-play="' + p + '"><span class="chat-fx-kw">' + escH(pr.kw) + '</span>' +
-'<span class="chat-fx-ems">' + escH((pr.emojis || []).join(' ')) + '</span></div>';
-}
-html += '<div class="chat-fx-hint" style="margin:8px 0 2px">自定义规则（点一下播放）：</div>';
 if (custom.length) {
+html += '<div class="chat-fx-hint" style="margin:6px 0 2px">自定义规则：</div>';
 for (var i = 0; i < custom.length; i++) {
 var c = custom[i];
-html += '<div class="chat-fx-row chat-fx-play" data-fx-cplay="' + i + '"><span class="chat-fx-kw">' + escH(c.kw) + '</span>' +
+html += '<div class="chat-fx-row"><span class="chat-fx-kw">' + escH(c.kw) + '</span>' +
 '<span class="chat-fx-ems">' + escH((c.emojis || []).join(' ')) + '</span>' +
 '<button class="chat-fx-del" data-fx-del="' + i + '">删除</button></div>';
 }
@@ -74982,25 +75151,6 @@ html += '<div class="chat-fx-row chat-fx-play" data-fx-cplay="' + i + '"><span c
 html += '<div class="chat-fx-hint" style="margin:6px 0 2px">还没有自定义规则，在下方添加～</div>';
 }
 box.innerHTML = html;
-var plays = box.querySelectorAll('[data-fx-play]');
-for (var a = 0; a < plays.length; a++) {
-(function (el) {
-el.addEventListener('click', function () {
-var pr = PRESETS[parseInt(el.getAttribute('data-fx-play'), 10)];
-if (pr) fireFx(pr.emojis, null);
-});
-})(plays[a]);
-}
-var cplays = box.querySelectorAll('[data-fx-cplay]');
-for (var b = 0; b < cplays.length; b++) {
-(function (el) {
-el.addEventListener('click', function (ev) {
-if (ev.target && ev.target.closest && ev.target.closest('[data-fx-del]')) return; // 点删除不播放
-var cc = loadCustom()[parseInt(el.getAttribute('data-fx-cplay'), 10)];
-if (cc) fireFx(cc.emojis, null);
-});
-})(cplays[b]);
-}
 var dels = box.querySelectorAll('[data-fx-del]');
 for (var j = 0; j < dels.length; j++) {
 (function (btn) {
@@ -77598,9 +77748,6 @@ res: [/^eat-/] },
 { id: 'piggy', name: '存钱罐', group: '桌面功能', scope: 'desk', page: 'page-piggy',
 desc: '存钱目标与流水、心意币两套罐子、来访记录',
 res: [/^piggy-/] },
-{ id: 'daka', name: '计划打卡', group: '桌面功能', scope: 'desk', page: 'page-daka',
-desc: '每日计划列表、打卡记录、连续天数与鼓励字卡',
-res: [/^daka-/] },
 { id: 'pomo', name: '番茄钟', group: '桌面功能', scope: 'desk', page: 'page-pomodoro',
 desc: '番茄钟设置、累计次数与今日进度、陪伴记录',
 res: [/^pomo-/] },
@@ -78825,7 +78972,7 @@ const HUB = [
 { n: '房间（桌面图标）', d: '桌面第 3 页 · 双人小屋：家具互动、舒适度升级、按 TA 分屋', k: '桌面 图标 第3页 第三页 房间 小屋 家具 找不到 在哪', go: ['.app[data-app="room"]'] },
 { n: '喝水（桌面图标）', d: '桌面第 3 页 · 今日杯数进度环，TA 定时催喝水', k: '桌面 图标 第3页 第三页 喝水 杯数 找不到 在哪', go: ['.app[data-app="water"]'] },
 { n: '吃什么（桌面图标）', d: '桌面第 3 页 · 随机抽菜/转盘，问 TA 征求意见', k: '桌面 图标 第3页 第三页 吃什么 吃饭 菜 转盘 找不到 在哪', go: ['.app[data-app="eat"]'] },
-{ n: '存钱罐（桌面图标）', d: '默认已换成「计划打卡」；桌面编辑模式可重新加回 · 存取+小心愿目标，TA 当监督人', k: '桌面 图标 第3页 第三页 存钱罐 攒钱 心愿 找不到 在哪', go: ['.app[data-app="piggy"]'] },
+{ n: '存钱罐（桌面图标）', d: '桌面第 3 页 · 存取+小心愿目标，TA 当监督人', k: '桌面 图标 第3页 第三页 存钱罐 攒钱 心愿 找不到 在哪', go: ['.app[data-app="piggy"]'] },
 { n: '番茄钟（桌面图标）', d: '桌面第 3 页 · 专注/小憩/长休计时，陪伴模式', k: '桌面 图标 第3页 第三页 番茄钟 专注 计时 找不到 在哪', go: ['.app[data-app="pomo"]'] },
 { n: '心意市集（桌面图标）', d: '桌面第 3 页 · 按分类挑商品送礼给 TA；许愿、心愿单、拍卖都在里面', k: '桌面 图标 第3页 第三页 心意市集 市集 商店 礼物 心意币 找不到 在哪', go: ['.app[data-app="market"]'] },
 { n: '心意柜（桌面图标）', d: '桌面第 3 页 · 收到/送出的礼物册与统计', k: '桌面 图标 第3页 第三页 心意柜 礼物柜 礼物 找不到 在哪', go: ['.app[data-app="giftbox"]'] },
@@ -79021,9 +79168,6 @@ const HUB = [
 { n: '存钱罐 · 取一笔', d: '从罐子里取一笔（比如真的买下了想要的东西）', k: '存钱罐 取钱 取出 花掉 取一笔', go: ['.app[data-app="piggy"]', '#piggy-out'] },
 { n: '存钱罐 · 新建小心愿', d: '加一个心愿目标与金额，TA 会当监督人盯着你攒', k: '存钱罐 心愿 目标 监督 攒够 想要', go: ['.app[data-app="piggy"]', '#piggy-set-goal'] },
 { n: '存钱罐 · TA 的碎碎念', d: '加/改你存钱时 TA 说的那句话', k: '存钱罐 碎碎念 字卡 说话 自定义 监督', go: ['.app[data-app="piggy"]', '#piggy-add-msg'] },
-{ n: '计划打卡', d: '桌面第 3 页 · 每日计划列表，点一下完成打卡，看连续天数', k: '打卡 计划 每日 习惯 签到 坚持 daka', go: ['.app[data-app="daka"]'] },
-{ n: '计划打卡 · 新计划', d: '加一个想每天坚持的小事', k: '打卡 新计划 添加 计划 习惯 每日', go: ['.app[data-app="daka"]', '#daka-add'] },
-{ n: '计划打卡 · 鼓励字卡', d: '加/改打卡完成时 TA 鼓励你的话', k: '打卡 鼓励 字卡 说话 自定义 夸奖', go: ['.app[data-app="daka"]', '#daka-add-msg'] },
 { n: '番茄钟 · 设时长', d: '改专注/小憩/长休各多少分钟', k: '番茄钟 时长 分钟 专注 小憩 长休 设定', go: ['.app[data-app="pomo"]', '#pomo-set-dur'] },
 { n: '番茄钟 · 陪伴模式', d: '进入陪读页：TA 在旁边的陪伴界面（有自己的聊天式互动）', k: '番茄钟 陪伴 陪读 一起 学习 专注 界面', go: ['.app[data-app="pomo"]', '#pomo-companion'] },
 { n: '番茄钟 · 夸夸字卡', d: '加/改专注结束时 TA 夸你的话', k: '番茄钟 夸夸 字卡 结束 自定义 奖励', go: ['.app[data-app="pomo"]', '#pomo-add-msg'] },
@@ -81553,6 +81697,7 @@ if (window.__mochiLoaded) window.__mochiLoaded.push("mobile-adapt.js");
 <script defer src="js/accounting.js"></script>
 <script defer src="js/garden.js"></script>
 <script defer src="js/room.js"></script>
+<script defer src="js/room-chat.js"></script>
 <script defer src="js/drift-bottle.js"></script>
 <script defer src="js/decision.js"></script>
 <script defer src="js/group-decision.js"></script>
@@ -81580,7 +81725,6 @@ if (window.__mochiLoaded) window.__mochiLoaded.push("mobile-adapt.js");
 <script defer src="js/cjian.js"></script>
 <script defer src="js/call.js"></script>
 <script defer src="js/music-player.js"></script>
-<script defer src="js/room-chat.js"></script>
 <!-- PERF-PLAN 阶段 1：上一行是 ext 外置脚本 defer 注入锚，构建时被整体替换为 35 个外置 js 标签；本行说明必须连同注释符号一起整体留在注释内，勿删。#797 教训：说明若写在注释结尾之外＝变正文裸文本（全页面右侧白色乱码条），其中的标签样本会被浏览器当真开标签，吞掉其后全部尾部 DOM -->
 
   <!-- PWA 安装到桌面按钮（Chrome/Edge 触发 beforeinstallprompt 时显示） -->
@@ -81603,4 +81747,4 @@ if (window.__mochiLoaded) window.__mochiLoaded.push("mobile-adapt.js");
 </body>
 </html>
 
-<!-- __MOCHI_EOF__ mvm4aw6k -->
+<!-- __MOCHI_EOF__ mwytqecx -->

@@ -5983,35 +5983,297 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>
         </span>
       </div>
-      <div class="room-stage">
-        <div class="r-hud">
-          <span class="r-chip" id="room-chip-lv">🏡 Lv.1</span>
-          <span class="r-chip" id="room-chip-cf">舒适度 ★☆☆☆☆</span>
-          <span class="r-chip" id="room-chip-cap">家具 0/9</span>
-          <span class="r-chip" id="room-chip-pt">🏠 0</span>
-        </div>
-        <div class="r-scene" id="room-scene">
-          <div class="r-wall wall-cream" id="room-wall">
-            <div class="r-door"></div>
-            <div class="r-window wa" id="room-win-a"><span class="r-sky" id="room-sky-a">☀️</span></div>
-            <div class="r-window wb" id="room-win-b"><span class="r-sky" id="room-sky-b">☀️</span></div>
+      <div class="rm-scroll" id="rm-scroll">
+        <section class="rm-card" aria-label="小屋场景">
+          <div class="rm-meta">
+            <div class="rm-title"><i class="rm-live" aria-hidden="true"></i><h2 id="rm-room-name">午后奶油小屋</h2></div>
+            <button class="rm-mini" id="rm-undo-btn" type="button" disabled title="撤销上一步布置">↶ 撤销</button>
+            <button class="rm-mini" id="rm-map-btn" type="button">▦ 地图</button>
           </div>
-          <div class="r-floor floor-wood" id="room-floor"></div>
-          <div id="room-ta"><i class="r-ta-glow"></i></div>
-          <div class="r-bubble" id="room-bubble" hidden></div>
-          <div class="r-banner" id="room-banner" hidden>
-            <span id="room-banner-txt"></span>
-            <button id="room-banner-cancel" type="button">取消</button>
+          <div class="rm-view-switch" id="rm-view-switch" aria-label="房间视角">
+            <button class="rm-view active" data-view="iso" type="button">3D 立体</button>
+            <button class="rm-view" data-view="flat" type="button">横屏平面</button>
           </div>
+          <div class="rm-scene" id="room-scene">
+            <svg id="roomSvg" viewBox="0 0 1100 730" role="img" aria-label="立体房间">
+              <defs>
+                <linearGradient id="rmWindowSky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#cbdcf0"/><stop offset="1" stop-color="#fae1c4"/></linearGradient>
+                <linearGradient id="rmFloorShine" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+                <filter id="rmSoftShadow" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#6d5360" flood-opacity=".16"/></filter>
+                <filter id="rmItemShadow" x="-40%" y="-40%" width="180%" height="200%"><feDropShadow dx="0" dy="7" stdDeviation="5" flood-color="#5c424e" flood-opacity=".20"/></filter>
+                <filter id="rmGlow"><feGaussianBlur stdDeviation="12"/></filter>
+                <clipPath id="rmWindowClip"><polygon points="703,173 895,225 895,394 703,328"/></clipPath>
+                <clipPath id="rmFloorClip"><polygon points="120,535 550,385 980,540 550,716"/></clipPath>
+              </defs>
+              <ellipse cx="550" cy="679" rx="442" ry="39" fill="#8f7884" opacity=".12" filter="url(#rmGlow)"/>
+              <g id="rmIsoScene"></g>
+              <g id="rmFurnLayer"></g>
+              <g id="rmAvatarLayer"></g>
+            </svg>
+            <svg id="flatRoomSvg" viewBox="0 0 1100 650" role="img" aria-label="横屏平面房间" hidden>
+              <defs>
+                <linearGradient id="rmFlatWindowSky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#cbdcf0"/><stop offset="1" stop-color="#fae1c4"/></linearGradient>
+                <filter id="rmFlatItemShadow" x="-40%" y="-40%" width="180%" height="200%"><feDropShadow dx="0" dy="7" stdDeviation="5" flood-color="#5c424e" flood-opacity=".20"/></filter>
+                <clipPath id="rmFlatWindowClip"><rect x="734" y="128" width="208" height="218" rx="3"/></clipPath>
+              </defs>
+              <g id="rmFlatScene"></g>
+              <g id="rmFlatFurnLayer"></g>
+              <g id="rmFlatAvatarLayer"></g>
+            </svg>
+            <div class="rm-badge" id="rm-badge">ROOM 01 · 3D 晴日</div>
+            <div class="rm-speech" id="rm-speech"></div>
+            <div class="rm-hint">点地面走过去 · 拖家具调位置 · 点梦角聊聊天</div>
+          </div>
+          <div class="rm-status" id="room-status">…</div>
+          <div class="rm-sel" id="rm-sel" hidden>
+            <span class="rm-sel-name" id="rm-sel-name">家具</span>
+            <button class="rm-mini" id="rm-use-btn" type="button">使用</button>
+            <button class="rm-mini" id="rm-color-btn" type="button">换色</button>
+            <button class="rm-mini" id="rm-store-btn" type="button">收回</button>
+            <button class="rm-mini" id="rm-done-btn" type="button">完成</button>
+          </div>
+        </section>
+
+        <div class="r-bar" id="rm-tools">
+          <button id="room-btn-inv" type="button">🛒 商场</button>
+          <button id="rm-wardrobe-btn" type="button">👗 衣柜</button>
+          <button id="rm-map-tool" type="button">▦ 地图</button>
+          <button id="rm-focus-btn" type="button">⏱ 陪伴</button>
+          <button id="rm-wish-btn" type="button">⭐ 心愿</button>
+          <button id="room-btn-sense" type="button">💫 感应</button>
+          <button id="room-btn-deco" type="button">🎨 装扮</button>
         </div>
-        <div class="r-status" id="room-status">…</div>
-        <div class="r-sense-out" id="room-sense-out" hidden></div>
-        <div class="r-bar">
-          <button id="room-btn-inv" type="button">家具仓</button>
-          <button id="room-btn-sense" type="button">感应</button>
-          <button id="room-btn-deco" type="button">装扮</button>
-        </div>
+
+        <section class="rm-progress" id="rm-wish" aria-label="小屋心动值与今日小心愿">
+          <div class="rm-comfort-head">
+            <div class="rm-comfort-copy">
+              <div class="rm-eyebrow">OUR COZY HOME</div>
+              <strong>小屋心动值</strong>
+              <p id="rm-comfort-note">每一件喜欢的家具，都让这里更像家</p>
+            </div>
+            <div class="rm-comfort-score"><span id="rm-comfort-score">0</span><small> / 100</small></div>
+          </div>
+          <div class="rm-track" aria-hidden="true"><i id="rm-comfort-fill" style="width:0%"></i></div>
+          <div class="rm-goal-heading"><strong>今日小心愿</strong><span class="rm-coin" id="rm-coins">🪙 0</span></div>
+          <div class="rm-goals" id="rm-goals"></div>
+        </section>
       </div>
+
+      <div class="rm-ov" id="rm-shop-ov" hidden>
+        <section class="rm-sheet" role="dialog" aria-modal="true" aria-label="云朵家居商场">
+          <button class="rm-x" id="rm-shop-close" type="button" aria-label="关闭">✕</button>
+          <div class="rm-sheet-head">
+            <div class="rm-eyebrow">MOCHI FURNITURE</div>
+            <h2>云朵家居商场</h2>
+            <p id="rm-shop-note">“如果铺一张软软的地毯，午后就可以坐在阳光下看书了。”</p>
+          </div>
+          <div class="rm-shop-tools">
+            <input class="rm-search" id="rm-shop-search" type="search" maxlength="20" placeholder="搜索家具，例如：书架" aria-label="搜索家具">
+            <button class="rm-toggle" id="rm-shop-inv" type="button" aria-pressed="false">只看仓库</button>
+          </div>
+          <div class="rm-cats" id="rm-shop-cats"></div>
+          <div class="rm-goods" id="rm-shop-grid"></div>
+        </section>
+      </div>
+
+      <div class="rm-ov" id="rm-wardrobe-ov" hidden>
+        <section class="rm-sheet" role="dialog" aria-modal="true" aria-label="我们的衣柜">
+          <button class="rm-x" id="rm-wardrobe-close" type="button" aria-label="关闭">✕</button>
+          <div class="rm-sheet-head">
+            <div class="rm-eyebrow">OUR LITTLE WARDROBE</div>
+            <h2>我们的衣柜</h2>
+            <p>聊天头像配一条服饰带，不画人物形象</p>
+          </div>
+          <div class="rm-wtabs" id="rm-who-tabs">
+            <button class="rm-wtab active" data-person="me" type="button">给自己换装</button>
+            <button class="rm-wtab" data-person="partner" type="button">给梦角换装</button>
+          </div>
+          <div class="rm-dress">
+            <div class="rm-preview">
+              <div class="rm-pav" id="rm-preview-avatar">我</div>
+              <div class="rm-pname" id="rm-preview-name">我</div>
+              <div class="rm-plook" id="rm-preview-look"></div>
+              <button class="rm-upload" id="rm-upload-btn" type="button">上传聊天头像</button>
+              <input id="rm-avatar-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+            </div>
+            <div class="rm-dress-main">
+              <h3 class="rm-h3">服饰衣橱 · 自由搭配</h3>
+              <div class="rm-wcats" id="rm-wcats">
+                <button class="rm-wcat active" data-cat="set" type="button">套装</button>
+                <button class="rm-wcat" data-cat="top" type="button">上衣</button>
+                <button class="rm-wcat" data-cat="bottom" type="button">裤子</button>
+                <button class="rm-wcat" data-cat="shoes" type="button">鞋子</button>
+                <button class="rm-wcat" data-cat="held" type="button">手持物</button>
+              </div>
+              <div class="rm-outfits" id="rm-outfits"></div>
+              <div class="rm-dress-actions">
+                <button class="rm-soft" id="rm-random-outfit" type="button">随机搭一套</button>
+                <button class="rm-primary" id="rm-dress-done" type="button">好了，回房间</button>
+              </div>
+            </div>
+          </div>
+          <div class="rm-lookbook">
+            <div class="rm-lookbook-head"><strong>我们的搭配收藏</strong><button class="rm-soft" id="rm-match-look" type="button">双方穿同款</button></div>
+            <div class="rm-look-slots" id="rm-look-slots"></div>
+          </div>
+          <div class="rm-chance">
+            <div class="rm-chance-head"><strong>梦角自动换装概率</strong><span class="rm-chance-val" id="rm-chance-val">35%</span></div>
+            <input class="rm-range" id="rm-chance" type="range" min="0" max="100" step="5" value="35" aria-label="梦角自动换装概率">
+            <div class="rm-chance-labels"><span>0% · 只手动换</span><span>100% · 每次都换</span></div>
+            <p class="rm-note">每次完成番茄陪伴后，梦角会按这个概率换一套衣服。</p>
+          </div>
+          <div class="rm-chance">
+            <div class="rm-chance-head"><strong>梦角的小主意</strong><span>主动布置概率</span></div>
+            <div class="rm-beh-row"><label for="rm-beh-move">移动家具</label><input id="rm-beh-move" data-beh="move" type="range" min="0" max="100" step="5" value="30"><output id="rm-beh-move-val">30%</output></div>
+            <div class="rm-beh-row"><label for="rm-beh-recolor">家具换色</label><input id="rm-beh-recolor" data-beh="recolor" type="range" min="0" max="100" step="5" value="25"><output id="rm-beh-recolor-val">25%</output></div>
+            <div class="rm-beh-row"><label for="rm-beh-renovate">更换装修</label><input id="rm-beh-renovate" data-beh="renovate" type="range" min="0" max="100" step="5" value="15"><output id="rm-beh-renovate-val">15%</output></div>
+            <p class="rm-note">完成番茄陪伴后分别判断；设为 0% 就完全不会主动改动。</p>
+            <div class="rm-try-row">
+              <button class="rm-soft" id="rm-try-chance" type="button">按换装概率试一次</button>
+              <button class="rm-soft" id="rm-try-beh" type="button">按布置概率试一次</button>
+            </div>
+            <p class="rm-trial" id="rm-trial"></p>
+          </div>
+        </section>
+      </div>
+
+      <div class="rm-ov" id="rm-map-ov" hidden>
+        <section class="rm-sheet" role="dialog" aria-modal="true" aria-label="小屋地图">
+          <button class="rm-x" id="rm-map-close" type="button" aria-label="关闭">✕</button>
+          <div class="rm-sheet-head">
+            <div class="rm-eyebrow">OUR HOME MAP</div>
+            <h2>我们的小屋地图</h2>
+            <p>点户型图里的位置，就一起走过去</p>
+          </div>
+          <div class="rm-plan" id="rm-plan">
+            <svg viewBox="0 0 700 460" aria-label="可点击的小屋户型图">
+              <path d="M30 30H670V450H30Z" fill="#e6dce3" stroke="#9c8795" stroke-width="7"/>
+              <g class="rm-map-room active" data-room="living" role="button" tabindex="0">
+                <rect x="48" y="48" width="360" height="246" rx="8"/>
+                <text x="228" y="142" text-anchor="middle" font-size="23">客厅</text>
+                <text x="228" y="170" text-anchor="middle" font-size="12">一起发呆和喝茶</text>
+                <path d="M155 220v-38q0-15 15-15h116q15 0 15 15v38M145 183v42h166v-42" fill="none" stroke="#c3a9b6" stroke-width="6" stroke-linecap="round"/>
+              </g>
+              <g class="rm-map-room" data-room="bedroom" role="button" tabindex="0">
+                <rect x="408" y="48" width="244" height="184" rx="8"/>
+                <text x="530" y="112" text-anchor="middle" font-size="22">卧室</text>
+                <text x="530" y="139" text-anchor="middle" font-size="12">晚安和好梦</text>
+                <path d="M473 194v-42h114v42M465 195h130" fill="none" stroke="#c3a9b6" stroke-width="6" stroke-linecap="round"/>
+              </g>
+              <g class="rm-map-room" data-room="study" role="button" tabindex="0">
+                <rect x="408" y="232" width="244" height="200" rx="8"/>
+                <text x="530" y="300" text-anchor="middle" font-size="22">书房</text>
+                <text x="530" y="327" text-anchor="middle" font-size="12">安静陪伴的时光</text>
+                <path d="M466 378h128M480 378v27M580 378v27M510 350h45v28" fill="none" stroke="#c3a9b6" stroke-width="6" stroke-linecap="round"/>
+              </g>
+              <g class="rm-map-room" data-room="balcony" role="button" tabindex="0">
+                <rect x="48" y="294" width="360" height="138" rx="8"/>
+                <text x="228" y="348" text-anchor="middle" font-size="22">阳台</text>
+                <text x="228" y="375" text-anchor="middle" font-size="12">绿植、风和日落</text>
+                <path d="M325 410q-35-30 0-55q35 30 0 55M325 410v-55" fill="none" stroke="#9db9a8" stroke-width="5"/>
+              </g>
+            </svg>
+          </div>
+          <p class="rm-plan-cur" id="rm-plan-cur">当前位置：客厅 · 每个房间单独保存布置</p>
+          <h3 class="rm-h3">全屋风格套装 <small>只调整配色，不清空家具</small></h3>
+          <div class="rm-themes" id="rm-themes"></div>
+        </section>
+      </div>
+
+      <div class="rm-ov" id="rm-deco-ov" hidden>
+        <section class="rm-sheet" role="dialog" aria-modal="true" aria-label="小屋装修">
+          <button class="rm-x" id="rm-deco-close" type="button" aria-label="关闭">✕</button>
+          <div class="rm-sheet-head">
+            <div class="rm-eyebrow">RENOVATION</div>
+            <h2>小屋装修</h2>
+            <p>换一种墙漆和地板，今天的小家又不一样了</p>
+          </div>
+          <h3 class="rm-h3">墙漆</h3>
+          <div class="rm-swatches" id="rm-wall-swatches"></div>
+          <h3 class="rm-h3">地板</h3>
+          <div class="rm-swatches" id="rm-floor-swatches"></div>
+          <h3 class="rm-h3">全屋风格套装 <small>只调配色</small></h3>
+          <div class="rm-themes" id="rm-deco-themes"></div>
+        </section>
+      </div>
+
+      <div class="rm-ov" id="rm-focus-ov" hidden>
+        <section class="rm-sheet" role="dialog" aria-modal="true" aria-label="陪伴模式">
+          <button class="rm-x" id="rm-focus-close" type="button" aria-label="关闭">✕</button>
+          <div class="rm-focus-intro">
+            <div class="rm-eyebrow">STAY WITH YOU</div>
+            <h2>这一刻，我陪着你</h2>
+            <p>不用一直说话，安静做事也是一种陪伴</p>
+          </div>
+          <div class="rm-timer-scene">
+            <svg viewBox="0 0 240 135" aria-hidden="true">
+              <ellipse cx="120" cy="121" rx="85" ry="11" fill="#b8a1ae" opacity=".13"/>
+              <path d="M62 115L68 66Q120 44 172 66L178 115" fill="#d7bda9"/>
+              <rect x="54" y="63" width="132" height="14" rx="7" fill="#f0ded0"/>
+              <path d="M74 78L68 118M166 78L172 118" stroke="#b79582" stroke-width="8" stroke-linecap="round"/>
+              <path d="M108 62L113 33H143L148 62" fill="#e7e1ed" stroke="#b8a9c5" stroke-width="2"/>
+              <path d="M107 62H150" stroke="#a28ca9" stroke-width="5" stroke-linecap="round"/>
+              <path d="M96 54Q80 36 91 21Q104 20 105 38Q107 18 121 19Q130 37 108 55" fill="#9eb8a6"/>
+              <rect x="94" y="51" width="23" height="16" rx="4" fill="#dfb2ac"/>
+              <g id="rmTimerAvatars"></g>
+            </svg>
+          </div>
+          <div class="rm-tmode" id="rm-tmode">
+            <button class="rm-tmode-btn active" data-tmode="countdown" type="button">番茄倒计时</button>
+            <button class="rm-tmode-btn" data-tmode="stopwatch" type="button">正向计时</button>
+          </div>
+          <div class="rm-ring" id="rm-ring"><div class="rm-ring-in"><div class="rm-timer-text" id="rm-timer-text">25:00</div><div class="rm-timer-state" id="rm-timer-state">准备好就开始吧</div></div></div>
+          <div class="rm-presets" id="rm-presets">
+            <button class="rm-preset" data-min="15" type="button">15 分钟</button>
+            <button class="rm-preset active" data-min="25" type="button">25 分钟</button>
+            <button class="rm-preset" data-min="45" type="button">45 分钟</button>
+          </div>
+          <input class="rm-task" id="rm-task" maxlength="30" placeholder="这段时间想做什么？（例如：读完一章书）">
+          <div class="rm-focus-actions">
+            <button class="rm-primary" id="rm-timer-start" type="button">开始一起专注</button>
+            <button class="rm-soft" id="rm-timer-end" type="button" hidden>结束</button>
+          </div>
+          <p class="rm-companion" id="rm-companion">“去忙吧，我会在这里等你。”</p>
+          <p class="rm-reward" id="rm-reward">完成一次专注可获得 80 梦境币 · 关闭窗口不会停止计时</p>
+          <div class="rm-focus-sum">
+            <div class="rm-focus-sum-head"><span>今天一起度过</span><strong id="rm-today-focus">0 分钟</strong></div>
+            <div id="rm-focus-logs"></div>
+          </div>
+        </section>
+      </div>
+
+      <div class="rm-ov" id="rm-sense-ov" hidden>
+        <section class="rm-sheet" role="dialog" aria-modal="true" aria-label="梦角状态">
+          <button class="rm-x" id="rm-sense-close" type="button" aria-label="关闭">✕</button>
+          <div class="rm-sheet-head">
+            <div class="rm-eyebrow">SENSE</div>
+            <h2 id="rm-sense-title">梦角在做什么</h2>
+            <p id="rm-sense-desc">…</p>
+          </div>
+          <div class="rm-sense-acts" id="rm-sense-acts">
+            <button class="rm-soft" data-act="near" type="button">靠近一点</button>
+            <button class="rm-soft" data-act="beside" type="button">坐到旁边</button>
+            <button class="rm-soft" data-act="look" type="button">看看 TA</button>
+            <button class="rm-soft" data-act="greet" type="button">打个招呼</button>
+          </div>
+          <p class="rm-trial" id="rm-sense-line"></p>
+        </section>
+      </div>
+
+      <div class="rm-ov" id="rm-info-ov" hidden>
+        <section class="rm-sheet" role="dialog" aria-modal="true" aria-label="我们的小屋">
+          <button class="rm-x" id="rm-info-close" type="button" aria-label="关闭">✕</button>
+          <div class="rm-sheet-head">
+            <div class="rm-eyebrow">ABOUT</div>
+            <h2>我们的小屋</h2>
+            <p>一个可以待着的地方</p>
+          </div>
+          <div class="rm-info-body" id="rm-info-body"></div>
+          <button class="rm-primary rm-block" id="rm-info-ok" type="button">好</button>
+        </section>
+      </div>
+
+      <div class="rm-toast" id="rm-toast" role="status"></div>
     </div>
 
     <!-- 漂流瓶：两个世界之间的海（聊天更多功能【互动】进入；src/js/drift-bottle.js） -->
