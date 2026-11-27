@@ -64,6 +64,40 @@
 #roomSvg[hidden], #flatRoomSvg[hidden] { display: none; }
 #flatRoomSvg { background: linear-gradient(145deg, #eee5ed, #e6eee9); }
 
+/* 横屏全屏（沉浸模式）：优先 Fullscreen API + 横屏锁定；iOS/老内核不支持时用页内全屏兜底 */
+.rm-full-btn {
+  position: absolute; right: 8px; top: 8px; z-index: 3;
+  background: rgba(255,255,255,.86); color: #75617a;
+  border: 1px solid rgba(255,255,255,.9); padding: 5px 10px; font-size: 11px;
+}
+.rm-full-exit {
+  position: absolute; z-index: 4;
+  top: max(12px, env(safe-area-inset-top, 0px));
+  right: max(14px, env(safe-area-inset-right, 0px));
+  background: rgba(81,67,79,.82); color: #fffaf7; border: 0;
+  padding: 8px 14px; font-size: 12px;
+}
+.rm-scene.rm-immersive {
+  position: fixed; inset: 0; z-index: 120;
+  width: 100vw; height: 100vh; height: 100dvh;
+  border-radius: 0; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(150deg, #f6ecee 0%, #efe9f3 45%, #e7efe9 100%);
+}
+.rm-scene.rm-immersive #roomSvg,
+.rm-scene.rm-immersive #flatRoomSvg {
+  width: 100%; height: 100%; max-height: none;
+  padding: 0;
+}
+.rm-scene.rm-immersive .rm-full-btn { display: none; }
+.rm-scene.rm-immersive .rm-badge { top: max(12px, env(safe-area-inset-top, 0px)); left: max(14px, env(safe-area-inset-left, 0px)); }
+.rm-scene.rm-immersive .rm-hint {
+  bottom: max(14px, env(safe-area-inset-bottom, 0px));
+  background: rgba(255,255,255,.78); padding: 6px 12px; border-radius: 20px;
+}
+.rm-scene:fullscreen { background: linear-gradient(150deg, #f6ecee 0%, #efe9f3 45%, #e7efe9 100%); }
+
+
 .rm-badge {
   position: absolute; left: 8px; top: 8px;
   padding: 4px 8px; border-radius: 9px;
@@ -229,6 +263,28 @@
 }
 .rm-cat.active { background: #eee8f5; color: #796588; font-weight: 700; }
 .rm-goods { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; padding: 10px 0 4px; }
+
+/* 商场在手机上按「整页」处理：标题/关闭/搜索/分类全部固定，只有商品列表滚动。
+   原来整张卡片一起滚，往下翻几件商品后搜索框、分类和右上角关闭全被滚走，
+   看起来就像「商场页面不全」。 */
+#rm-shop-ov { align-items: stretch; }
+#rm-shop-ov .rm-sheet {
+  height: 100vh; height: 100dvh; max-height: none;
+  display: flex; flex-direction: column; overflow: hidden;
+  border-radius: 0;
+  padding-top: max(16px, calc(8px + var(--mochi-safe-top, env(safe-area-inset-top, 0px))));
+}
+#rm-shop-ov .rm-sheet-head,
+#rm-shop-ov .rm-shop-tools,
+#rm-shop-ov .rm-cats { flex: 0 0 auto; }
+#rm-shop-ov .rm-goods {
+  flex: 1 1 auto; min-height: 0; align-content: start;
+  overflow-y: auto; overflow-x: hidden;
+  -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+  scrollbar-width: thin; scrollbar-color: #e6dce3 transparent;
+  padding-bottom: calc(20px + var(--mochi-safe-bottom, env(safe-area-inset-bottom, 0px)));
+}
+
 .rm-good {
   border: 1px solid rgba(94,70,87,.10); border-radius: 15px;
   background: #fff; padding: 8px; min-width: 0; position: relative;

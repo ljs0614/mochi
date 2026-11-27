@@ -588,8 +588,8 @@ renderFurniture('rmFurnLayer', 'iso');
 renderFurniture('rmFlatFurnLayer', 'flat');
 const iso = $('roomSvg');
 const flat = $('flatRoomSvg');
-if (iso) iso.hidden = state.view !== 'iso';
-if (flat) flat.hidden = state.view !== 'flat';
+if (iso) { if (state.view === 'iso') iso.removeAttribute('hidden'); else iso.setAttribute('hidden', ''); }
+if (flat) { if (state.view === 'flat') flat.removeAttribute('hidden'); else flat.setAttribute('hidden', ''); }
 Array.prototype.forEach.call(document.querySelectorAll('#rm-view-switch .rm-view'), (b) => {
 b.classList.toggle('active', b.dataset.view === state.view);
 });
@@ -1550,7 +1550,7 @@ saveNow();
 });
 on('rm-done-btn', 'click', () => selectObject(null));
 on('room-status', 'click', () => { renderSense(); openOv('rm-sense-ov'); });
-on('room-btn-inv', 'click', () => { renderShop(); openOv('rm-shop-ov'); });
+on('room-btn-inv', 'click', () => { renderShop(); openOv('rm-shop-ov'); const g = $('rm-shop-grid'); if (g) g.scrollTop = 0; });
 on('rm-wardrobe-btn', 'click', () => openWardrobe('me'));
 on('rm-focus-btn', 'click', openFocus);
 on('rm-wish-btn', 'click', () => {
@@ -1561,6 +1561,11 @@ toast('今日小心愿：互动 / 布置 / 陪伴，完成就能领取小礼物'
 on('room-btn-sense', 'click', () => { renderSense(); openOv('rm-sense-ov'); });
 on('room-btn-deco', 'click', () => { renderSwatches(); renderThemes(); openOv('rm-deco-ov'); });
 on('room-info-btn', 'click', openInfo);
+on('rm-full-btn', 'click', enterImmersive);
+on('rm-full-exit', 'click', exitImmersive);
+document.addEventListener('fullscreenchange', () => {
+if (immersive && wantNativeFs && !document.fullscreenElement) exitImmersive();
+});
 on('rm-shop-search', 'input', (e) => { shopQuery = e.target.value; renderShop(); });
 on('rm-shop-inv', 'click', () => { inventoryOnly = !inventoryOnly; renderShop(); });
 const cats = $('rm-shop-cats');
@@ -1776,6 +1781,7 @@ if (e.key === 'Escape') { if (!closeTopOv()) selectObject(null); }
 const back = $('room-back');
 if (back) back.addEventListener('click', (e) => {
 e.stopPropagation();
+if (immersive) { exitImmersive(); return; }
 closeRoom(window.__roomFrom === 'chat');
 window.__roomFrom = '';
 });
@@ -1814,6 +1820,44 @@ const pool = isNight()
 : ['“你来了。”', '“欢迎回来。”', '“今天也一起待着吧。”'];
 return rnd(pool);
 }
+let immersive = false;
+let wantNativeFs = false;
+function enterImmersive() {
+const scene = $('room-scene');
+if (!scene || immersive) return;
+immersive = true;
+scene.classList.add('rm-immersive');
+const exitBtn = $('rm-full-exit');
+if (exitBtn) exitBtn.hidden = false;
+if (state.view !== 'flat') { state.view = 'flat'; }
+state.selected = null;
+renderRoom();
+if (scene.requestFullscreen) {
+wantNativeFs = true;
+const p = scene.requestFullscreen({ navigationUI: 'hide' });
+if (p && p.catch) p.catch(function () { wantNativeFs = false; });
+}
+try {
+if (window.screen && screen.orientation && screen.orientation.lock) {
+const lp = screen.orientation.lock('landscape');
+if (lp && lp.catch) lp.catch(function () {});
+}
+} catch (e) {}
+toast('把手机横过来，小屋就铺满整屏；右上角可退出');
+}
+function exitImmersive() {
+if (!immersive) return;
+immersive = false;
+wantNativeFs = false;
+const scene = $('room-scene');
+if (scene) scene.classList.remove('rm-immersive');
+const exitBtn = $('rm-full-exit');
+if (exitBtn) exitBtn.hidden = true;
+try { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen(); } catch (e) {}
+try { if (window.screen && screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (e) {}
+renderRoom();
+}
+function toggleImmersive() { if (immersive) exitImmersive(); else enterImmersive(); }
 function openRoom() {
 state = loadState();
 undoStack.length = 0;
@@ -1837,6 +1881,7 @@ setTimeout(() => { if (!page.hidden) showPartnerSpeech(introLine()); }, 520);
 }
 function closeRoom(toChat) {
 saveNow();
+exitImmersive();
 closeAllOv();
 page.hidden = true;
 document.querySelectorAll('.page').forEach((p) => { p.hidden = true; });

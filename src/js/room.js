@@ -628,8 +628,11 @@
     renderFurniture('rmFlatFurnLayer', 'flat');
     const iso = $('roomSvg');
     const flat = $('flatRoomSvg');
-    if (iso) iso.hidden = state.view !== 'iso';
-    if (flat) flat.hidden = state.view !== 'flat';
+    // 注意：SVGElement 没有 hidden 这个 IDL 属性，直接 svg.hidden = true 只是挂了个 JS 字段、
+    // 不会写成 HTML 属性，#roomSvg[hidden] 永远不命中 ⇒ 手机上切横屏后 3D 层一直在。
+    // 这里必须显式增删 hidden 属性。
+    if (iso) { if (state.view === 'iso') iso.removeAttribute('hidden'); else iso.setAttribute('hidden', ''); }
+    if (flat) { if (state.view === 'flat') flat.removeAttribute('hidden'); else flat.setAttribute('hidden', ''); }
     Array.prototype.forEach.call(document.querySelectorAll('#rm-view-switch .rm-view'), (b) => {
       b.classList.toggle('active', b.dataset.view === state.view);
     });
@@ -1627,7 +1630,7 @@
     on('room-status', 'click', () => { renderSense(); openOv('rm-sense-ov'); });
 
     // 工具条
-    on('room-btn-inv', 'click', () => { renderShop(); openOv('rm-shop-ov'); });
+    on('room-btn-inv', 'click', () => { renderShop(); openOv('rm-shop-ov'); const g = $('rm-shop-grid'); if (g) g.scrollTop = 0; });
     on('rm-wardrobe-btn', 'click', () => openWardrobe('me'));
     on('rm-focus-btn', 'click', openFocus);
     on('rm-wish-btn', 'click', () => {
@@ -1638,6 +1641,12 @@
     on('room-btn-sense', 'click', () => { renderSense(); openOv('rm-sense-ov'); });
     on('room-btn-deco', 'click', () => { renderSwatches(); renderThemes(); openOv('rm-deco-ov'); });
     on('room-info-btn', 'click', openInfo);
+    on('rm-full-btn', 'click', enterImmersive);
+    on('rm-full-exit', 'click', exitImmersive);
+    document.addEventListener('fullscreenchange', () => {
+      // 用户用手势/系统键退出原生全屏时，同步退出沉浸层，避免卡在只剩一间屋的状态
+      if (immersive && wantNativeFs && !document.fullscreenElement) exitImmersive();
+    });
 
     // 商场
     on('rm-shop-search', 'input', (e) => { shopQuery = e.target.value; renderShop(); });
@@ -1869,6 +1878,7 @@
     const back = $('room-back');
     if (back) back.addEventListener('click', (e) => {
       e.stopPropagation();
+      if (immersive) { exitImmersive(); return; }
       closeRoom(window.__roomFrom === 'chat');
       window.__roomFrom = '';
     });
@@ -1911,6 +1921,48 @@
       : ['“你来了。”', '“欢迎回来。”', '“今天也一起待着吧。”'];
     return rnd(pool);
   }
+  // ---- 横屏全屏（沉浸模式）----
+  // 支持 Fullscreen API 的机型直接真全屏并尝试锁定横屏；
+  // iOS Safari / 老内核没有元素全屏时退回页内沉浸层，同样铺满整屏。
+  let immersive = false;
+  let wantNativeFs = false;
+  function enterImmersive() {
+    const scene = $('room-scene');
+    if (!scene || immersive) return;
+    immersive = true;
+    scene.classList.add('rm-immersive');
+    const exitBtn = $('rm-full-exit');
+    if (exitBtn) exitBtn.hidden = false;
+    if (state.view !== 'flat') { state.view = 'flat'; }
+    state.selected = null;
+    renderRoom();
+    if (scene.requestFullscreen) {
+      wantNativeFs = true;
+      const p = scene.requestFullscreen({ navigationUI: 'hide' });
+      if (p && p.catch) p.catch(function () { wantNativeFs = false; });
+    }
+    try {
+      if (window.screen && screen.orientation && screen.orientation.lock) {
+        const lp = screen.orientation.lock('landscape');
+        if (lp && lp.catch) lp.catch(function () {});
+      }
+    } catch (e) {}
+    toast('把手机横过来，小屋就铺满整屏；右上角可退出');
+  }
+  function exitImmersive() {
+    if (!immersive) return;
+    immersive = false;
+    wantNativeFs = false;
+    const scene = $('room-scene');
+    if (scene) scene.classList.remove('rm-immersive');
+    const exitBtn = $('rm-full-exit');
+    if (exitBtn) exitBtn.hidden = true;
+    try { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen(); } catch (e) {}
+    try { if (window.screen && screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (e) {}
+    renderRoom();
+  }
+  function toggleImmersive() { if (immersive) exitImmersive(); else enterImmersive(); }
+
   function openRoom() {
     state = loadState();
     undoStack.length = 0;
@@ -1934,6 +1986,7 @@
   }
   function closeRoom(toChat) {
     saveNow();
+    exitImmersive();
     closeAllOv();
     page.hidden = true;
     document.querySelectorAll('.page').forEach((p) => { p.hidden = true; });

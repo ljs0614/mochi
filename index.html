@@ -9581,6 +9581,37 @@ touch-action: none; user-select: none; -webkit-user-select: none;
 }
 #roomSvg[hidden], #flatRoomSvg[hidden] { display: none; }
 #flatRoomSvg { background: linear-gradient(145deg, #eee5ed, #e6eee9); }
+.rm-full-btn {
+position: absolute; right: 8px; top: 8px; z-index: 3;
+background: rgba(255,255,255,.86); color: #75617a;
+border: 1px solid rgba(255,255,255,.9); padding: 5px 10px; font-size: 11px;
+}
+.rm-full-exit {
+position: absolute; z-index: 4;
+top: max(12px, env(safe-area-inset-top, 0px));
+right: max(14px, env(safe-area-inset-right, 0px));
+background: rgba(81,67,79,.82); color: #fffaf7; border: 0;
+padding: 8px 14px; font-size: 12px;
+}
+.rm-scene.rm-immersive {
+position: fixed; inset: 0; z-index: 120;
+width: 100vw; height: 100vh; height: 100dvh;
+border-radius: 0; overflow: hidden;
+display: flex; align-items: center; justify-content: center;
+background: linear-gradient(150deg, #f6ecee 0%, #efe9f3 45%, #e7efe9 100%);
+}
+.rm-scene.rm-immersive #roomSvg,
+.rm-scene.rm-immersive #flatRoomSvg {
+width: 100%; height: 100%; max-height: none;
+padding: 0;
+}
+.rm-scene.rm-immersive .rm-full-btn { display: none; }
+.rm-scene.rm-immersive .rm-badge { top: max(12px, env(safe-area-inset-top, 0px)); left: max(14px, env(safe-area-inset-left, 0px)); }
+.rm-scene.rm-immersive .rm-hint {
+bottom: max(14px, env(safe-area-inset-bottom, 0px));
+background: rgba(255,255,255,.78); padding: 6px 12px; border-radius: 20px;
+}
+.rm-scene:fullscreen { background: linear-gradient(150deg, #f6ecee 0%, #efe9f3 45%, #e7efe9 100%); }
 .rm-badge {
 position: absolute; left: 8px; top: 8px;
 padding: 4px 8px; border-radius: 9px;
@@ -9735,6 +9766,23 @@ color: #958692; font-size: 11px; cursor: pointer;
 }
 .rm-cat.active { background: #eee8f5; color: #796588; font-weight: 700; }
 .rm-goods { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; padding: 10px 0 4px; }
+#rm-shop-ov { align-items: stretch; }
+#rm-shop-ov .rm-sheet {
+height: 100vh; height: 100dvh; max-height: none;
+display: flex; flex-direction: column; overflow: hidden;
+border-radius: 0;
+padding-top: max(16px, calc(8px + var(--mochi-safe-top, env(safe-area-inset-top, 0px))));
+}
+#rm-shop-ov .rm-sheet-head,
+#rm-shop-ov .rm-shop-tools,
+#rm-shop-ov .rm-cats { flex: 0 0 auto; }
+#rm-shop-ov .rm-goods {
+flex: 1 1 auto; min-height: 0; align-content: start;
+overflow-y: auto; overflow-x: hidden;
+-webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+scrollbar-width: thin; scrollbar-color: #e6dce3 transparent;
+padding-bottom: calc(20px + var(--mochi-safe-bottom, env(safe-area-inset-bottom, 0px)));
+}
 .rm-good {
 border: 1px solid rgba(94,70,87,.10); border-radius: 15px;
 background: #fff; padding: 8px; min-width: 0; position: relative;
@@ -10735,9 +10783,9 @@ color: #F0F0F0 !important;
     <div class="splash-footcard">
       <!-- v3.8.y：底部版本块——两行：名称+版本 / 部署时间+实时秒数（实时秒写入 #splash-ver-live） -->
       <!-- #570：第三行开屏新版检测（ver-check.js 渲染）：检测中 / ✓已是最新 / ⇩有新版本可点更新 -->
-      <div class="splash-ver" id="splash-ver" data-build-ts="1795774911887">
-        <span class="sv-app">Mochi 字卡传讯 <b>v3.26.585</b></span>
-        <span class="sv-deploy">部署于 2026-11-27 18:21<span id="splash-ver-live"></span></span>
+      <div class="splash-ver" id="splash-ver" data-build-ts="1795775708416">
+        <span class="sv-app">Mochi 字卡传讯 <b>v3.26.586</b></span>
+        <span class="sv-deploy">部署于 2026-11-27 18:35<span id="splash-ver-live"></span></span>
         <span class="sv-check" id="splash-ver-check" hidden></span>
       </div>
       <!-- v3.5.120：数据（IndexedDB 回填）加载完成前不显示「点击进入」按钮，
@@ -12217,7 +12265,7 @@ color: #F0F0F0 !important;
         <div class="set-row" id="row-changelog">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 12c0-5.5 3.5-10 10-10 3.7 0 7 2 8.8 5M22 12c0 5.5-3.5 10-10 10-3.7 0-7-2-8.8-5"/></svg></div>
           <div class="txt">版本与更新<span class="sub">当前版本 · 一键更新到最新（更新摘要见开屏公告）</span></div>
-          <div class="val" id="about-ver-val">v3.26.585</div>
+          <div class="val" id="about-ver-val">v3.26.586</div>
           <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></div>
         </div>
         <!-- #606 开源与致谢：开源/私有部署说明 + 灵感来源与致谢（内容与功能介绍页同源，做成独立入口） -->
@@ -12286,7 +12334,7 @@ color: #F0F0F0 !important;
         </div>
       </div>
       </div><!-- /them-sec about -->
-      <div class="ver">Mochi 字卡传讯 v3.26.585</div>
+      <div class="ver">Mochi 字卡传讯 v3.26.586</div>
       <div class="ver-credit">原版小红书@言序（1842523578）</div>
       <!-- v3.27.x：设置页底部防骗声明 -->
       <div class="set-alert">
@@ -12680,7 +12728,7 @@ color: #F0F0F0 !important;
             <div class="lic-hero-top">
               <div class="lic-title">Mochi 字卡传讯</div>
               <span class="lic-badge">原版</span>
-              <span class="lic-ver">v3.26.585</span>
+              <span class="lic-ver">v3.26.586</span>
             </div>
             <div class="lic-p">原创极简风情侣字卡传讯，不是小手机：黑白灰简约设计，数据全部保存在本地、无需联网；所有内容均为代码触发、按概率运行，联系方可主动发送聊天消息。代码从零编写并完全开源——本作即原版。</div>
             <!-- v3.26.x #648：原版口径澄清——唯一原版使用网站＋其他版本均为开放二传二改产生的二传/二改版 -->
@@ -16487,6 +16535,8 @@ color: #F0F0F0 !important;
               <g id="rmFlatFurnLayer"></g>
               <g id="rmFlatAvatarLayer"></g>
             </svg>
+            <button class="rm-mini rm-full-btn" id="rm-full-btn" type="button" aria-label="横屏全屏">⛶ 全屏</button>
+            <button class="rm-mini rm-full-exit" id="rm-full-exit" type="button" hidden>✕ 退出全屏</button>
             <div class="rm-badge" id="rm-badge">ROOM 01 · 3D 晴日</div>
             <div class="rm-speech" id="rm-speech"></div>
             <div class="rm-hint">点地面走过去 · 拖家具调位置 · 点梦角聊聊天</div>
@@ -81747,4 +81797,4 @@ if (window.__mochiLoaded) window.__mochiLoaded.push("mobile-adapt.js");
 </body>
 </html>
 
-<!-- __MOCHI_EOF__ mwyu0m1b -->
+<!-- __MOCHI_EOF__ mwyuhon4 -->
