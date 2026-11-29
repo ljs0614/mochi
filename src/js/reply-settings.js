@@ -182,13 +182,14 @@
     // v3.9.x：群聊回复设置（群聊页全局生效，不随桌面隔离）——键前缀 gc-，
     // 存储在全局命名空间 xy-home-v2:reply-gc-*（见 getCfg 的全局读取分支），
     // 默认值：每个联系人回复概率 60%、回复速度 1~40 秒、回复条数 1~2、
-    // 拍一拍 5%、表情包 10%、emoji 5%、图片 5%、语音 10%、颜文字附加 5%、引用 30%、
-    // 撤回 25%、撤回补发 35%；多字卡回复触发概率 50%、最少 2 条、最多 5 条
+    // 拍一拍 5%、表情包 10%、emoji 5%、图片 5%、语音 10%、颜文字附加 5%、
+    // 引用我的话 30%、引用其他梦角的话 20%、撤回 25%、撤回补发 35%；
+    // 多字卡回复触发概率 50%、最少 2 条、最多 5 条
     'gc-prob': 60, 'gc-rs-min': 1, 'gc-rs-max': 40,
     'gc-reply-min': 1, 'gc-reply-max': 2,
     'gc-cs-normal': 0, 'gc-cs-trigger-name': 1, 'gc-cs-trigger-bar': 0,
     'gc-touch-prob': 5, 'gc-sticker-prob': 10, 'gc-emoji-prob': 5, 'gc-image-prob': 5, 'gc-voice-prob': 10,
-    'gc-kaomoji-prob': 5, 'gc-quote-prob': 30, 'gc-rc-prob': 25, 'gc-rc-refix': 35,
+    'gc-kaomoji-prob': 5, 'gc-quote-prob': 30, 'gc-quote-member-prob': 20, 'gc-rc-prob': 25, 'gc-rc-refix': 35,
     'gc-py-en': 1, 'gc-py-prob': 50, 'gc-py-min': 2, 'gc-py-max': 5
   };
 

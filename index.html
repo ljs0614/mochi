@@ -10921,9 +10921,9 @@ color: #777777 !important;
     <div class="splash-footcard">
       <!-- v3.8.y：底部版本块——两行：名称+版本 / 部署时间+实时秒数（实时秒写入 #splash-ver-live） -->
       <!-- #570：第三行开屏新版检测（ver-check.js 渲染）：检测中 / ✓已是最新 / ⇩有新版本可点更新 -->
-      <div class="splash-ver" id="splash-ver" data-build-ts="1795779425675">
-        <span class="sv-app">Mochi 字卡传讯 <b>v3.26.590</b></span>
-        <span class="sv-deploy">部署于 2026-11-27 19:37<span id="splash-ver-live"></span></span>
+      <div class="splash-ver" id="splash-ver" data-build-ts="1795957185729">
+        <span class="sv-app">Mochi 字卡传讯 <b>v3.26.591</b></span>
+        <span class="sv-deploy">部署于 2026-11-29 20:59<span id="splash-ver-live"></span></span>
         <span class="sv-check" id="splash-ver-check" hidden></span>
       </div>
       <!-- v3.5.120：数据（IndexedDB 回填）加载完成前不显示「点击进入」按钮，
@@ -12403,7 +12403,7 @@ color: #777777 !important;
         <div class="set-row" id="row-changelog">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 12c0-5.5 3.5-10 10-10 3.7 0 7 2 8.8 5M22 12c0 5.5-3.5 10-10 10-3.7 0-7-2-8.8-5"/></svg></div>
           <div class="txt">版本与更新<span class="sub">当前版本 · 一键更新到最新（更新摘要见开屏公告）</span></div>
-          <div class="val" id="about-ver-val">v3.26.590</div>
+          <div class="val" id="about-ver-val">v3.26.591</div>
           <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></div>
         </div>
         <!-- #606 开源与致谢：开源/私有部署说明 + 灵感来源与致谢（内容与功能介绍页同源，做成独立入口） -->
@@ -12472,7 +12472,7 @@ color: #777777 !important;
         </div>
       </div>
       </div><!-- /them-sec about -->
-      <div class="ver">Mochi 字卡传讯 v3.26.590</div>
+      <div class="ver">Mochi 字卡传讯 v3.26.591</div>
       <div class="ver-credit">原版小红书@言序（1842523578）</div>
       <!-- v3.27.x：设置页底部防骗声明 -->
       <div class="set-alert">
@@ -12866,7 +12866,7 @@ color: #777777 !important;
             <div class="lic-hero-top">
               <div class="lic-title">Mochi 字卡传讯</div>
               <span class="lic-badge">原版</span>
-              <span class="lic-ver">v3.26.590</span>
+              <span class="lic-ver">v3.26.591</span>
             </div>
             <div class="lic-p">原创极简风情侣字卡传讯，不是小手机：黑白灰简约设计，数据全部保存在本地、无需联网；所有内容均为代码触发、按概率运行，联系方可主动发送聊天消息。代码从零编写并完全开源——本作即原版。</div>
             <!-- v3.26.x #648：原版口径澄清——唯一原版使用网站＋其他版本均为开放二传二改产生的二传/二改版 -->
@@ -13872,7 +13872,9 @@ color: #777777 !important;
             <div class="gs-row"><span>图片概率</span><div class="stepper" data-k="gc-image-prob" data-min="0" data-max="100" data-step="5"><button class="stp-min">−</button><input class="stp-val" id="gc-image-prob-val" readonly><button class="stp-max">+</button></div></div>
             <div class="gs-row"><span>语音概率</span><div class="stepper" data-k="gc-voice-prob" data-min="0" data-max="100" data-step="5"><button class="stp-min">−</button><input class="stp-val" id="gc-voice-prob-val" readonly><button class="stp-max">+</button></div></div>
             <div class="gs-row"><span>颜文字附加概率</span><div class="stepper" data-k="gc-kaomoji-prob" data-min="0" data-max="100" data-step="5"><button class="stp-min">−</button><input class="stp-val" id="gc-kaomoji-prob-val" readonly><button class="stp-max">+</button></div></div>
-            <div class="gs-row"><span>引用概率</span><div class="stepper" data-k="gc-quote-prob" data-min="0" data-max="100" data-step="5"><button class="stp-min">−</button><input class="stp-val" id="gc-quote-prob-val" readonly><button class="stp-max">+</button></div></div>
+            <div class="gs-row"><span>引用我的话概率</span><div class="stepper" data-k="gc-quote-prob" data-min="0" data-max="100" data-step="5"><button class="stp-min">−</button><input class="stp-val" id="gc-quote-prob-val" readonly><button class="stp-max">+</button></div></div>
+            <div class="gs-row"><span>引用其他梦角话概率</span><div class="stepper" data-k="gc-quote-member-prob" data-min="0" data-max="100" data-step="5"><button class="stp-min">−</button><input class="stp-val" id="gc-quote-member-prob-val" readonly><button class="stp-max">+</button></div></div>
+            <div class="gs-sub">「引用我的话」＝成员回你时带上你的原话；「引用其他梦角话概率」＝一个梦角说完后，另一个梦角接话并引用这句（只接一层，不会无限互相引用）。都设为 0 就完全不带引用。</div>
             <div class="gs-row"><span>撤回概率</span><div class="stepper" data-k="gc-rc-prob" data-min="0" data-max="100" data-step="5"><button class="stp-min">−</button><input class="stp-val" id="gc-rc-prob-val" readonly><button class="stp-max">+</button></div></div>
             <div class="gs-row"><span>撤回补发概率</span><div class="stepper" data-k="gc-rc-refix" data-min="0" data-max="100" data-step="5"><button class="stp-min">−</button><input class="stp-val" id="gc-rc-refix-val" readonly><button class="stp-max">+</button></div></div>
           </div>
@@ -46198,12 +46200,19 @@ if (di > 0 && str.length - di > 120) str = str.slice(0, di).trim();
 return str;
 }
 function gcQuoteHtml(q) {
-if (q && typeof q === 'object' && Array.isArray(q.imgs) && q.imgs.length) {
+const label = (q && typeof q === 'object' && q.n)
+? '<span class="msg-quote-label">引用 ' + escTxt(q.n) + '</span>' : '';
+if (q && typeof q === 'object') {
 const tRaw = gcQuoteTextSafe(q.t);
 const tOk = typeof tRaw === 'string' && tRaw && tRaw.indexOf('data:') !== 0;
-return '<div class="msg-quote"><span class="msg-quote-imgs">' +
+if (Array.isArray(q.imgs) && q.imgs.length) {
+return '<div class="msg-quote">' + label + '<span class="msg-quote-imgs">' +
 q.imgs.map(s => '<img class="msg-quote-img" src="' + attrEsc(s) + '" alt="图片">').join('') +
 '</span>' + (tOk ? '<span class="msg-quote-text">' + (window.mochiInlineTextHtml ? window.mochiInlineTextHtml(tRaw) : escTxtBr(tRaw)) + '</span>' : '') + '</div>'; // FIX 2026-09-13 #394 群聊引用内嵌令牌转图
+}
+if (tOk) {
+return '<div class="msg-quote">' + label + '<span class="msg-quote-text">' + (window.mochiInlineTextHtml ? window.mochiInlineTextHtml(tRaw) : escTxtBr(tRaw)) + '</span></div>';
+}
 }
 if (q && typeof q === 'string') {
 const qs = gcQuoteTextSafe(q);
@@ -46622,7 +46631,7 @@ const d = {
 'gc-reply-min': 1, 'gc-reply-max': 2,
 'gc-cs-normal': 0, 'gc-cs-trigger-name': 1, 'gc-cs-trigger-bar': 0,
 'gc-touch-prob': 5, 'gc-sticker-prob': 10, 'gc-emoji-prob': 5, 'gc-image-prob': 5, 'gc-voice-prob': 10,
-'gc-kaomoji-prob': 5, 'gc-quote-prob': 30, 'gc-rc-prob': 25, 'gc-rc-refix': 35,
+'gc-kaomoji-prob': 5, 'gc-quote-prob': 30, 'gc-quote-member-prob': 20, 'gc-rc-prob': 25, 'gc-rc-refix': 35,
 'gc-py-en': 1, 'gc-py-prob': 50, 'gc-py-min': 2, 'gc-py-max': 5
 };
 try {
@@ -46878,15 +46887,17 @@ const m = renderMsg(rec, idx);
 target.parentNode.replaceChild(m, target);
 }
 }
-function memberReply(cid, quoteText, gid, continuation, __force) {
+function memberReply(cid, quoteText, gid, continuation, __force, meta) {
 if (gid === undefined) gid = curGid; // FIX 串群 #242：未传时兜底当前群
 if (!__force && window.nightModeActive && window.nightModeActive()) {
 const __t7 = new Date(); __t7.setHours(7, 0, 0, 0);
 const __wait = Math.max(60000, __t7.getTime() - Date.now()) + (60 + Math.random() * 540) * 1000;
-setTimeout(() => { try { memberReply(cid, quoteText, gid, continuation, __force); } catch (e) {} }, __wait);
+setTimeout(() => { try { memberReply(cid, quoteText, gid, continuation, __force, meta); } catch (e) {} }, __wait);
 return;
 }
 const c = gcCfg();
+const quoteAuthor = (meta && meta.quoteAuthor) || null;
+const chainDepth = (meta && meta.depth) || 0;
 const immediate = continuation && c['gc-cs-normal'] !== 1;
 const name = memberName(cid);
 const rsMin = Math.max(1, Number(c['gc-rs-min']) || 1);
@@ -46895,7 +46906,7 @@ const delay = immediate ? 0 : (rsMin + Math.random() * Math.max(1, rsMax - rsMin
 if (gid === curGid) showTyping(name);
 setTimeout(() => {
 if (gid === curGid) hideTyping();
-if (hit(c['gc-touch-prob'])) {
+if (!(meta && meta.forceQuote) && hit(c['gc-touch-prob'])) {
 const rec = { side: 'in', cid: cid, name: name, text: gcPokeText(cid), special: 'poke', ts: Date.now() };
 gcDeliverReply(gid, rec, 'in'); // FIX 串群 #242：落回来源群
 return;
@@ -46903,7 +46914,8 @@ return;
 const rpMin = Math.max(1, Number(c['gc-reply-min']) || 1);
 const rpMax = Math.max(rpMin, Number(c['gc-reply-max']) || 2);
 const count = (c['gc-py-en'] === 1) ? randInt(rpMin, rpMax) : 1;
-const wantQuote = hit(c['gc-quote-prob']) && !!quoteText;
+const quoteChance = Number(quoteAuthor ? c['gc-quote-member-prob'] : c['gc-quote-prob']) || 0;
+const wantQuote = !!quoteText && ((meta && meta.forceQuote) || hit(quoteChance));
 for (let i = 0; i < count; i++) {
 setTimeout(() => {
 if (gid === curGid) hideTyping();
@@ -46912,7 +46924,7 @@ try { await gcHydrateWait(cid); } catch (e) {}
 const rep = gcGenReply(cid, c);
 const q = (wantQuote && i === 0) ? quoteText : null;
 const rec = { side: 'in', cid: cid, name: name, text: rep.text, type: rep.type, parts: rep.parts, ts: Date.now() };
-if (q) rec.quote = q;
+if (q) rec.quote = quoteAuthor ? { t: q, n: quoteAuthor.name } : q;
 if (rep.type === 'text' || rep.type === 'sticker' || rep.type === 'image') {
 try {
 const chain = (window.triggerEmotionChain && window.triggerEmotionChain()) || null;
@@ -46924,6 +46936,7 @@ if (window.addChatCount) window.addChatCount();
 } catch (e) {}
 }
 const myIdx = gcDeliverReply(gid, rec, 'in'); // FIX 串群 #242：落回来源群
+if (myIdx >= 0 && i === 0) maybeMemberQuoteChain(gid, cid, rec, chainDepth);
 if (i < count - 1 && gid === curGid) showTyping(name);
 if (hit(c['gc-rc-prob'])) {
 setTimeout(() => {
@@ -46955,6 +46968,22 @@ gcDeliverReply(gid, rec2, 'in'); // FIX 串群 #242：补发落回来源群
 }, i * randInt(1200, 2800));
 }
 }, delay);
+}
+function maybeMemberQuoteChain(gid, speakerCid, rec, chainDepth) {
+if (chainDepth >= 1) return;
+if (!rec || rec.special) return;
+if (rec.type && rec.type !== 'text') return;
+const text = String(rec.text || '').trim();
+if (!text) return;
+const c = gcCfg();
+if (!hit(c['gc-quote-member-prob'])) return;
+const others = getMembers().filter(m => m.id !== speakerCid);
+if (!others.length) return;
+const target = others[Math.floor(Math.random() * others.length)];
+const author = { cid: speakerCid, name: memberName(speakerCid) };
+setTimeout(() => {
+try { memberReply(target.id, text, gid, false, false, { quoteAuthor: author, depth: 1, forceQuote: true }); } catch (e) {}
+}, 900 + Math.random() * 1800);
 }
 function scheduleReply(userText) {
 const gid = curGid; // FIX 串群 #242：捕获调度时的群，回复/撤回一律落回发起群
@@ -47637,6 +47666,8 @@ tR.textContent = '群聊回复';
 (curSec||settingsBody).appendChild(gcStepperRow('每个联系人回复概率 %', 'gc-prob', 0, 100, 5));
 (curSec||settingsBody).appendChild(gcStepperRow('回复速度最短（秒）', 'gc-rs-min', 1, 60, 1));
 (curSec||settingsBody).appendChild(gcStepperRow('回复速度最长（秒）', 'gc-rs-max', 2, Infinity, 1));
+(curSec||settingsBody).appendChild(gcStepperRow('引用我的话概率 %', 'gc-quote-prob', 0, 100, 5));
+(curSec||settingsBody).appendChild(gcStepperRow('引用其他梦角话概率 %', 'gc-quote-member-prob', 0, 100, 5));
 const rNote = document.createElement('div');
 rNote.className = 'gc-set-note';
 rNote.textContent = '这里的回复概率与速度对所有群聊成员统一生效（全局）；完整的每项概率/条数/开关在「设置 → 回复设置 → 群聊被动回复」里调整。';
@@ -56515,7 +56546,7 @@ const DEFAULTS = {
 'gc-reply-min': 1, 'gc-reply-max': 2,
 'gc-cs-normal': 0, 'gc-cs-trigger-name': 1, 'gc-cs-trigger-bar': 0,
 'gc-touch-prob': 5, 'gc-sticker-prob': 10, 'gc-emoji-prob': 5, 'gc-image-prob': 5, 'gc-voice-prob': 10,
-'gc-kaomoji-prob': 5, 'gc-quote-prob': 30, 'gc-rc-prob': 25, 'gc-rc-refix': 35,
+'gc-kaomoji-prob': 5, 'gc-quote-prob': 30, 'gc-quote-member-prob': 20, 'gc-rc-prob': 25, 'gc-rc-refix': 35,
 'gc-py-en': 1, 'gc-py-prob': 50, 'gc-py-min': 2, 'gc-py-max': 5
 };
 function gcRead(k) {
@@ -81959,4 +81990,4 @@ if (window.__mochiLoaded) window.__mochiLoaded.push("mobile-adapt.js");
 </body>
 </html>
 
-<!-- __MOCHI_EOF__ mwywpcwb -->
+<!-- __MOCHI_EOF__ mx1ujdfl -->

@@ -639,6 +639,7 @@
   function attrEsc(s) { return escapeHtml(s).replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
   // 引用块（复用聊天页 .msg-quote 样式；图片/表情包引用只显示缩略图）
   // v3.16.x：支持 { t, imgs } 对象格式（气泡点「引用」后发送的组合引用，与聊天页 quoteValue 同构）
+  // 群聊成员互引：{ t, n } —— n 是被引用的梦角名，渲染成「引用 XX」标签
   // v3.26.x：与聊天页 quoteTextSafe 对齐的清理——历史/导入数据里语音引用存的是原始
   //   「名称|||data:audio;base64…」字符串（群聊早期版本成员回复引用直接存 userText 原文），
   //   直出会整串 base64 铺满屏幕。渲染前统一还原成可读标签，新数据本已是标签、原样通过。
@@ -651,12 +652,19 @@
     return str;
   }
   function gcQuoteHtml(q) {
-    if (q && typeof q === 'object' && Array.isArray(q.imgs) && q.imgs.length) {
+    const label = (q && typeof q === 'object' && q.n)
+      ? '<span class="msg-quote-label">引用 ' + escTxt(q.n) + '</span>' : '';
+    if (q && typeof q === 'object') {
       const tRaw = gcQuoteTextSafe(q.t);
       const tOk = typeof tRaw === 'string' && tRaw && tRaw.indexOf('data:') !== 0;
-      return '<div class="msg-quote"><span class="msg-quote-imgs">' +
-        q.imgs.map(s => '<img class="msg-quote-img" src="' + attrEsc(s) + '" alt="图片">').join('') +
-        '</span>' + (tOk ? '<span class="msg-quote-text">' + (window.mochiInlineTextHtml ? window.mochiInlineTextHtml(tRaw) : escTxtBr(tRaw)) + '</span>' : '') + '</div>'; // FIX 2026-09-13 #394 群聊引用内嵌令牌转图
+      if (Array.isArray(q.imgs) && q.imgs.length) {
+        return '<div class="msg-quote">' + label + '<span class="msg-quote-imgs">' +
+          q.imgs.map(s => '<img class="msg-quote-img" src="' + attrEsc(s) + '" alt="图片">').join('') +
+          '</span>' + (tOk ? '<span class="msg-quote-text">' + (window.mochiInlineTextHtml ? window.mochiInlineTextHtml(tRaw) : escTxtBr(tRaw)) + '</span>' : '') + '</div>'; // FIX 2026-09-13 #394 群聊引用内嵌令牌转图
+      }
+      if (tOk) {
+        return '<div class="msg-quote">' + label + '<span class="msg-quote-text">' + (window.mochiInlineTextHtml ? window.mochiInlineTextHtml(tRaw) : escTxtBr(tRaw)) + '</span></div>';
+      }
     }
     if (q && typeof q === 'string') {
       const qs = gcQuoteTextSafe(q);
@@ -1186,7 +1194,7 @@
       'gc-reply-min': 1, 'gc-reply-max': 2,
       'gc-cs-normal': 0, 'gc-cs-trigger-name': 1, 'gc-cs-trigger-bar': 0,
       'gc-touch-prob': 5, 'gc-sticker-prob': 10, 'gc-emoji-prob': 5, 'gc-image-prob': 5, 'gc-voice-prob': 10,
-      'gc-kaomoji-prob': 5, 'gc-quote-prob': 30, 'gc-rc-prob': 25, 'gc-rc-refix': 35,
+      'gc-kaomoji-prob': 5, 'gc-quote-prob': 30, 'gc-quote-member-prob': 20, 'gc-rc-prob': 25, 'gc-rc-refix': 35,
       'gc-py-en': 1, 'gc-py-prob': 50, 'gc-py-min': 2, 'gc-py-max': 5
     };
     try {
@@ -1500,7 +1508,8 @@ if (defs && defs.type === 'text' && defs.text) t = defs.text;
   }
   // v3.9.x：成员回复——按群聊回复设置：回复速度/条数/拍一拍/表情包/emoji/图片/语音/
   // 颜文字/引用/撤回（含撤回补发），与聊天页被动回复语义一致
-  function memberReply(cid, quoteText, gid, continuation, __force) {
+  // 群聊互引：meta.quoteAuthor（被引用的梦角 {cid,name}）/ meta.forceQuote / meta.depth
+  function memberReply(cid, quoteText, gid, continuation, __force, meta) {
     if (gid === undefined) gid = curGid; // FIX 串群 #242：未传时兜底当前群
     // #876 夜间静默：群成员回复（发消息回应/拍一拍回应/追问接话）夜间整体顺延到次日
     // 7:00 后随机 1–10 分钟一次性补发（与单聊 scheduleReply 顺延同口径）；期间打字/切群
@@ -1509,10 +1518,12 @@ if (defs && defs.type === 'text' && defs.text) t = defs.text;
     if (!__force && window.nightModeActive && window.nightModeActive()) {
       const __t7 = new Date(); __t7.setHours(7, 0, 0, 0);
       const __wait = Math.max(60000, __t7.getTime() - Date.now()) + (60 + Math.random() * 540) * 1000;
-      setTimeout(() => { try { memberReply(cid, quoteText, gid, continuation, __force); } catch (e) {} }, __wait);
+      setTimeout(() => { try { memberReply(cid, quoteText, gid, continuation, __force, meta); } catch (e) {} }, __wait);
       return;
     }
     const c = gcCfg();
+    const quoteAuthor = (meta && meta.quoteAuthor) || null;
+    const chainDepth = (meta && meta.depth) || 0;
     const immediate = continuation && c['gc-cs-normal'] !== 1;
     const name = memberName(cid);
     const rsMin = Math.max(1, Number(c['gc-rs-min']) || 1);
@@ -1521,8 +1532,8 @@ if (defs && defs.type === 'text' && defs.text) t = defs.text;
     if (gid === curGid) showTyping(name);
     setTimeout(() => {
       if (gid === curGid) hideTyping();
-      // 拍一拍分支（同聊天页：命中则不回文字，直接拍）
-      if (hit(c['gc-touch-prob'])) {
+      // 拍一拍分支（同聊天页：命中则不回文字，直接拍）——成员互引这条必须真的接话，跳过拍一拍
+      if (!(meta && meta.forceQuote) && hit(c['gc-touch-prob'])) {
         const rec = { side: 'in', cid: cid, name: name, text: gcPokeText(cid), special: 'poke', ts: Date.now() };
         gcDeliverReply(gid, rec, 'in'); // FIX 串群 #242：落回来源群
         return;
@@ -1532,8 +1543,10 @@ if (defs && defs.type === 'text' && defs.text) t = defs.text;
       const rpMax = Math.max(rpMin, Number(c['gc-reply-max']) || 2);
       // #167 同单聊：gc-py-en 是总开关，关闭时每个成员每条只回一条
       const count = (c['gc-py-en'] === 1) ? randInt(rpMin, rpMax) : 1;
-      // 本轮整体掷一次引用（只给第一条带引用，防多条连续引用同一句）
-      const wantQuote = hit(c['gc-quote-prob']) && !!quoteText;
+      // 本轮整体掷一次引用（只给第一条带引用，防多条连续引用同一句）：
+      // 引用我的话走 gc-quote-prob，引用其他梦角的话走 gc-quote-member-prob
+      const quoteChance = Number(quoteAuthor ? c['gc-quote-member-prob'] : c['gc-quote-prob']) || 0;
+      const wantQuote = !!quoteText && ((meta && meta.forceQuote) || hit(quoteChance));
       for (let i = 0; i < count; i++) {
         setTimeout(() => {
           if (gid === curGid) hideTyping();
@@ -1544,7 +1557,8 @@ if (defs && defs.type === 'text' && defs.text) t = defs.text;
           const rep = gcGenReply(cid, c);
           const q = (wantQuote && i === 0) ? quoteText : null;
           const rec = { side: 'in', cid: cid, name: name, text: rep.text, type: rep.type, parts: rep.parts, ts: Date.now() };
-          if (q) rec.quote = q;
+          // 梦角的话引用给另一个梦角时带上作者名，渲染成「引用 XX」
+          if (q) rec.quote = quoteAuthor ? { t: q, n: quoteAuthor.name } : q;
           // v3.16.x：心意字卡链（情绪→心意→交流意图）——与聊天页 replyOnce 同源同链
           //（triggerEmotionChain 内部自带总开关/单卡开关/概率与冷却），文本/表情/图片消息可挂
           if (rep.type === 'text' || rep.type === 'sticker' || rep.type === 'image') {
@@ -1558,6 +1572,8 @@ if (defs && defs.type === 'text' && defs.text) t = defs.text;
             } catch (e) {}
           }
           const myIdx = gcDeliverReply(gid, rec, 'in'); // FIX 串群 #242：落回来源群
+          // 引用其他梦角的话：这条发出后，按概率让另一个梦角接话并引用它（只接一层）
+          if (myIdx >= 0 && i === 0) maybeMemberQuoteChain(gid, cid, rec, chainDepth);
           if (i < count - 1 && gid === curGid) showTyping(name);
           // 撤回 + 撤回补发
           if (hit(c['gc-rc-prob'])) {
@@ -1590,6 +1606,25 @@ if (defs && defs.type === 'text' && defs.text) t = defs.text;
         }, i * randInt(1200, 2800));
       }
     }, delay);
+  }
+  // 梦角之间互相接话：某个成员发出纯文字后，按「引用其他梦角话概率」让另一个成员
+  // 引用这句回一条。只接一层（chainDepth 上限 1）避免无限互引；表情/图片/语音、
+  // 拍一拍与系统消息不参与。
+  function maybeMemberQuoteChain(gid, speakerCid, rec, chainDepth) {
+    if (chainDepth >= 1) return;
+    if (!rec || rec.special) return;
+    if (rec.type && rec.type !== 'text') return;
+    const text = String(rec.text || '').trim();
+    if (!text) return;
+    const c = gcCfg();
+    if (!hit(c['gc-quote-member-prob'])) return;
+    const others = getMembers().filter(m => m.id !== speakerCid);
+    if (!others.length) return;
+    const target = others[Math.floor(Math.random() * others.length)];
+    const author = { cid: speakerCid, name: memberName(speakerCid) };
+    setTimeout(() => {
+      try { memberReply(target.id, text, gid, false, false, { quoteAuthor: author, depth: 1, forceQuote: true }); } catch (e) {}
+    }, 900 + Math.random() * 1800);
   }
   // v3.9.x：@ 的成员必定回复；其余成员按「每个联系人回复概率」独立掷骰，命中才回
   function scheduleReply(userText) {
@@ -2355,6 +2390,8 @@ if (defs && defs.type === 'text' && defs.text) t = defs.text;
     (curSec||settingsBody).appendChild(gcStepperRow('每个联系人回复概率 %', 'gc-prob', 0, 100, 5));
     (curSec||settingsBody).appendChild(gcStepperRow('回复速度最短（秒）', 'gc-rs-min', 1, 60, 1));
     (curSec||settingsBody).appendChild(gcStepperRow('回复速度最长（秒）', 'gc-rs-max', 2, Infinity, 1));
+    (curSec||settingsBody).appendChild(gcStepperRow('引用我的话概率 %', 'gc-quote-prob', 0, 100, 5));
+    (curSec||settingsBody).appendChild(gcStepperRow('引用其他梦角话概率 %', 'gc-quote-member-prob', 0, 100, 5));
     const rNote = document.createElement('div');
     rNote.className = 'gc-set-note';
     rNote.textContent = '这里的回复概率与速度对所有群聊成员统一生效（全局）；完整的每项概率/条数/开关在「设置 → 回复设置 → 群聊被动回复」里调整。';
