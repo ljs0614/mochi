@@ -1860,4 +1860,18 @@ html.tablet #page-chat.cs-bg-on > #cs-bg-layer { min-height:100vh; min-height:ma
 [data-theme="dark"] .guess-msg { background:rgba(255,255,255,.06); color:#eee; }
 [data-theme="dark"] .guess-range-track { background:rgba(255,255,255,.12); }
 
+/* ===== 通用模式兜底：气泡绝不显示小三角尾巴 =====
+   微信模式的尾巴由 theme-wechat.css 在 [data-chat-style="wechat"] 下画。
+   通用模式（html 无 data-chat-style="wechat"）下，无论属性是否因缓存/时序残留，
+   强制气泡 ::before / ::after 为空，杜绝微信尾巴泄漏到通用模式。 */
+html:not([data-chat-style="wechat"]) #page-chat .msg-bubble::before,
+html:not([data-chat-style="wechat"]) #page-chat .msg-bubble::after {
+  content: none !important;
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  border: none !important;
+  background: none !important;
+}
+
 
