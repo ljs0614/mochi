@@ -10992,16 +10992,13 @@ box-shadow: none !important;
 }
 [data-chat-style="tape"] #page-chat .chat-input-row .ch-input-btn { background: transparent !important; border-color: #CBB59A !important; color: #6B563E !important; }
 [data-chat-style="fog"] #page-chat {
-background-color: #DEE8F0 !important;
-background-image:
-linear-gradient(180deg, rgba(255,255,255,.6) 0%, rgba(200,217,232,.18) 46%, rgba(255,255,255,.5) 100%),
-repeating-linear-gradient(102deg, rgba(255,255,255,.15) 0 2px, rgba(255,255,255,0) 2px 12px) !important;
+background: #DEE8F0 !important;
 --cs-bar-rgb: 222, 232, 240;
 }
 [data-chat-style="fog"] #page-chat > .chat-head {
-background: rgba(241, 247, 252, .92) !important;
-border-bottom: 1px solid rgba(255, 255, 255, .95) !important;
-box-shadow: 0 1px 0 rgba(160, 184, 204, .18) !important;
+background: rgba(238, 244, 249, .86) !important;
+border-bottom: 1px solid rgba(255, 255, 255, .9) !important;
+box-shadow: none !important;
 }
 [data-chat-style="fog"] #page-chat #chat-partner-name {
 font-family: Georgia, "Songti SC", "Noto Serif CJK SC", serif;
@@ -11010,12 +11007,12 @@ letter-spacing: .6px;
 }
 [data-chat-style="fog"] #page-chat .msg-av { border-radius: 50% !important; box-shadow: 0 0 0 2px rgba(255,255,255,.75); }
 [data-chat-style="fog"] #page-chat .msg-bubble {
-background: rgba(255, 255, 255, .84) !important;
-color: #2F3E4B !important;
+background: rgba(255, 255, 255, .72) !important;
+color: #33424F !important;
 border: 1px solid rgba(255, 255, 255, 1) !important;
-border-radius: 16px !important;
-padding: 12px 15px 13px !important;
-box-shadow: 0 4px 16px rgba(96, 124, 150, .18), inset 0 1px 0 rgba(255, 255, 255, .9) !important;
+border-radius: 14px !important;
+padding: 11px 14px 12px !important;
+box-shadow: 0 3px 14px rgba(90, 115, 140, .2) !important;
 font-family: Georgia, "Songti SC", "Noto Serif CJK SC", serif;
 font-style: italic;
 font-size: 15px;
@@ -11166,30 +11163,26 @@ color: #20301C !important;
 }
 [data-chat-style="retro"] .msg-actions-panel { background: #D3E6C5 !important; border-color: #4F6B45 !important; border-radius: 0 !important; }
 [data-chat-style="scifi"] #page-chat {
-background-color: #0A1220 !important;
-background-image:
-linear-gradient(rgba(95, 168, 255, .055) 1px, transparent 1px),
-linear-gradient(90deg, rgba(95, 168, 255, .055) 1px, transparent 1px) !important;
-background-size: 28px 28px, 28px 28px !important;
---cs-bar-rgb: 10, 18, 32;
+background: #0B1320 !important;
+--cs-bar-rgb: 11, 19, 32;
 }
 [data-chat-style="scifi"] #page-chat > .chat-head {
-background: #0C1726 !important;
-border-bottom: 1px solid #23405F !important;
-box-shadow: 0 1px 10px rgba(95, 168, 255, .12) !important;
+background: #0E1826 !important;
+border-bottom: 1px solid #1E3550 !important;
+box-shadow: none !important;
 }
 [data-chat-style="scifi"] #page-chat #chat-partner-name,
 [data-chat-style="scifi"] #page-chat .ch-back,
 [data-chat-style="scifi"] #page-chat .ch-settings { color: #9CC8FF !important; }
-[data-chat-style="scifi"] #page-chat #chat-partner-name { letter-spacing: 1.2px; font-weight: 500; text-shadow: 0 0 10px rgba(95, 168, 255, .38); }
+[data-chat-style="scifi"] #page-chat #chat-partner-name { letter-spacing: 1.2px; font-weight: 500; }
 [data-chat-style="scifi"] #page-chat .msg-av { border-radius: 4px !important; box-shadow: 0 0 0 1px #2B4A6B; }
 [data-chat-style="scifi"] .msg-bubble.msg-bubble {
 background: #121E2E !important;
 color: #D5E6FF !important;
-border: 1px solid #2F547A !important;
+border: 1px solid #2B4A6B !important;
 border-radius: 2px !important;
 padding: 10px 13px !important;
-box-shadow: inset 0 0 0 1px rgba(95, 168, 255, .06) !important;
+box-shadow: none !important;
 font-size: 14.5px;
 line-height: 1.62;
 letter-spacing: .3px;
@@ -11218,9 +11211,6 @@ font-family: "Courier New", monospace;
 font-size: 10.5px;
 letter-spacing: .6px;
 }
-[data-chat-style="scifi"] #page-chat .msg-time-divider span::before { content: "[ "; color: #3D6B96; }
-[data-chat-style="scifi"] #page-chat .msg-time-divider span::after { content: " ]"; color: #3D6B96; }
-[data-chat-style="scifi"] #page-chat .chat-input-row .chat-input:focus { box-shadow: 0 0 0 1px rgba(95,168,255,.45) !important; }
 [data-chat-style="scifi"] #page-chat > .chat-input-row {
 background: #0E1826 !important;
 border-top: 1px solid #1E3550 !important;
@@ -11255,13 +11245,7 @@ box-shadow: none !important;
 [data-chat-style="tape"][data-theme="dark"] .msg-out .msg-bubble.msg-bubble::before,
 [data-chat-style="tape"][data-theme="dark"] .msg-out .msg-bubble.msg-bubble::after { border-color: #7891AC; background: #29323E; }
 [data-chat-style="tape"][data-theme="dark"] #page-chat .chat-input-row .chat-input { background: #332E26 !important; color: #E6DCCB !important; border-color: #4A4136 !important; }
-[data-chat-style="fog"][data-theme="dark"] #page-chat {
-background-color: #1A222B !important;
-background-image:
-linear-gradient(180deg, rgba(255,255,255,.07) 0%, rgba(255,255,255,0) 48%, rgba(255,255,255,.05) 100%),
-repeating-linear-gradient(102deg, rgba(255,255,255,.05) 0 2px, rgba(255,255,255,0) 2px 12px) !important;
---cs-bar-rgb: 26, 34, 43;
-}
+[data-chat-style="fog"][data-theme="dark"] #page-chat { background: #1A222B !important; --cs-bar-rgb: 26, 34, 43; }
 [data-chat-style="fog"][data-theme="dark"] #page-chat > .chat-head,
 [data-chat-style="fog"][data-theme="dark"] #page-chat > .chat-input-row { background: rgba(30, 39, 49, .92) !important; border-color: rgba(255,255,255,.08) !important; }
 [data-chat-style="fog"][data-theme="dark"] #page-chat #chat-partner-name { color: #D6E2EE !important; }
@@ -12720,7 +12704,7 @@ repeating-linear-gradient(102deg, rgba(255,255,255,.05) 0 2px, rgba(255,255,255,
         <div class="set-row" id="row-changelog">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 12c0-5.5 3.5-10 10-10 3.7 0 7 2 8.8 5M22 12c0 5.5-3.5 10-10 10-3.7 0-7-2-8.8-5"/></svg></div>
           <div class="txt">版本与更新<span class="sub">当前版本 · 一键更新到最新（更新摘要见开屏公告）</span></div>
-          <div class="val" id="about-ver-val">v3.26.601</div>
+          <div class="val" id="about-ver-val">v3.26.600</div>
           <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></div>
         </div>
         <!-- #606 开源与致谢：开源/私有部署说明 + 灵感来源与致谢（内容与功能介绍页同源，做成独立入口） -->
@@ -12789,7 +12773,7 @@ repeating-linear-gradient(102deg, rgba(255,255,255,.05) 0 2px, rgba(255,255,255,
         </div>
       </div>
       </div><!-- /them-sec about -->
-      <div class="ver">Mochi 字卡传讯 v3.26.601</div>
+      <div class="ver">Mochi 字卡传讯 v3.26.600</div>
       <div class="ver-credit">原版小红书@言序（1842523578）</div>
       <!-- v3.27.x：设置页底部防骗声明 -->
       <div class="set-alert">
@@ -13185,7 +13169,7 @@ repeating-linear-gradient(102deg, rgba(255,255,255,.05) 0 2px, rgba(255,255,255,
             <div class="lic-hero-top">
               <div class="lic-title">Mochi 字卡传讯</div>
               <span class="lic-badge">原版</span>
-              <span class="lic-ver">v3.26.601</span>
+              <span class="lic-ver">v3.26.600</span>
             </div>
             <div class="lic-p">原创极简风情侣字卡传讯，不是小手机：黑白灰简约设计，数据全部保存在本地、无需联网；所有内容均为代码触发、按概率运行，联系方可主动发送聊天消息。代码从零编写并完全开源——本作即原版。</div>
             <!-- v3.26.x #648：原版口径澄清——唯一原版使用网站＋其他版本均为开放二传二改产生的二传/二改版 -->
@@ -82624,4 +82608,4 @@ if (window.__mochiLoaded) window.__mochiLoaded.push("desk-folders.js");
 </body>
 </html>
 
-<!-- __MOCHI_EOF__ my2oogno -->
+<!-- __MOCHI_EOF__ my2oh4qb -->
