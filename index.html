@@ -12290,7 +12290,7 @@ color: #777777 !important;
         <div class="set-row" id="row-changelog">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 12c0-5.5 3.5-10 10-10 3.7 0 7 2 8.8 5M22 12c0 5.5-3.5 10-10 10-3.7 0-7-2-8.8-5"/></svg></div>
           <div class="txt">版本与更新<span class="sub">当前版本 · 一键更新到最新（更新摘要见开屏公告）</span></div>
-          <div class="val" id="about-ver-val">v3.26.598</div>
+          <div class="val" id="about-ver-val">v3.26.599</div>
           <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></div>
         </div>
         <!-- #606 开源与致谢：开源/私有部署说明 + 灵感来源与致谢（内容与功能介绍页同源，做成独立入口） -->
@@ -12359,7 +12359,7 @@ color: #777777 !important;
         </div>
       </div>
       </div><!-- /them-sec about -->
-      <div class="ver">Mochi 字卡传讯 v3.26.598</div>
+      <div class="ver">Mochi 字卡传讯 v3.26.599</div>
       <div class="ver-credit">原版小红书@言序（1842523578）</div>
       <!-- v3.27.x：设置页底部防骗声明 -->
       <div class="set-alert">
@@ -12755,7 +12755,7 @@ color: #777777 !important;
             <div class="lic-hero-top">
               <div class="lic-title">Mochi 字卡传讯</div>
               <span class="lic-badge">原版</span>
-              <span class="lic-ver">v3.26.598</span>
+              <span class="lic-ver">v3.26.599</span>
             </div>
             <div class="lic-p">原创极简风情侣字卡传讯，不是小手机：黑白灰简约设计，数据全部保存在本地、无需联网；所有内容均为代码触发、按概率运行，联系方可主动发送聊天消息。代码从零编写并完全开源——本作即原版。</div>
             <!-- v3.26.x #648：原版口径澄清——唯一原版使用网站＋其他版本均为开放二传二改产生的二传/二改版 -->
@@ -53500,22 +53500,22 @@ const BUBBLE_PRESETS = [
 ];
 const FONT_PRESETS = [
 { key: '', name: '默认', css: '' },
-{ key: 'modern', name: '现代黑体', css: '"PingFang SC","Microsoft YaHei",sans-serif' },
-{ key: 'song', name: '衬线宋体', css: '"Songti SC",SimSun,serif' },
-{ key: 'seal', name: '印章手写', css: '"Kaiti SC",KaiTi,STKaiti,serif' },
-{ key: 'mono', name: '等宽', css: '"SFMono-Regular",Consolas,"Courier New",monospace' },
-{ key: 'roundfont', name: '圆润体', css: '"Yuanti SC","Hiragino Sans GB",sans-serif' },
-{ key: 'cute', name: '可爱体', css: '"Wawati SC","HanziPen SC",cursive' },
-{ key: 'elegant', name: '优雅体', css: '"STSong","Songti SC",serif' },
-{ key: 'handfont', name: '手写体', css: '"Xingkai SC","Hannotate SC",cursive' },
-{ key: 'brush', name: '毛笔书法', css: '"STXingkai","Kaiti SC",serif' },
-{ key: 'newsong', name: '新宋体', css: '"Noto Serif SC","SimSun",serif' },
-{ key: 'pop', name: '波普风', css: 'Impact,"Arial Black",sans-serif' },
-{ key: 'art', name: '艺术字', css: '"STHupo","Hannotate SC",cursive' },
-{ key: 'enhand', name: '英文手写', css: '"Snell Roundhand","Brush Script MT",cursive' },
-{ key: 'gothic', name: '哥特体', css: '"Old English Text MT","UnifrakturMaguntia",serif' },
-{ key: 'display', name: '艺术展示', css: 'Baskerville,"Palatino Linotype",serif' },
-{ key: 'pen', name: '钢笔字', css: '"STKaiti","Kaiti SC",cursive' }
+{ key: 'modern', name: '现代黑体', css: '"PingFang SC","HarmonyOS Sans SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif' },
+{ key: 'song', name: '衬线宋体', css: '"Songti SC","Noto Serif CJK SC","Source Han Serif SC",SimSun,serif' },
+{ key: 'seal', name: '印章手写', css: '"Kaiti SC","Noto Serif CJK SC",KaiTi,STKaiti,serif', w: 600 },
+{ key: 'mono', name: '等宽', css: '"SFMono-Regular",Consolas,"Noto Sans Mono CJK SC","Courier New",monospace' },
+{ key: 'roundfont', name: '圆润体', css: '"Yuanti SC","HarmonyOS Sans SC","PingFang SC","Noto Sans CJK SC",sans-serif', w: 600 },
+{ key: 'cute', name: '可爱体', css: '"Wawati SC","HanziPen SC","Noto Serif CJK SC",serif', w: 600, it: 1 },
+{ key: 'elegant', name: '优雅体', css: '"STSong","Songti SC","Noto Serif CJK SC",serif' },
+{ key: 'handfont', name: '手写体', css: '"Xingkai SC","Kaiti SC","Noto Serif CJK SC",serif', it: 1 },
+{ key: 'brush', name: '毛笔书法', css: '"STXingkai","Kaiti SC","Noto Serif CJK SC",serif', w: 700 },
+{ key: 'newsong', name: '新宋体', css: '"Noto Serif CJK SC","Source Han Serif SC","Songti SC",SimSun,serif' },
+{ key: 'pop', name: '波普风', css: 'Impact,"Arial Black","Noto Sans CJK SC",sans-serif', w: 800 },
+{ key: 'art', name: '艺术字', css: '"STHupo","Hannotate SC","Noto Serif CJK SC",serif', w: 700, it: 1 },
+{ key: 'enhand', name: '英文手写', css: '"Snell Roundhand","Brush Script MT",cursive', it: 1 },
+{ key: 'gothic', name: '哥特体', css: '"Old English Text MT","UnifrakturMaguntia","Noto Serif CJK SC",serif', w: 600 },
+{ key: 'display', name: '艺术展示', css: 'Baskerville,"Palatino Linotype","Noto Serif CJK SC",serif', w: 600 },
+{ key: 'pen', name: '钢笔字', css: '"STKaiti","Kaiti SC","Noto Serif CJK SC",serif', w: 500 }
 ];
 const BG_PRESETS = [
 { key: '', name: '无', image: '', color: '' },
@@ -54709,6 +54709,8 @@ if (document.body.style.fontFamily || document.documentElement.style.fontFamily)
 document.body.style.fontFamily = '';
 document.documentElement.style.fontFamily = '';
 }
+document.body.style.fontWeight = '';
+document.body.style.fontStyle = '';
 return;
 }
 if (v.indexOf('data:') === 0) {
@@ -54720,11 +54722,16 @@ st.textContent = '@font-face{font-family:"cs-custom-font";src:url("' + v + '");f
 document.head.appendChild(st);
 document.body.style.fontFamily = '';
 document.documentElement.style.fontFamily = '';
+document.body.style.fontWeight = '';
+document.body.style.fontStyle = '';
 return;
 }
 const fam = v.indexOf(',') > -1 ? v : '"' + v + '",sans-serif';
 document.body.style.fontFamily = fam;
 document.documentElement.style.fontFamily = fam;
+const fp = FONT_PRESETS.filter(p => p.css === v)[0];
+document.body.style.fontWeight = (fp && fp.w) ? String(fp.w) : '';
+document.body.style.fontStyle = (fp && fp.it) ? 'italic' : '';
 }
 if (csFontRow) {
 csFontRow.addEventListener('click', () => {
@@ -54988,7 +54995,10 @@ presetGridsBuilt = true;
 }
 BUBBLE_PRESETS.forEach((it) => { it.pv = '<span class="cs-pv-bub" style="' + (it.pv || '') + '"></span>'; });
 FONT_PRESETS.forEach((it) => {
-it.pv = '<span class="cs-pv-font"' + (it.css ? ' style="font-family:' + it.css.replace(/"/g, '&quot;') + '"' : '') + '>Aa 字</span>';
+const st = (it.css ? 'font-family:' + it.css.replace(/"/g, '&quot;') + ';' : '') +
+(it.w ? 'font-weight:' + it.w + ';' : '') +
+(it.it ? 'font-style:italic;' : '');
+it.pv = '<span class="cs-pv-font"' + (st ? ' style="' + st + '"' : '') + '>Aa 字</span>';
 });
 BG_PRESETS.forEach((it) => { it.pv = '<span class="cs-pv-bg" style="' + (it.pv || 'background:#fff') + '"></span>'; });
 syncChatPresetGrids();
@@ -82170,4 +82180,4 @@ if (window.__mochiLoaded) window.__mochiLoaded.push("desk-folders.js");
 </body>
 </html>
 
-<!-- __MOCHI_EOF__ my2nigif -->
+<!-- __MOCHI_EOF__ my2ntfvz -->

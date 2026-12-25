@@ -129,24 +129,28 @@
     { key: '3d', name: '3D立体', css: 'border-radius:16px;box-shadow:0 4px 0 rgba(0,0,0,.18),0 8px 18px rgba(0,0,0,.12);', pv: 'background:#111;border-radius:10px;box-shadow:0 3px 0 rgba(0,0,0,.45)' }
   ];
   // 字体预设：值直接写 cs-font（applyFont 走「字体名直接应用」，含逗号的值按整串字体栈应用）
+  // 字体栈必须照顾安卓：手机只有 generic 族（serif/monospace/sans-serif）与
+  // Noto 系列，PingFang/Songti/Kaiti 这些是苹果/Windows 字体，安卓一律匹配不到 →
+  // 整串回落到 sans-serif 默认体，用户感知「选了字体没反应、还是默认」。
+  // 每套都补 Noto 与 generic 兜底；没有对应字形的手写/艺术类再用粗细/斜体做可见区分。
   const FONT_PRESETS = [
     { key: '', name: '默认', css: '' },
-    { key: 'modern', name: '现代黑体', css: '"PingFang SC","Microsoft YaHei",sans-serif' },
-    { key: 'song', name: '衬线宋体', css: '"Songti SC",SimSun,serif' },
-    { key: 'seal', name: '印章手写', css: '"Kaiti SC",KaiTi,STKaiti,serif' },
-    { key: 'mono', name: '等宽', css: '"SFMono-Regular",Consolas,"Courier New",monospace' },
-    { key: 'roundfont', name: '圆润体', css: '"Yuanti SC","Hiragino Sans GB",sans-serif' },
-    { key: 'cute', name: '可爱体', css: '"Wawati SC","HanziPen SC",cursive' },
-    { key: 'elegant', name: '优雅体', css: '"STSong","Songti SC",serif' },
-    { key: 'handfont', name: '手写体', css: '"Xingkai SC","Hannotate SC",cursive' },
-    { key: 'brush', name: '毛笔书法', css: '"STXingkai","Kaiti SC",serif' },
-    { key: 'newsong', name: '新宋体', css: '"Noto Serif SC","SimSun",serif' },
-    { key: 'pop', name: '波普风', css: 'Impact,"Arial Black",sans-serif' },
-    { key: 'art', name: '艺术字', css: '"STHupo","Hannotate SC",cursive' },
-    { key: 'enhand', name: '英文手写', css: '"Snell Roundhand","Brush Script MT",cursive' },
-    { key: 'gothic', name: '哥特体', css: '"Old English Text MT","UnifrakturMaguntia",serif' },
-    { key: 'display', name: '艺术展示', css: 'Baskerville,"Palatino Linotype",serif' },
-    { key: 'pen', name: '钢笔字', css: '"STKaiti","Kaiti SC",cursive' }
+    { key: 'modern', name: '现代黑体', css: '"PingFang SC","HarmonyOS Sans SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif' },
+    { key: 'song', name: '衬线宋体', css: '"Songti SC","Noto Serif CJK SC","Source Han Serif SC",SimSun,serif' },
+    { key: 'seal', name: '印章手写', css: '"Kaiti SC","Noto Serif CJK SC",KaiTi,STKaiti,serif', w: 600 },
+    { key: 'mono', name: '等宽', css: '"SFMono-Regular",Consolas,"Noto Sans Mono CJK SC","Courier New",monospace' },
+    { key: 'roundfont', name: '圆润体', css: '"Yuanti SC","HarmonyOS Sans SC","PingFang SC","Noto Sans CJK SC",sans-serif', w: 600 },
+    { key: 'cute', name: '可爱体', css: '"Wawati SC","HanziPen SC","Noto Serif CJK SC",serif', w: 600, it: 1 },
+    { key: 'elegant', name: '优雅体', css: '"STSong","Songti SC","Noto Serif CJK SC",serif' },
+    { key: 'handfont', name: '手写体', css: '"Xingkai SC","Kaiti SC","Noto Serif CJK SC",serif', it: 1 },
+    { key: 'brush', name: '毛笔书法', css: '"STXingkai","Kaiti SC","Noto Serif CJK SC",serif', w: 700 },
+    { key: 'newsong', name: '新宋体', css: '"Noto Serif CJK SC","Source Han Serif SC","Songti SC",SimSun,serif' },
+    { key: 'pop', name: '波普风', css: 'Impact,"Arial Black","Noto Sans CJK SC",sans-serif', w: 800 },
+    { key: 'art', name: '艺术字', css: '"STHupo","Hannotate SC","Noto Serif CJK SC",serif', w: 700, it: 1 },
+    { key: 'enhand', name: '英文手写', css: '"Snell Roundhand","Brush Script MT",cursive', it: 1 },
+    { key: 'gothic', name: '哥特体', css: '"Old English Text MT","UnifrakturMaguntia","Noto Serif CJK SC",serif', w: 600 },
+    { key: 'display', name: '艺术展示', css: 'Baskerville,"Palatino Linotype","Noto Serif CJK SC",serif', w: 600 },
+    { key: 'pen', name: '钢笔字', css: '"STKaiti","Kaiti SC","Noto Serif CJK SC",serif', w: 500 }
   ];
   // 聊天壁纸预设：纯 CSS 背景（画在 #cs-bg-layer，与上传壁纸互斥；上传图优先）
   // image/color 必须分开写：把颜色混进 background-image（如 `radial-gradient(...),#fff`）
@@ -1602,6 +1606,9 @@
         document.body.style.fontFamily = '';
         document.documentElement.style.fontFamily = '';
       }
+      // 预设附带的粗细/斜体也要一并清掉（否则「恢复默认」后还是加粗/斜体）
+      document.body.style.fontWeight = '';
+      document.body.style.fontStyle = '';
       return;
     }
     // dataURL → @font-face 注入 + 全局应用（body/html 继承到全部页面，不只聊天）
@@ -1614,6 +1621,8 @@
       document.head.appendChild(st);
       document.body.style.fontFamily = '';
       document.documentElement.style.fontFamily = '';
+      document.body.style.fontWeight = '';
+      document.body.style.fontStyle = '';
       return;
     }
     // 字体名直接应用（全局）；含逗号＝字体预设的整串字体栈，原样应用
@@ -1621,6 +1630,11 @@
     const fam = v.indexOf(',') > -1 ? v : '"' + v + '",sans-serif';
     document.body.style.fontFamily = fam;
     document.documentElement.style.fontFamily = fam;
+    // 安卓没有对应字形的手写/艺术类：用预设自带的粗细/斜体做可见区分
+    //（安卓中文字体没有真斜体，内核会合成斜切，观感上「像手写」）
+    const fp = FONT_PRESETS.filter(p => p.css === v)[0];
+    document.body.style.fontWeight = (fp && fp.w) ? String(fp.w) : '';
+    document.body.style.fontStyle = (fp && fp.it) ? 'italic' : '';
   }
   if (csFontRow) {
     csFontRow.addEventListener('click', () => {
@@ -1932,7 +1946,10 @@
   // 气泡/壁纸预设的缩略图由各自定义拼（字体预览直接用字体栈渲染「Aa 字」）
   BUBBLE_PRESETS.forEach((it) => { it.pv = '<span class="cs-pv-bub" style="' + (it.pv || '') + '"></span>'; });
   FONT_PRESETS.forEach((it) => {
-    it.pv = '<span class="cs-pv-font"' + (it.css ? ' style="font-family:' + it.css.replace(/"/g, '&quot;') + '"' : '') + '>Aa 字</span>';
+    const st = (it.css ? 'font-family:' + it.css.replace(/"/g, '&quot;') + ';' : '') +
+      (it.w ? 'font-weight:' + it.w + ';' : '') +
+      (it.it ? 'font-style:italic;' : '');
+    it.pv = '<span class="cs-pv-font"' + (st ? ' style="' + st + '"' : '') + '>Aa 字</span>';
   });
   BG_PRESETS.forEach((it) => { it.pv = '<span class="cs-pv-bg" style="' + (it.pv || 'background:#fff') + '"></span>'; });
   syncChatPresetGrids();
