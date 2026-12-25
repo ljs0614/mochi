@@ -23,12 +23,15 @@
    面积只有一条窄栏，与 #562 抽屉「刻意不加 backdrop-filter」的整屏卡顿红线不冲突 */
 .tabbar.tabbar-blur-on { -webkit-backdrop-filter:blur(var(--tabbar-blur, 10px)); backdrop-filter:blur(var(--tabbar-blur, 10px)); }
 .tabbar .tab {
-  display:flex; align-items:center; justify-content:center; flex:1;
-  color:var(--muted); cursor:pointer; padding:12px 6px; border-radius:14px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; flex:1;
+  color:var(--muted); cursor:pointer; padding:8px 6px; border-radius:14px;
   transition:color .18s ease, background .18s ease, opacity .18s ease;
   /* #769 整栏透明度的图标层（personalize.js 已算好 12% 下限，见 applyTabbarStyle） */
   opacity:var(--tabbar-ico-a, 1);
 }
+/* 底部导航文字标签：与图标竖排，一眼看清每个 tab 是什么 */
+.tabbar .tab .tb-lbl { font-size:10px; line-height:1; letter-spacing:.4px; font-weight:500; white-space:nowrap; }
+html.tablet .tabbar .tab .tb-lbl { font-size:12px; }
 .tabbar .tab.active { color:var(--ink); background:transparent; }
 .tabbar .tab svg { width:var(--tabbar-ico-size, 23px); height:var(--tabbar-ico-size, 23px); }
 /* #769 上传的按钮图片：与默认 SVG 同尺寸同槽位（svg 隐藏、img 顶上，见 paintTabIcon），

@@ -956,8 +956,8 @@ html.desk-zoom-card .weekend-box, html.desk-zoom-card .music-widget,
 html.desk-zoom-card .week-card, html.desk-zoom-card .desk-period, html.desk-zoom-card .app-grid { zoom:1; }
 }
 .deco-widget {
-position:relative; height:190px; border-radius:26px;
-margin-top:14px; margin-bottom:14px; flex-shrink:0;
+position:relative; height:142px; border-radius:26px;
+margin-top:10px; margin-bottom:10px; flex-shrink:0;
 background:var(--widget-bg);
 border:1px solid var(--widget-border);
 box-shadow:0 4px 14px rgba(0,0,0,.05);
@@ -966,17 +966,17 @@ padding:14px 16px 12px;
 opacity:var(--widget-opacity);
 }
 .deco-avatars {
-display:flex; align-items:center; justify-content:center; gap:22px;
+display:flex; align-items:center; justify-content:center; gap:16px;
 }
 .deco-avatar { display:flex; flex-direction:column; align-items:center; gap:8px; cursor:pointer; }
 .deco-avatar .ring {
-width:80px; height:80px; border-radius:var(--msg-av-radius, 50%);
+width:56px; height:56px; border-radius:var(--msg-av-radius, 50%);
 background:#f5f5f5; border:1px solid rgba(0,0,0,.08);
 display:flex; align-items:center; justify-content:center; overflow:hidden;
 transition:transform .18s ease;
 }
 .deco-avatar:active .ring { transform:scale(.95); }
-.deco-avatar .ring svg { width:34px; height:34px; }
+.deco-avatar .ring svg { width:24px; height:24px; }
 .deco-avatar .ring img { width:100%; height:100%; object-fit:cover; display:block; border-radius:var(--msg-av-radius, 50%); }
 .deco-avatar .lbl { font-size:11px; color:#666; font-weight:600; letter-spacing:.5px; background:#fff; border:1px solid rgba(0,0,0,.1); padding:3px 13px; border-radius:99px; cursor:pointer; position:relative; z-index:1; }
 .deco-avatar .lbl:hover { background:rgba(0,0,0,.04); }
@@ -987,19 +987,19 @@ color:#111;
 }
 .deco-heart svg { width:20px; height:20px; }
 .deco-love {
-margin-top:12px; text-align:center; color:var(--ink);
+margin-top:7px; text-align:center; color:var(--ink);
 width:84%;
 border-top:1px solid rgba(0,0,0,.1);
-padding-top:10px;
+padding-top:7px;
 line-height:1.6;
 display:flex; align-items:baseline; justify-content:center; gap:10px;
 }
-.deco-love #love-days { font-size:20px; font-weight:800; letter-spacing:1px; white-space:nowrap; }
+.deco-love #love-days { font-size:16px; font-weight:800; letter-spacing:1px; white-space:nowrap; }
 .deco-love #love-date {
 font-size:11px; color:var(--muted); letter-spacing:.5px;
 white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0;
 }
-.mini-row { display:flex; gap:12px; margin-bottom:14px; flex-shrink:0; }
+.mini-row { display:flex; gap:12px; margin-bottom:10px; flex-shrink:0; }
 .mini-card { flex:1; height:92px; overflow:hidden; box-sizing:border-box; border-radius:20px; padding:14px; box-shadow:0 6px 16px rgba(0,0,0,.06); background:var(--widget-bg); opacity:var(--widget-opacity); border:1px solid var(--widget-border); display:flex; flex-direction:column; justify-content:center; }
 .mc-top { font-size:11px; color:var(--muted); letter-spacing:1px; }
 .mc-b { font-size:13px; font-weight:600; color:var(--ink); margin-top:6px; line-height:1.45; }
@@ -1015,15 +1015,15 @@ height:45px; line-height:15px; margin-top:2px; overflow:hidden;
 .mini-card[data-card-bg="fish"] .mc-b b { line-height:inherit; }
 .checkin {
 display:flex; align-items:center; gap:10px;
-border-radius:18px; padding:12px 14px; margin:0 0 14px; flex-shrink:0;
-height:66px; box-sizing:border-box; overflow:hidden;
+border-radius:18px; padding:9px 12px; margin:0 0 10px; flex-shrink:0;
+height:54px; box-sizing:border-box; overflow:hidden;
 background:var(--widget-bg);
 box-shadow:0 4px 14px rgba(0,0,0,.05);
 opacity:var(--widget-opacity);
 border:1px solid var(--widget-border);
 }
 .ck-heart {
-width:30px; height:30px; border-radius:50%; flex-shrink:0;
+width:26px; height:26px; border-radius:50%; flex-shrink:0;
 background:var(--widget-heart); color:#fff;
 display:flex; align-items:center; justify-content:center; font-size:13px;
 }
@@ -1033,9 +1033,9 @@ white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
 }
 .ck-btn {
 font-size:12px; font-weight:700; color:var(--widget-btn-text); cursor:pointer;
-background:var(--widget-btn); padding:9px 16px; border-radius:99px;
+background:var(--widget-btn); padding:7px 14px; border-radius:99px;
 box-shadow:0 3px 8px rgba(0,0,0,.12);
-display:inline-flex; align-items:center; min-height:38px; border:none;
+display:inline-flex; align-items:center; min-height:32px; border:none;
 font-family:inherit; -webkit-tap-highlight-color:transparent;
 }
 .ck-btn.done { background:#e2e2e2; color:#777; box-shadow:none; }
@@ -1586,6 +1586,37 @@ html.tablet .desk-countdown-widget .dcd-label { font-size:15px; }
 html.tablet .desk-countdown-widget .dcd-days { font-size:34px; }
 html.tablet .desk-countdown-widget .dcd-date { font-size:15px; }
 html.tablet .desk-text-widget p { font-size:17px; }
+.app-grid:not(.editing) .app[data-fold="more"] { display:none; }
+.app-grid.editing .app-folder { display:none; }
+.app-folder .app-ico { background:linear-gradient(160deg,#fafafa,#eeeeee); }
+.fold-mask {
+position:fixed; inset:0; z-index:3000;
+background:rgba(0,0,0,.35);
+display:flex; align-items:center; justify-content:center; padding:28px;
+animation:foldFade .16s ease;
+}
+@keyframes foldFade { from { opacity:0; } to { opacity:1; } }
+.fold-panel {
+width:100%; max-width:330px; box-sizing:border-box;
+background:var(--card-bg,#fff); border-radius:22px;
+padding:18px 16px 22px;
+box-shadow:0 14px 44px rgba(0,0,0,.22);
+animation:foldPop .18s cubic-bezier(.22,1,.36,1);
+}
+@keyframes foldPop { from { transform:scale(.94); opacity:0; } to { transform:scale(1); opacity:1; } }
+.fold-title {
+font-size:14px; font-weight:700; color:var(--ink);
+letter-spacing:.5px; margin-bottom:16px; text-align:center;
+}
+.fold-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:18px 8px; }
+.fold-item { display:flex; flex-direction:column; align-items:center; gap:7px; cursor:pointer; }
+.fold-item:active { opacity:.6; }
+.fold-item .app-ico { width:52px; height:52px; width:min(52px,20vw); height:min(52px,20vw); }
+.fold-item .app-ico svg { width:25px; height:25px; }
+.fold-item .app-ico img { width:100%; height:100%; object-fit:cover; border-radius:16px; display:block; }
+.fold-name { font-size:11px; color:var(--ink); letter-spacing:.3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; }
+[data-theme="dark"] .fold-panel { background:#1e1e1e; }
+[data-theme="dark"] .app-folder .app-ico { background:linear-gradient(160deg,#2a2a2a,#1e1e1e); }
 .chat-head {
 display:flex; align-items:center; gap:10px;
 padding:8px 2px 12px; flex-shrink:0;
@@ -7975,11 +8006,13 @@ border-radius:var(--tabbar-radius, 22px); padding:8px 6px; z-index:2;
 }
 .tabbar.tabbar-blur-on { -webkit-backdrop-filter:blur(var(--tabbar-blur, 10px)); backdrop-filter:blur(var(--tabbar-blur, 10px)); }
 .tabbar .tab {
-display:flex; align-items:center; justify-content:center; flex:1;
-color:var(--muted); cursor:pointer; padding:12px 6px; border-radius:14px;
+display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; flex:1;
+color:var(--muted); cursor:pointer; padding:8px 6px; border-radius:14px;
 transition:color .18s ease, background .18s ease, opacity .18s ease;
 opacity:var(--tabbar-ico-a, 1);
 }
+.tabbar .tab .tb-lbl { font-size:10px; line-height:1; letter-spacing:.4px; font-weight:500; white-space:nowrap; }
+html.tablet .tabbar .tab .tb-lbl { font-size:12px; }
 .tabbar .tab.active { color:var(--ink); background:transparent; }
 .tabbar .tab svg { width:var(--tabbar-ico-size, 23px); height:var(--tabbar-ico-size, 23px); }
 .tabbar .tab img { width:var(--tabbar-ico-size, 23px); height:var(--tabbar-ico-size, 23px); object-fit:cover; display:block; border-radius:calc(var(--tabbar-ico-size, 23px) * .3); }
@@ -10930,9 +10963,9 @@ color: #777777 !important;
     <div class="splash-footcard">
       <!-- v3.8.y：底部版本块——两行：名称+版本 / 部署时间+实时秒数（实时秒写入 #splash-ver-live） -->
       <!-- #570：第三行开屏新版检测（ver-check.js 渲染）：检测中 / ✓已是最新 / ⇩有新版本可点更新 -->
-      <div class="splash-ver" id="splash-ver" data-build-ts="1797754106012">
-        <span class="sv-app">Mochi 字卡传讯 <b>v3.26.592</b></span>
-        <span class="sv-deploy">部署于 2026-12-20 16:08<span id="splash-ver-live"></span></span>
+      <div class="splash-ver" id="splash-ver" data-build-ts="1798178419742">
+        <span class="sv-app">Mochi 字卡传讯 <b>v3.26.593</b></span>
+        <span class="sv-deploy">部署于 2026-12-25 14:00<span id="splash-ver-live"></span></span>
         <span class="sv-check" id="splash-ver-check" hidden></span>
       </div>
       <!-- v3.5.120：数据（IndexedDB 回填）加载完成前不显示「点击进入」按钮，
@@ -11088,7 +11121,7 @@ color: #777777 !important;
           <div class="app-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11.5L12 4l8.5 7.5"/><path d="M5.5 10v10h13V10"/><path d="M9.5 20v-5.5h5V20"/></svg></div>
           <div class="app-name">主页</div>
         </div>
-        <div class="app" data-app="mail" data-desk-widget="app-mail">
+        <div class="app" data-app="mail" data-desk-widget="app-mail" data-fold="more">
           <div class="app-badge-box"><div class="app-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13.5" rx="2.5"/><path d="M3.5 7.5L12 13l8.5-5.5"/><path d="M5 17.5l4.5-4M19 17.5l-4.5-4"/></svg></div><span class="app-badge" id="mail-badge" hidden></span></div>
           <div class="app-name">信箱</div>
         </div>
@@ -11096,21 +11129,28 @@ color: #777777 !important;
           <div class="app-badge-box"><div class="app-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></div><span class="app-badge" id="feed-app-badge" hidden></span></div>
           <div class="app-name">朋友圈</div>
         </div>
-        <div class="app" data-app="calendar" data-desk-widget="app-calendar">
+        <div class="app" data-app="calendar" data-desk-widget="app-calendar" data-fold="more">
           <div class="app-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3v3.5M16 3v3.5"/><path d="M8 14h3M13 14h3M8 17.5h3"/></svg></div>
           <div class="app-name">日历</div>
         </div>
-        <div class="app" data-app="memory" data-desk-widget="app-memory">
+        <div class="app" data-app="memory" data-desk-widget="app-memory" data-fold="more">
           <div class="app-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5S4.5 15.2 4.5 9.9A4.9 4.9 0 0112 7.1a4.9 4.9 0 017.5 2.8c0 5.3-7.5 10.6-7.5 10.6z"/></svg></div>
           <div class="app-name">纪念</div>
         </div>
-        <div class="app" data-app="divination" data-desk-widget="app-divination">
+        <div class="app" data-app="divination" data-desk-widget="app-divination" data-fold="more">
           <div class="app-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M12 8.5l1.15 2.4 2.4 1.15-2.4 1.15L12 15.6l-1.15-2.4-2.4-1.15 2.4-1.15z"/></svg></div>
           <div class="app-name">占卜</div>
         </div>
-        <div class="app" data-app="note" data-desk-widget="app-note">
+        <div class="app" data-app="note" data-desk-widget="app-note" data-fold="more">
           <div class="app-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11a1 1 0 011 1v16l-6.5-4-6.5 4v-16a1 1 0 011-1z"/></svg></div>
           <div class="app-name">收藏</div>
+        </div>
+        <!-- 图标分组收纳：把不常用图标（信箱/日历/纪念/占卜/收藏）收进「更多」文件夹，
+             首屏只留聊天/群聊/主页/朋友圈；点文件夹弹层网格选择（desk-folders.js）。
+             装修模式(.app-grid.editing)下自动回显全部单图标，便于拖动与换图。 -->
+        <div class="app app-folder" id="app-more-folder" data-folder="more">
+          <div class="app-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.8a2 2 0 012-2h3.6l2 2h7.4a2 2 0 012 2v6.9a2 2 0 01-2 2h-13a2 2 0 01-2-2z"/></svg></div>
+          <div class="app-name">更多</div>
         </div>
         <!-- #542 曾把功能大全提为桌面一级入口，#543 按用户要求撤出桌面（挤占原布局网格）：
              仅保留 设置 → 聊天 → 功能大全 入口，打开逻辑仍在 feature-hub.js -->
@@ -12412,7 +12452,7 @@ color: #777777 !important;
         <div class="set-row" id="row-changelog">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 12c0-5.5 3.5-10 10-10 3.7 0 7 2 8.8 5M22 12c0 5.5-3.5 10-10 10-3.7 0-7-2-8.8-5"/></svg></div>
           <div class="txt">版本与更新<span class="sub">当前版本 · 一键更新到最新（更新摘要见开屏公告）</span></div>
-          <div class="val" id="about-ver-val">v3.26.592</div>
+          <div class="val" id="about-ver-val">v3.26.593</div>
           <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></div>
         </div>
         <!-- #606 开源与致谢：开源/私有部署说明 + 灵感来源与致谢（内容与功能介绍页同源，做成独立入口） -->
@@ -12481,7 +12521,7 @@ color: #777777 !important;
         </div>
       </div>
       </div><!-- /them-sec about -->
-      <div class="ver">Mochi 字卡传讯 v3.26.592</div>
+      <div class="ver">Mochi 字卡传讯 v3.26.593</div>
       <div class="ver-credit">原版小红书@言序（1842523578）</div>
       <!-- v3.27.x：设置页底部防骗声明 -->
       <div class="set-alert">
@@ -12875,7 +12915,7 @@ color: #777777 !important;
             <div class="lic-hero-top">
               <div class="lic-title">Mochi 字卡传讯</div>
               <span class="lic-badge">原版</span>
-              <span class="lic-ver">v3.26.592</span>
+              <span class="lic-ver">v3.26.593</span>
             </div>
             <div class="lic-p">原创极简风情侣字卡传讯，不是小手机：黑白灰简约设计，数据全部保存在本地、无需联网；所有内容均为代码触发、按概率运行，联系方可主动发送聊天消息。代码从零编写并完全开源——本作即原版。</div>
             <!-- v3.26.x #648：原版口径澄清——唯一原版使用网站＋其他版本均为开放二传二改产生的二传/二改版 -->
@@ -13881,9 +13921,7 @@ color: #777777 !important;
             <div class="gs-row"><span>图片概率</span><div class="stepper" data-k="gc-image-prob" data-min="0" data-max="100" data-step="5"><button class="stp-min">−</button><input class="stp-val" id="gc-image-prob-val" readonly><button class="stp-max">+</button></div></div>
             <div class="gs-row"><span>语音概率</span><div class="stepper" data-k="gc-voice-prob" data-min="0" data-max="100" data-step="5"><button class="stp-min">−</button><input class="stp-val" id="gc-voice-prob-val" readonly><button class="stp-max">+</button></div></div>
             <div class="gs-row"><span>颜文字附加概率</span><div class="stepper" data-k="gc-kaomoji-prob" data-min="0" data-max="100" data-step="5"><button class="stp-min">−</button><input class="stp-val" id="gc-kaomoji-prob-val" readonly><button class="stp-max">+</button></div></div>
-            <div class="gs-row"><span>引用我的话概率</span><div class="stepper" data-k="gc-quote-prob" data-min="0" data-max="100" data-step="5"><button class="stp-min">−</button><input class="stp-val" id="gc-quote-prob-val" readonly><button class="stp-max">+</button></div></div>
-            <div class="gs-row"><span>引用其他梦角话概率</span><div class="stepper" data-k="gc-quote-member-prob" data-min="0" data-max="100" data-step="5"><button class="stp-min">−</button><input class="stp-val" id="gc-quote-member-prob-val" readonly><button class="stp-max">+</button></div></div>
-            <div class="gs-sub">「引用我的话」＝成员回你时带上你的原话；「引用其他梦角话概率」＝一个梦角说完后，另一个梦角接话并引用这句（只接一层，不会无限互相引用）。都设为 0 就完全不带引用。</div>
+            <div class="gs-row"><span>引用概率</span><div class="stepper" data-k="gc-quote-prob" data-min="0" data-max="100" data-step="5"><button class="stp-min">−</button><input class="stp-val" id="gc-quote-prob-val" readonly><button class="stp-max">+</button></div></div>
             <div class="gs-row"><span>撤回概率</span><div class="stepper" data-k="gc-rc-prob" data-min="0" data-max="100" data-step="5"><button class="stp-min">−</button><input class="stp-val" id="gc-rc-prob-val" readonly><button class="stp-max">+</button></div></div>
             <div class="gs-row"><span>撤回补发概率</span><div class="stepper" data-k="gc-rc-refix" data-min="0" data-max="100" data-step="5"><button class="stp-min">−</button><input class="stp-val" id="gc-rc-refix-val" readonly><button class="stp-max">+</button></div></div>
           </div>
@@ -17817,12 +17855,15 @@ color: #777777 !important;
   <div class="tabbar">
     <div class="tab active" data-page="page-phone">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="3.5"/><path d="M10 17.5h4"/></svg>
+      <span class="tb-lbl">手机</span>
     </div>
     <div class="tab" data-page="page-chatcard">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7.5 9h9M7.5 13h9M7.5 17h5"/></svg>
+      <span class="tb-lbl">字卡</span>
     </div>
     <div class="tab" data-page="page-setting">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg>
+      <span class="tb-lbl">设置</span>
     </div>
   </div>
   </div>
@@ -17857,7 +17898,7 @@ color: #777777 !important;
   // v3.5.123：readonly 起手（防 Chrome 密码弹条破坏表单签名）——这里立即解除，
   // 早于所有功能模块，任何设备都不会出现输入框不可用的情况
   (function () { var _ci = document.getElementById('chat-input'); if (_ci) _ci.readOnly = false; })();
-window.__jsErrors = window.__jsErrors || []; window.__mochiLoaded = window.__mochiLoaded || []; window.__mochiJsFiles = ["device.js","idb.js","contacts.js","applock.js","card-lock.js","dcp-master.js","media-pool.js","storage-slim.js","perf-check.js","img-compress.js","clock.js","tabs.js","desktop-slider.js","quote-cards.js","personalize.js","chat.js","group-chat.js","chatcard.js","chat-settings.js","reply-settings.js","fav-settings.js","default-cards-data.js","dict-ext-data.js","default-cards.js","quote-spell.js","dream-free.js","mood-followup-data.js","mood-reply-cards.js","ta-mood-data.js","ta-mood.js","qmc-decrypt.js","music-player.js","calendar.js","divination.js","avatar-lib.js","ta-ask.js","ck-question.js","incoming-requests.js","ta-invite.js","bg-keep.js","records.js","call.js","mail.js","feed.js","loc-lib.js","p2-features.js","gift-shop.js","memo-app.js","memo-arc.js","my-arc.js","period.js","accounting.js","garden.js","room.js","room-chat.js","drift-bottle.js","decision.js","group-decision.js","pong.js","snake-game.js","breakout.js","connect-four.js","coop-mine.js","fishing.js","memory-game.js","gomoku.js","linkup.js","match3.js","auction.js","arcade.js","truth-spin.js","guess-number.js","chat-fx.js","mood-diary.js","sfx.js","fullscreen.js","data-backup.js","feature-data.js","pwa.js","ver-check.js","cjian.js","feature-hub.js","settings-help.js","onboarding.js","page-coach.js","card-audit.js","mobile-adapt.js"]; window.__mochiExtFiles = ["calendar.js","mail.js","memo-app.js","memo-arc.js","my-arc.js","accounting.js","garden.js","room.js","room-chat.js","drift-bottle.js","decision.js","group-decision.js","mood-diary.js","pong.js","snake-game.js","breakout.js","connect-four.js","coop-mine.js","fishing.js","memory-game.js","gomoku.js","linkup.js","match3.js","arcade.js","settings-help.js","onboarding.js","card-audit.js","divination.js","loc-lib.js","ck-question.js","ta-invite.js","gift-shop.js","feed.js","cjian.js","call.js","music-player.js"];
+window.__jsErrors = window.__jsErrors || []; window.__mochiLoaded = window.__mochiLoaded || []; window.__mochiJsFiles = ["device.js","idb.js","contacts.js","applock.js","card-lock.js","dcp-master.js","media-pool.js","storage-slim.js","perf-check.js","img-compress.js","clock.js","tabs.js","desktop-slider.js","quote-cards.js","personalize.js","chat.js","group-chat.js","chatcard.js","chat-settings.js","reply-settings.js","fav-settings.js","default-cards-data.js","dict-ext-data.js","default-cards.js","quote-spell.js","dream-free.js","mood-followup-data.js","mood-reply-cards.js","ta-mood-data.js","ta-mood.js","qmc-decrypt.js","music-player.js","calendar.js","divination.js","avatar-lib.js","ta-ask.js","ck-question.js","incoming-requests.js","ta-invite.js","bg-keep.js","records.js","call.js","mail.js","feed.js","loc-lib.js","p2-features.js","gift-shop.js","memo-app.js","memo-arc.js","my-arc.js","period.js","accounting.js","garden.js","room.js","room-chat.js","drift-bottle.js","decision.js","group-decision.js","pong.js","snake-game.js","breakout.js","connect-four.js","coop-mine.js","fishing.js","memory-game.js","gomoku.js","linkup.js","match3.js","auction.js","arcade.js","truth-spin.js","guess-number.js","chat-fx.js","mood-diary.js","sfx.js","fullscreen.js","data-backup.js","feature-data.js","pwa.js","ver-check.js","cjian.js","feature-hub.js","settings-help.js","onboarding.js","page-coach.js","card-audit.js","mobile-adapt.js","desk-folders.js"]; window.__mochiExtFiles = ["calendar.js","mail.js","memo-app.js","memo-arc.js","my-arc.js","accounting.js","garden.js","room.js","room-chat.js","drift-bottle.js","decision.js","group-decision.js","mood-diary.js","pong.js","snake-game.js","breakout.js","connect-four.js","coop-mine.js","fishing.js","memory-game.js","gomoku.js","linkup.js","match3.js","arcade.js","settings-help.js","onboarding.js","card-audit.js","divination.js","loc-lib.js","ck-question.js","ta-invite.js","gift-shop.js","feed.js","cjian.js","call.js","music-player.js"];
 (function () { try {
 (function () {
 try { window.__jsErrors = window.__jsErrors || []; } catch (e0) {}
@@ -81940,7 +81981,82 @@ return true;
 };
 })();
 if (window.__mochiLoaded) window.__mochiLoaded.push("mobile-adapt.js");
-} catch (__e) { try { console.error("[JS] mobile-adapt.js", __e && __e.message || __e); } catch (x) {} if (window.__jsErrors) window.__jsErrors.push("[mobile-adapt.js] " + String(__e && __e.message || __e)); } })();</script>
+} catch (__e) { try { console.error("[JS] mobile-adapt.js", __e && __e.message || __e); } catch (x) {} if (window.__jsErrors) window.__jsErrors.push("[mobile-adapt.js] " + String(__e && __e.message || __e)); } })();
+(function () { try {
+/* 桌面图标分组收纳：「更多」文件夹
+首屏只留常用图标，其余标 data-fold="more" 的图标被 home.css 隐藏；
+点「更多」文件夹弹层网格列出，点某项触发原图标自身的 click（不复制任何业务逻辑）。 */
+(function () {
+'use strict';
+function collectApps() {
+var out = [];
+var nodes = document.querySelectorAll('#page-phone .app[data-fold="more"]');
+for (var i = 0; i < nodes.length; i++) {
+if (nodes[i].hidden) continue;
+out.push(nodes[i]);
+}
+return out;
+}
+function closeMask(mask) {
+if (mask && mask.parentNode) mask.parentNode.removeChild(mask);
+}
+function openFolder() {
+var apps = collectApps();
+if (!apps.length) return;
+var mask = document.createElement('div');
+mask.className = 'fold-mask';
+var panel = document.createElement('div');
+panel.className = 'fold-panel';
+var title = document.createElement('div');
+title.className = 'fold-title';
+title.textContent = '更多';
+panel.appendChild(title);
+var grid = document.createElement('div');
+grid.className = 'fold-grid';
+apps.forEach(function (src) {
+var key = src.dataset.app;
+var nameEl = src.querySelector('.app-name');
+var box = src.querySelector('.app-badge-box');
+var ico = src.querySelector('.app-ico');
+var inner = box ? box.outerHTML : (ico ? ico.outerHTML : '');
+inner = inner.replace(/\sid="[^"]*"/g, '');
+var item = document.createElement('div');
+item.className = 'fold-item';
+item.innerHTML = inner + '<div class="fold-name">' + (nameEl ? nameEl.textContent : '') + '</div>';
+item.addEventListener('click', function (ev) {
+ev.stopPropagation();
+closeMask(mask);
+var orig = document.querySelector('#page-phone .app[data-app="' + key + '"]');
+if (orig) orig.click();
+});
+grid.appendChild(item);
+});
+panel.appendChild(grid);
+mask.appendChild(panel);
+mask.addEventListener('click', function (ev) {
+if (ev.target === mask) closeMask(mask);
+});
+document.body.appendChild(mask);
+}
+function init() {
+var folder = document.getElementById('app-more-folder');
+if (!folder) return;
+folder.addEventListener('click', function (ev) {
+var gridEl = folder.closest('.app-grid');
+if (gridEl && gridEl.classList.contains('editing')) return;
+ev.preventDefault();
+ev.stopPropagation();
+openFolder();
+});
+}
+if (document.readyState === 'loading') {
+document.addEventListener('DOMContentLoaded', init);
+} else {
+init();
+}
+})();
+if (window.__mochiLoaded) window.__mochiLoaded.push("desk-folders.js");
+} catch (__e) { try { console.error("[JS] desk-folders.js", __e && __e.message || __e); } catch (x) {} if (window.__jsErrors) window.__jsErrors.push("[desk-folders.js] " + String(__e && __e.message || __e)); } })();</script>
 <script defer src="js/calendar.js"></script>
 <script defer src="js/mail.js"></script>
 <script defer src="js/memo-app.js"></script>
@@ -81999,4 +82115,4 @@ if (window.__mochiLoaded) window.__mochiLoaded.push("mobile-adapt.js");
 </body>
 </html>
 
-<!-- __MOCHI_EOF__ mxvkdlzw -->
+<!-- __MOCHI_EOF__ my2l04ke -->

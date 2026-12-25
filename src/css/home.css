@@ -101,8 +101,8 @@ html.desk-zoom-card .week-card, html.desk-zoom-card .desk-period, html.desk-zoom
 /* 纪念日卡片（纯装饰：头像 + 爱心 + 纪念日；已禁止上传背景图）
    纯白纸底 + 虚线描边 + 上下装饰点，细节更精致 */
 .deco-widget {
-  position:relative; height:190px; border-radius:26px;
-  margin-top:14px; margin-bottom:14px; flex-shrink:0;
+  position:relative; height:142px; border-radius:26px;
+  margin-top:10px; margin-bottom:10px; flex-shrink:0;
   background:var(--widget-bg);
   border:1px solid var(--widget-border);
   box-shadow:0 4px 14px rgba(0,0,0,.05);
@@ -111,18 +111,18 @@ html.desk-zoom-card .week-card, html.desk-zoom-card .desk-period, html.desk-zoom
   opacity:var(--widget-opacity);
 }
 .deco-avatars {
-  display:flex; align-items:center; justify-content:center; gap:22px;
+  display:flex; align-items:center; justify-content:center; gap:16px;
 }
 .deco-avatar { display:flex; flex-direction:column; align-items:center; gap:8px; cursor:pointer; }
 /* 头像：无外框，头像直接显示，仅按压微缩放（形状跟随聊天设置的圆形/方形） */
 .deco-avatar .ring {
-  width:80px; height:80px; border-radius:var(--msg-av-radius, 50%);
+  width:56px; height:56px; border-radius:var(--msg-av-radius, 50%);
   background:#f5f5f5; border:1px solid rgba(0,0,0,.08);
   display:flex; align-items:center; justify-content:center; overflow:hidden;
   transition:transform .18s ease;
 }
 .deco-avatar:active .ring { transform:scale(.95); }
-.deco-avatar .ring svg { width:34px; height:34px; }
+.deco-avatar .ring svg { width:24px; height:24px; }
 .deco-avatar .ring img { width:100%; height:100%; object-fit:cover; display:block; border-radius:var(--msg-av-radius, 50%); }
 /* 昵称：白底虚线描边胶囊，印章标签感 */
 /* FIX 2026-09-19 #821：#738 给 .deco-avatar 整盒铺的透明 label 激活层（absolute、z 自动）
@@ -140,14 +140,14 @@ html.desk-zoom-card .week-card, html.desk-zoom-card .desk-period, html.desk-zoom
 .deco-heart svg { width:20px; height:20px; }
 /* 底部纪念日：虚线与头像区隔，天数大字加粗、日期小字灰，单行不换行 */
 .deco-love {
-  margin-top:12px; text-align:center; color:var(--ink);
+  margin-top:7px; text-align:center; color:var(--ink);
   width:84%;
   border-top:1px solid rgba(0,0,0,.1);
-  padding-top:10px;
+  padding-top:7px;
   line-height:1.6;
   display:flex; align-items:baseline; justify-content:center; gap:10px;
 }
-.deco-love #love-days { font-size:20px; font-weight:800; letter-spacing:1px; white-space:nowrap; }
+.deco-love #love-days { font-size:16px; font-weight:800; letter-spacing:1px; white-space:nowrap; }
 .deco-love #love-date {
   font-size:11px; color:var(--muted); letter-spacing:.5px;
   white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0;
@@ -162,7 +162,7 @@ html.desk-zoom-card .week-card, html.desk-zoom-card .desk-period, html.desk-zoom
    （mc-top 16 + margin 2 + 3×15=45 + padding 28 = 91）。三页 band 同步加高
    （week-card / memo+mood 同改），页内容整体下移 15px 但页可竖滚、跨页对齐不变；
    固定 height 的缩放一致性约束（v3.16.x）保持。 */
-.mini-row { display:flex; gap:12px; margin-bottom:14px; flex-shrink:0; }
+.mini-row { display:flex; gap:12px; margin-bottom:10px; flex-shrink:0; }
 .mini-card { flex:1; height:92px; overflow:hidden; box-sizing:border-box; border-radius:20px; padding:14px; box-shadow:0 6px 16px rgba(0,0,0,.06); background:var(--widget-bg); opacity:var(--widget-opacity); border:1px solid var(--widget-border); display:flex; flex-direction:column; justify-content:center; }
 .mc-top { font-size:11px; color:var(--muted); letter-spacing:1px; }
 .mc-b { font-size:13px; font-weight:600; color:var(--ink); margin-top:6px; line-height:1.45; }
@@ -199,15 +199,15 @@ html.desk-zoom-card .week-card, html.desk-zoom-card .desk-period, html.desk-zoom
    计算方式一致，避免缩放后第三档差 0.5px（图标组顶部错位累积）。 */
 .checkin {
   display:flex; align-items:center; gap:10px;
-  border-radius:18px; padding:12px 14px; margin:0 0 14px; flex-shrink:0;
-  height:66px; box-sizing:border-box; overflow:hidden;
+  border-radius:18px; padding:9px 12px; margin:0 0 10px; flex-shrink:0;
+  height:54px; box-sizing:border-box; overflow:hidden;
   background:var(--widget-bg);
   box-shadow:0 4px 14px rgba(0,0,0,.05);
   opacity:var(--widget-opacity);
   border:1px solid var(--widget-border);
 }
 .ck-heart {
-  width:30px; height:30px; border-radius:50%; flex-shrink:0;
+  width:26px; height:26px; border-radius:50%; flex-shrink:0;
   background:var(--widget-heart); color:#fff;
   display:flex; align-items:center; justify-content:center; font-size:13px;
 }
@@ -217,9 +217,9 @@ html.desk-zoom-card .week-card, html.desk-zoom-card .desk-period, html.desk-zoom
 }
 .ck-btn {
   font-size:12px; font-weight:700; color:var(--widget-btn-text); cursor:pointer;
-  background:var(--widget-btn); padding:9px 16px; border-radius:99px;
+  background:var(--widget-btn); padding:7px 14px; border-radius:99px;
   box-shadow:0 3px 8px rgba(0,0,0,.12);
-  display:inline-flex; align-items:center; min-height:38px; border:none;
+  display:inline-flex; align-items:center; min-height:32px; border:none;
   font-family:inherit; -webkit-tap-highlight-color:transparent;
 }
 .ck-btn.done { background:#e2e2e2; color:#777; box-shadow:none; }
@@ -1002,3 +1002,41 @@ html.tablet .desk-countdown-widget .dcd-label { font-size:15px; }
 html.tablet .desk-countdown-widget .dcd-days { font-size:34px; }
 html.tablet .desk-countdown-widget .dcd-date { font-size:15px; }
 html.tablet .desk-text-widget p { font-size:17px; }
+
+/* ===== 桌面图标分组收纳：「更多」文件夹 =====
+   首屏只留常用图标（聊天/群聊/主页/朋友圈），其余（信箱/日历/纪念/占卜/收藏）
+   标记 data-fold="more" 收进文件夹。装修模式(.app-grid.editing)下全部回显，
+   便于拖动排序与换图；文件夹本身在装修模式下隐藏，避免被误拖。 */
+.app-grid:not(.editing) .app[data-fold="more"] { display:none; }
+.app-grid.editing .app-folder { display:none; }
+.app-folder .app-ico { background:linear-gradient(160deg,#fafafa,#eeeeee); }
+
+/* 文件夹弹层：点击「更多」打开，4 列网格列出被收纳图标 */
+.fold-mask {
+  position:fixed; inset:0; z-index:3000;
+  background:rgba(0,0,0,.35);
+  display:flex; align-items:center; justify-content:center; padding:28px;
+  animation:foldFade .16s ease;
+}
+@keyframes foldFade { from { opacity:0; } to { opacity:1; } }
+.fold-panel {
+  width:100%; max-width:330px; box-sizing:border-box;
+  background:var(--card-bg,#fff); border-radius:22px;
+  padding:18px 16px 22px;
+  box-shadow:0 14px 44px rgba(0,0,0,.22);
+  animation:foldPop .18s cubic-bezier(.22,1,.36,1);
+}
+@keyframes foldPop { from { transform:scale(.94); opacity:0; } to { transform:scale(1); opacity:1; } }
+.fold-title {
+  font-size:14px; font-weight:700; color:var(--ink);
+  letter-spacing:.5px; margin-bottom:16px; text-align:center;
+}
+.fold-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:18px 8px; }
+.fold-item { display:flex; flex-direction:column; align-items:center; gap:7px; cursor:pointer; }
+.fold-item:active { opacity:.6; }
+.fold-item .app-ico { width:52px; height:52px; width:min(52px,20vw); height:min(52px,20vw); }
+.fold-item .app-ico svg { width:25px; height:25px; }
+.fold-item .app-ico img { width:100%; height:100%; object-fit:cover; border-radius:16px; display:block; }
+.fold-name { font-size:11px; color:var(--ink); letter-spacing:.3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; }
+[data-theme="dark"] .fold-panel { background:#1e1e1e; }
+[data-theme="dark"] .app-folder .app-ico { background:linear-gradient(160deg,#2a2a2a,#1e1e1e); }
