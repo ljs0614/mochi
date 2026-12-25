@@ -1874,4 +1874,85 @@ html:not([data-chat-style="wechat"]) #page-chat .msg-bubble::after {
   background: none !important;
 }
 
+/* ===== 主动回复 · 动物耳朵（聊天设置→美化；chat.js 为主动消息气泡插入 .msg-ears）
+   默认不显示，仅当 #page-chat 挂了 cs-ear-* 类时出现；形状/渐变按种类覆写。
+   用子元素而不是气泡 ::before/::after——上面那条通用模式清空规则会误伤。 ===== */
+.msg-ears { display:none; }
+#page-chat[class*="cs-ear-"] .msg-ears {
+  display:block; position:absolute; left:7px; top:-11px;
+  width:26px; height:15px; z-index:4; pointer-events:none;
+}
+.msg-ears::before, .msg-ears::after {
+  content:''; position:absolute; bottom:0; width:9px; height:12px;
+  background:linear-gradient(180deg,#ffd3e0,#ff8fb1);
+  clip-path:polygon(50% 0,100% 100%,0 100%); border-radius:2px;
+}
+.msg-ears::before { left:0; transform:rotate(-16deg); }
+.msg-ears::after { right:0; transform:rotate(16deg); }
+/* 狗耳：圆润垂耳 */
+#page-chat.cs-ear-dog .msg-ears::before, #page-chat.cs-ear-dog .msg-ears::after {
+  width:10px; height:13px; clip-path:none;
+  border-radius:55% 55% 45% 45% / 65% 65% 35% 35%;
+  background:linear-gradient(180deg,#eec39a,#c98b57);
+}
+#page-chat.cs-ear-dog .msg-ears::before { transform:rotate(-26deg); }
+#page-chat.cs-ear-dog .msg-ears::after { transform:rotate(26deg); }
+/* 兔耳：细长椭圆 */
+#page-chat.cs-ear-rabbit .msg-ears::before, #page-chat.cs-ear-rabbit .msg-ears::after {
+  width:7px; height:18px; clip-path:none; border-radius:50% 50% 45% 45%;
+  background:linear-gradient(180deg,#ffffff,#ffc7d7);
+}
+#page-chat.cs-ear-rabbit .msg-ears { top:-17px; }
+#page-chat.cs-ear-rabbit .msg-ears::before { transform:rotate(-8deg); }
+#page-chat.cs-ear-rabbit .msg-ears::after { transform:rotate(8deg); }
+/* 熊耳：圆耳 */
+#page-chat.cs-ear-bear .msg-ears::before, #page-chat.cs-ear-bear .msg-ears::after {
+  width:10px; height:10px; clip-path:none; border-radius:50%;
+  background:linear-gradient(180deg,#c99a72,#8f5f3c);
+}
+/* 狐耳：高三角 */
+#page-chat.cs-ear-fox .msg-ears::before, #page-chat.cs-ear-fox .msg-ears::after {
+  width:9px; height:15px; background:linear-gradient(180deg,#ffc48a,#ef7f2c);
+}
+#page-chat.cs-ear-fox .msg-ears { top:-13px; }
+/* 熊猫耳：黑圆耳 */
+#page-chat.cs-ear-panda .msg-ears::before, #page-chat.cs-ear-panda .msg-ears::after {
+  width:10px; height:10px; clip-path:none; border-radius:50%;
+  background:linear-gradient(180deg,#4a4a4a,#111111);
+}
+/* 牛耳：横向小椭圆 */
+#page-chat.cs-ear-cow .msg-ears::before, #page-chat.cs-ear-cow .msg-ears::after {
+  width:12px; height:9px; clip-path:none; border-radius:50%;
+  background:linear-gradient(180deg,#f2e2cd,#b98c66);
+}
+#page-chat.cs-ear-cow .msg-ears::before { transform:rotate(-30deg); }
+#page-chat.cs-ear-cow .msg-ears::after { transform:rotate(30deg); }
+/* 羊耳：下垂椭圆 */
+#page-chat.cs-ear-sheep .msg-ears::before, #page-chat.cs-ear-sheep .msg-ears::after {
+  width:12px; height:9px; clip-path:none; border-radius:50%;
+  background:linear-gradient(180deg,#fffaf2,#e2d2bd);
+}
+#page-chat.cs-ear-sheep .msg-ears { top:-7px; }
+#page-chat.cs-ear-sheep .msg-ears::before { transform:rotate(-46deg); }
+#page-chat.cs-ear-sheep .msg-ears::after { transform:rotate(46deg); }
+/* 鼠耳：大圆耳 */
+#page-chat.cs-ear-mouse .msg-ears::before, #page-chat.cs-ear-mouse .msg-ears::after {
+  width:11px; height:12px; clip-path:none; border-radius:50%;
+  background:linear-gradient(180deg,#f6d7e0,#cfa7b6);
+}
+#page-chat.cs-ear-mouse .msg-ears { left:5px; top:-13px; }
+/* 垂耳兔：长垂耳 */
+#page-chat.cs-ear-lop .msg-ears::before, #page-chat.cs-ear-lop .msg-ears::after {
+  width:7px; height:18px; clip-path:none; border-radius:50% 50% 55% 55%;
+  background:linear-gradient(180deg,#ffffff,#f3c3d0);
+}
+#page-chat.cs-ear-lop .msg-ears { top:-8px; }
+#page-chat.cs-ear-lop .msg-ears::before { transform:rotate(-38deg); }
+#page-chat.cs-ear-lop .msg-ears::after { transform:rotate(38deg); }
+/* 猫耳：默认粉三角（显式写出，防上面默认块被改后无样式） */
+#page-chat.cs-ear-cat .msg-ears::before, #page-chat.cs-ear-cat .msg-ears::after {
+  width:9px; height:12px; clip-path:polygon(50% 0,100% 100%,0 100%);
+  background:linear-gradient(180deg,#ffd3e0,#ff8fb1);
+}
+
 

@@ -109,6 +109,58 @@
     { label: '特圆', value: '28px' }
   ];
   const BUBBLE_RADIUS_DEFAULT = '18px';
+  // ===== 聊天美化预设（参考图四块：气泡 / 字体 / 壁纸 / 动物耳朵）=====
+  // 气泡预设＝一段声明串，写进既有 cs-bubble-css 通道（applyCss 自动包到双方气泡并 !important），
+  // 与手写 CSS 共用同一入口，零新链路。pv 只是设置页缩略图用的预览样式。
+  const BUBBLE_PRESETS = [
+    { key: '', name: '默认', css: '', pv: 'background:#111;border-radius:12px' },
+    { key: 'round', name: '圆润气泡', css: 'border-radius:22px;box-shadow:0 4px 14px rgba(0,0,0,.07);', pv: 'background:#111;border-radius:15px;box-shadow:0 3px 8px rgba(0,0,0,.2)' },
+    { key: 'note', name: '便签纸', css: 'border-radius:4px;border:1px solid rgba(210,180,120,.55);box-shadow:2px 3px 0 rgba(210,180,120,.28);', pv: 'background:#fff8e6;border:1px solid #d8bc84;border-radius:3px;box-shadow:2px 2px 0 rgba(200,170,110,.35)' },
+    { key: 'card', name: '字卡风', css: 'border-radius:6px;background:#fffdf7;color:#3b2f2a;border:1px solid rgba(0,0,0,.08);box-shadow:0 6px 18px rgba(0,0,0,.06);', pv: 'background:#fffdf7;border:1px solid #e6ddcb;border-radius:4px;box-shadow:0 3px 8px rgba(0,0,0,.1)' },
+    { key: 'cloud', name: '云朵形', css: 'border-radius:26px 30px 26px 30px;box-shadow:0 6px 16px rgba(0,0,0,.05);', pv: 'background:#111;border-radius:14px 17px 14px 17px' },
+    { key: 'tail', name: '小尾巴', css: 'border-radius:16px 16px 16px 4px;', pv: 'background:#111;border-radius:10px 10px 10px 2px' },
+    { key: 'minimal', name: '极简', css: 'border-radius:2px;border:none;box-shadow:none;', pv: 'background:#111;border-radius:2px' },
+    { key: 'soft', name: '柔光', css: 'border-radius:20px;border:none;box-shadow:0 8px 24px rgba(0,0,0,.09);', pv: 'background:#fff;border:1px solid #eee;border-radius:12px;box-shadow:0 5px 14px rgba(0,0,0,.16)' },
+    { key: 'line', name: '简约线条', css: 'border-radius:12px;border:1.5px solid rgba(17,17,17,.18);box-shadow:none;', pv: 'background:transparent;border:1.5px solid #555;border-radius:8px' },
+    { key: 'stamp', name: '印章气泡', css: 'border-radius:4px;border:2px solid rgba(17,17,17,.72);box-shadow:none;', pv: 'background:transparent;border:2px solid #333;border-radius:3px' },
+    { key: 'glass', name: '玻璃拟态', css: 'border-radius:18px;border:1px solid rgba(255,255,255,.7);box-shadow:0 4px 18px rgba(0,0,0,.06);', pv: 'background:linear-gradient(160deg,rgba(255,255,255,.9),rgba(255,255,255,.45));border:1px solid #fff;border-radius:10px;box-shadow:0 3px 10px rgba(0,0,0,.1)' },
+    { key: 'hand', name: '手绘风', css: 'border-radius:14px 18px 16px 20px;border:1.5px dashed rgba(17,17,17,.32);box-shadow:none;', pv: 'background:transparent;border:1.5px dashed #555;border-radius:10px 13px 11px 14px' },
+    { key: 'neon', name: '霓虹灯牌', css: 'border-radius:10px;border:1px solid rgba(120,255,240,.85);box-shadow:0 0 10px rgba(120,255,240,.6),inset 0 0 8px rgba(120,255,240,.25);', pv: 'background:#0b1a1c;border:1px solid #7cfff0;border-radius:6px;box-shadow:0 0 8px rgba(124,255,240,.8)' },
+    { key: '3d', name: '3D立体', css: 'border-radius:16px;box-shadow:0 4px 0 rgba(0,0,0,.18),0 8px 18px rgba(0,0,0,.12);', pv: 'background:#111;border-radius:10px;box-shadow:0 3px 0 rgba(0,0,0,.45)' }
+  ];
+  // 字体预设：值直接写 cs-font（applyFont 走「字体名直接应用」，含逗号的值按整串字体栈应用）
+  const FONT_PRESETS = [
+    { key: '', name: '默认', css: '' },
+    { key: 'modern', name: '现代黑体', css: '"PingFang SC","Microsoft YaHei",sans-serif' },
+    { key: 'song', name: '衬线宋体', css: '"Songti SC",SimSun,serif' },
+    { key: 'seal', name: '印章手写', css: '"Kaiti SC",KaiTi,STKaiti,serif' },
+    { key: 'mono', name: '等宽', css: '"SFMono-Regular",Consolas,"Courier New",monospace' },
+    { key: 'roundfont', name: '圆润体', css: '"Yuanti SC","Hiragino Sans GB",sans-serif' },
+    { key: 'cute', name: '可爱体', css: '"Wawati SC","HanziPen SC",cursive' },
+    { key: 'elegant', name: '优雅体', css: '"STSong","Songti SC",serif' },
+    { key: 'handfont', name: '手写体', css: '"Xingkai SC","Hannotate SC",cursive' },
+    { key: 'brush', name: '毛笔书法', css: '"STXingkai","Kaiti SC",serif' },
+    { key: 'newsong', name: '新宋体', css: '"Noto Serif SC","SimSun",serif' },
+    { key: 'pop', name: '波普风', css: 'Impact,"Arial Black",sans-serif' },
+    { key: 'art', name: '艺术字', css: '"STHupo","Hannotate SC",cursive' },
+    { key: 'enhand', name: '英文手写', css: '"Snell Roundhand","Brush Script MT",cursive' },
+    { key: 'gothic', name: '哥特体', css: '"Old English Text MT","UnifrakturMaguntia",serif' },
+    { key: 'display', name: '艺术展示', css: 'Baskerville,"Palatino Linotype",serif' },
+    { key: 'pen', name: '钢笔字', css: '"STKaiti","Kaiti SC",cursive' }
+  ];
+  // 聊天壁纸预设：纯 CSS 背景（画在 #cs-bg-layer，与上传壁纸互斥；上传图优先）
+  // image/color 必须分开写：把颜色混进 background-image（如 `radial-gradient(...),#fff`）
+  // 整条声明会被内核判为无效 → 表现为「点壁纸预设完全没反应」。
+  const BG_PRESETS = [
+    { key: '', name: '无', image: '', color: '' },
+    { key: 'paper', name: '纸张纹理', color: '#f6f2e9', image: 'repeating-linear-gradient(0deg,rgba(0,0,0,.035) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.025) 0 1px,transparent 1px 3px)', size: 'auto', repeat: 'repeat', pv: 'background:#f6f2e9;background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.06) 0 1px,transparent 1px 3px)' },
+    { key: 'dots', name: '波点', color: '#fff7fa', image: 'radial-gradient(rgba(0,0,0,.12) 1.5px,transparent 1.6px)', size: '16px 16px', repeat: 'repeat', pv: 'background:#fff7fa;background-image:radial-gradient(rgba(0,0,0,.16) 1.3px,transparent 1.4px);background-size:8px 8px' },
+    { key: 'ruled', name: '横线', color: '#fbfbf7', image: 'repeating-linear-gradient(180deg,transparent 0 22px,rgba(0,0,0,.09) 22px 23px)', size: 'auto', repeat: 'repeat', pv: 'background:#fbfbf7;background-image:repeating-linear-gradient(180deg,transparent 0 9px,rgba(0,0,0,.14) 9px 10px)' },
+    { key: 'gradient', name: '渐变', color: '', image: 'linear-gradient(160deg,#e8f1ff,#ffe9f3 55%,#fff6e6)', size: 'cover', repeat: 'no-repeat', pv: 'background:linear-gradient(160deg,#e8f1ff,#ffe9f3 55%,#fff6e6)' },
+    { key: 'solid', name: '纯色', color: '#f3efe8', image: '', size: 'auto', repeat: 'repeat', pv: 'background:#f3efe8' },
+    { key: 'upload', name: '自定义', action: 'upload', pv: 'background:linear-gradient(135deg,#eef1f5,#dfe5ec)' }
+  ];
+  const EAR_KEYS = ['cat', 'dog', 'rabbit', 'bear', 'fox', 'panda', 'cow', 'sheep', 'mouse', 'lop'];
   // v3.9.x：时间轴样式（默认头像下方，与原实现一致）
   // under-av=头像下方  under-bubble=气泡下方  bubble=时间气泡  float=气泡外侧悬浮
   // center=消息上方居中  divider=时间分隔线（微信式，消息间隔大时插居中胶囊）  hidden=隐藏
@@ -415,10 +467,25 @@
     // 改档位时图没变但 size/repeat 必须重写，故只有 backgroundImage 走「值变才写」守卫
     //（大图 dataURL 反复重写会让 iOS Safari 重新解码，同 #147 政策）。
     const bgLayer = csBgLayer();
-    if (bg && bgLayer) {
+    // 内置壁纸预设：与上传壁纸互斥（上传图优先）；无上传图时按预设画在同一个常驻层。
+    // 预设值是纯 CSS 背景（渐变/纹理），不走 url()，也不参与压缩/大图防护链。
+    const bgPreset = !bg ? (BG_PRESETS.filter(p => p.key && p.key === store.get('cs-bg-preset'))[0] || null) : null;
+    if (!bg && bgPreset && bgLayer) {
+      const pimg = bgPreset.image || 'none';
+      const pcolor = bgPreset.color || 'transparent';
+      if (bgLayer.style.backgroundImage !== pimg) bgLayer.style.backgroundImage = pimg;
+      bgLayer.style.backgroundColor = pcolor;
+      if (bgLayer.style.backgroundSize !== (bgPreset.size || 'auto')) bgLayer.style.backgroundSize = bgPreset.size || 'auto';
+      bgLayer.style.backgroundRepeat = bgPreset.repeat || 'repeat';
+      if (bgLayer.style.backgroundPosition !== 'center') bgLayer.style.backgroundPosition = 'center';
+      bgLayer.style.display = 'block';
+      chatPage.classList.toggle('cs-bg-on', true);
+      chatPage.classList.remove('cs-bg-fill');
+    } else if (bg && bgLayer) {
       const fit = csBgFit();
       const adj = csBgAdj();
       const url = 'url("' + bg + '")';
+      bgLayer.style.backgroundColor = ''; // 上传图生效时清掉内置预设残留的底色
       if (bgLayer.style.backgroundImage !== url) bgLayer.style.backgroundImage = url;
       // #782：缩放 100% ＝「按铺满方式」（CSS 关键字，#762 的口径不变）；拉大后换成单值
       // 百分比（宽按层的 N%、高保比例）＝桌面壁纸同款语义。位置两轴走百分比。
@@ -435,7 +502,7 @@
       chatPage.classList.toggle('cs-bg-fill', fit === 'fill');
       csBgStableLater();
     } else {
-      if (bgLayer) { bgLayer.style.display = 'none'; bgLayer.style.backgroundImage = ''; }
+      if (bgLayer) { bgLayer.style.display = 'none'; bgLayer.style.backgroundImage = ''; bgLayer.style.backgroundColor = ''; }
       if (chatPage) {
         chatPage.classList.remove('cs-bg-fill');
         chatPage.classList.remove('cs-bg-on');
@@ -468,6 +535,14 @@
     set('cs-bg-fullbars-val', store.get('cs-bg-fullbars') === '1' ? '开 · 栏位透明' : '关 · 栏位盖住');
     const rm = document.getElementById('cs-bg-remove');
     if (rm) rm.hidden = !bg;
+    // 主动回复·动物耳朵：类挂在 #page-chat，chat.js 渲染的 .msg-ears 靠它显形
+    if (chatPage) {
+      EAR_KEYS.forEach(k => chatPage.classList.remove('cs-ear-' + k));
+      const ek = store.get('cs-ear') || '';
+      if (EAR_KEYS.indexOf(ek) > -1) chatPage.classList.add('cs-ear-' + ek);
+    }
+    // 预设卡片选中态刷新（函数声明在后、已提升；设置页不在本页时内部直接跳过）
+    try { syncChatPresetGrids(); } catch (e) {}
     _ensureBubbleContrast();
     applyChatBarInk();
     applyChatSurfaces(inBg, outBg);
@@ -1507,7 +1582,13 @@
     const rawVal = fontVal();
     const setVal = document.getElementById('cs-font-val');
     if (setVal) {
-      if (v) setVal.textContent = v.indexOf('data:') === 0 ? '已上传' : v;
+      if (v) {
+        if (v.indexOf('data:') === 0) setVal.textContent = '已上传';
+        else {
+          const pn = FONT_PRESETS.filter(p => p.css === v)[0];
+          setVal.textContent = pn ? pn.name : v;
+        }
+      }
       else if (rawVal.indexOf('@@font:') === 0) setVal.textContent = _fontBlobGone[rawVal.slice(7)] ? '字体文件丢失，请重新上传' : '已上传（读取中…）';
       else setVal.textContent = '默认';
     }
@@ -1535,9 +1616,11 @@
       document.documentElement.style.fontFamily = '';
       return;
     }
-    // 字体名直接应用（全局）
-    document.body.style.fontFamily = '"' + v + '",sans-serif';
-    document.documentElement.style.fontFamily = '"' + v + '",sans-serif';
+    // 字体名直接应用（全局）；含逗号＝字体预设的整串字体栈，原样应用
+    //（再套一层引号会变成无效值，整条声明被内核丢弃＝「点了字体预设没反应」）
+    const fam = v.indexOf(',') > -1 ? v : '"' + v + '",sans-serif';
+    document.body.style.fontFamily = fam;
+    document.documentElement.style.fontFamily = fam;
   }
   if (csFontRow) {
     csFontRow.addEventListener('click', () => {
@@ -1757,6 +1840,87 @@
   }
   applyCss();
 
+  // ===== 聊天美化预设：气泡 / 字体 / 壁纸 / 动物耳朵（卡片网格，点击即应用）=====
+  // 卡片选中态判定：气泡按 cs-bubble-css 文本完全相等（手写过 CSS 时全不高亮＝自定义态）；
+  // 字体按 cs-font 文本相等；壁纸按 cs-bg-preset；耳朵按 cs-ear。
+  const earPv = (left, right) => '<span class="cs-pv-ears">' + left + right + '</span>';
+  const earStyle = (bg, extra) => 'background:' + bg + ';' + (extra || '');
+  const EAR_PRESETS = [
+    { key: '', name: '关闭', pv: '<span class="cs-pv-ears" style="opacity:.35"><i style="left:5px;bottom:4px;width:9px;height:12px;background:#bbb;clip-path:polygon(50% 0,100% 100%,0 100%)"></i><i style="right:5px;bottom:4px;width:9px;height:12px;background:#bbb;clip-path:polygon(50% 0,100% 100%,0 100%)"></i></span>' },
+    { key: 'cat', name: '猫耳', pv: earPv('<i style="left:6px;bottom:4px;width:9px;height:12px;' + earStyle('linear-gradient(180deg,#ffd3e0,#ff8fb1)', 'clip-path:polygon(50% 0,100% 100%,0 100%);transform:rotate(-16deg)') + '"></i>', '<i style="right:6px;bottom:4px;width:9px;height:12px;' + earStyle('linear-gradient(180deg,#ffd3e0,#ff8fb1)', 'clip-path:polygon(50% 0,100% 100%,0 100%);transform:rotate(16deg)') + '"></i>') },
+    { key: 'dog', name: '狗耳', pv: earPv('<i style="left:6px;bottom:3px;width:10px;height:13px;' + earStyle('linear-gradient(180deg,#eec39a,#c98b57)', 'border-radius:55% 55% 45% 45%/65% 65% 35% 35%;transform:rotate(-26deg)') + '"></i>', '<i style="right:6px;bottom:3px;width:10px;height:13px;' + earStyle('linear-gradient(180deg,#eec39a,#c98b57)', 'border-radius:55% 55% 45% 45%/65% 65% 35% 35%;transform:rotate(26deg)') + '"></i>') },
+    { key: 'rabbit', name: '兔耳', pv: earPv('<i style="left:9px;bottom:2px;width:7px;height:18px;' + earStyle('linear-gradient(180deg,#fff,#ffc7d7)', 'border-radius:50% 50% 45% 45%;transform:rotate(-8deg)') + '"></i>', '<i style="right:9px;bottom:2px;width:7px;height:18px;' + earStyle('linear-gradient(180deg,#fff,#ffc7d7)', 'border-radius:50% 50% 45% 45%;transform:rotate(8deg)') + '"></i>') },
+    { key: 'bear', name: '熊耳', pv: earPv('<i style="left:5px;bottom:5px;width:10px;height:10px;' + earStyle('linear-gradient(180deg,#c99a72,#8f5f3c)', 'border-radius:50%') + '"></i>', '<i style="right:5px;bottom:5px;width:10px;height:10px;' + earStyle('linear-gradient(180deg,#c99a72,#8f5f3c)', 'border-radius:50%') + '"></i>') },
+    { key: 'fox', name: '狐耳', pv: earPv('<i style="left:7px;bottom:3px;width:9px;height:15px;' + earStyle('linear-gradient(180deg,#ffc48a,#ef7f2c)', 'clip-path:polygon(50% 0,100% 100%,0 100%);transform:rotate(-14deg)') + '"></i>', '<i style="right:7px;bottom:3px;width:9px;height:15px;' + earStyle('linear-gradient(180deg,#ffc48a,#ef7f2c)', 'clip-path:polygon(50% 0,100% 100%,0 100%);transform:rotate(14deg)') + '"></i>') },
+    { key: 'panda', name: '熊猫', pv: earPv('<i style="left:5px;bottom:5px;width:10px;height:10px;' + earStyle('linear-gradient(180deg,#4a4a4a,#111)', 'border-radius:50%') + '"></i>', '<i style="right:5px;bottom:5px;width:10px;height:10px;' + earStyle('linear-gradient(180deg,#4a4a4a,#111)', 'border-radius:50%') + '"></i>') },
+    { key: 'cow', name: '牛耳', pv: earPv('<i style="left:5px;bottom:7px;width:12px;height:9px;' + earStyle('linear-gradient(180deg,#f2e2cd,#b98c66)', 'border-radius:50%;transform:rotate(-30deg)') + '"></i>', '<i style="right:5px;bottom:7px;width:12px;height:9px;' + earStyle('linear-gradient(180deg,#f2e2cd,#b98c66)', 'border-radius:50%;transform:rotate(30deg)') + '"></i>') },
+    { key: 'sheep', name: '羊耳', pv: earPv('<i style="left:5px;bottom:6px;width:12px;height:9px;' + earStyle('linear-gradient(180deg,#fffaf2,#e2d2bd)', 'border-radius:50%;transform:rotate(-46deg)') + '"></i>', '<i style="right:5px;bottom:6px;width:12px;height:9px;' + earStyle('linear-gradient(180deg,#fffaf2,#e2d2bd)', 'border-radius:50%;transform:rotate(46deg)') + '"></i>') },
+    { key: 'mouse', name: '鼠耳', pv: earPv('<i style="left:4px;bottom:4px;width:11px;height:12px;' + earStyle('linear-gradient(180deg,#f6d7e0,#cfa7b6)', 'border-radius:50%') + '"></i>', '<i style="right:4px;bottom:4px;width:11px;height:12px;' + earStyle('linear-gradient(180deg,#f6d7e0,#cfa7b6)', 'border-radius:50%') + '"></i>') },
+    { key: 'lop', name: '垂耳兔', pv: earPv('<i style="left:7px;bottom:2px;width:7px;height:18px;' + earStyle('linear-gradient(180deg,#fff,#f3c3d0)', 'border-radius:50% 50% 55% 55%;transform:rotate(-38deg)') + '"></i>', '<i style="right:7px;bottom:2px;width:7px;height:18px;' + earStyle('linear-gradient(180deg,#fff,#f3c3d0)', 'border-radius:50% 50% 55% 55%;transform:rotate(38deg)') + '"></i>') }
+  ];
+  function renderPresetGrid(id, items, isOn, onPick) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.innerHTML = '';
+    items.forEach((it) => {
+      const card = document.createElement('div');
+      card.className = 'cs-preset-card' + (isOn(it) ? ' on' : '');
+      // pv 全来自本文件常量（无用户输入），可直接注入
+      card.innerHTML = '<span class="cs-pv">' + (it.pv || '') + '</span><span class="cs-name">' + it.name + '</span>';
+      card.addEventListener('click', () => { onPick(it); });
+      el.appendChild(card);
+    });
+  }
+  function pickBubblePreset(it) {
+    // 去掉末尾分号：applyCss 的兜底分支是「声明串 + !important」拼接，
+    // 留着 ; 会让 !important 落成孤立声明（气泡预设的最后一项目失效）
+    if (it.css) store.set('cs-bubble-css', String(it.css).replace(/;\s*$/, '')); else store.remove('cs-bubble-css');
+    applyCss();
+    syncChatPresetGrids();
+    toast(it.css ? '已应用「' + it.name + '」气泡' : '已恢复默认气泡');
+  }
+  function pickFontPreset(it) {
+    if (it.css) fontSet(it.css); else fontRemove();
+    applyFont();
+    csFontChanged();
+    syncChatPresetGrids();
+    toast(it.css ? '已应用「' + it.name + '」字体' : '已恢复默认字体');
+  }
+  function pickBgPreset(it) {
+    if (it.action === 'upload') {
+      const row = document.getElementById('cs-bg-upload');
+      if (row) row.click();
+      return;
+    }
+    if (it.key) { try { store.remove('cs-bg'); } catch (e) {} store.set('cs-bg-preset', it.key); }
+    else store.remove('cs-bg-preset');
+    applySettings();
+    toast(it.key ? '已切换为「' + it.name + '」壁纸' : '已关闭内置壁纸');
+  }
+  function pickEarPreset(it) {
+    if (it.key) store.set('cs-ear', it.key); else store.remove('cs-ear');
+    applySettings();
+    toast(it.key ? '已开启「' + it.name + '」标注' : '已关闭动物耳朵');
+  }
+  function syncChatPresetGrids() {
+    const curCss = store.get('cs-bubble-css') || '';
+    renderPresetGrid('cs-bubble-presets', BUBBLE_PRESETS, (it) => String(it.css || '').replace(/;\s*$/, '') === String(curCss), pickBubblePreset);
+    const curFont = fontVal() || '';
+    renderPresetGrid('cs-font-presets', FONT_PRESETS, (it) => String(it.css || '') === String(curFont), pickFontPreset);
+    const curBg = store.get('cs-bg-preset') || '';
+    renderPresetGrid('cs-bg-presets', BG_PRESETS, (it) => !!it.key && it.key === curBg, pickBgPreset);
+    const curEar = store.get('cs-ear') || '';
+    renderPresetGrid('cs-ear-presets', EAR_PRESETS, (it) => String(it.key || '') === String(curEar), pickEarPreset);
+  }
+  // 气泡/壁纸预设的缩略图由各自定义拼（字体预览直接用字体栈渲染「Aa 字」）
+  BUBBLE_PRESETS.forEach((it) => { it.pv = '<span class="cs-pv-bub" style="' + (it.pv || '') + '"></span>'; });
+  FONT_PRESETS.forEach((it) => {
+    it.pv = '<span class="cs-pv-font"' + (it.css ? ' style="font-family:' + it.css.replace(/"/g, '&quot;') + '"' : '') + '>Aa 字</span>';
+  });
+  BG_PRESETS.forEach((it) => { it.pv = '<span class="cs-pv-bg" style="' + (it.pv || 'background:#fff') + '"></span>'; });
+  syncChatPresetGrids();
+  window.syncChatPresetGrids = syncChatPresetGrids;
+
   // ================= v3.18.x：聊天美化方案（全局保存，所有联系人桌面通用） =================
   // 用户需求：聊天设置里也能像手机桌面美化一样，把气泡颜色/CSS、壁纸、字体、时间轴等
   // 全部美化保存成方案；保存后切换联系人/桌面依然可见，可一键应用（读当前桌面的 activeStore）。
@@ -1770,7 +1934,9 @@
     'cs-head-opacity', 'cs-input-opacity', 'cs-bubble-opacity', 'cs-head-inset', 'cs-input-inset',
     // #731：壁纸铺满方式 + 壁纸延伸到栏位（同一份美化方案应记住这两个观感开关）
     // #782：壁纸位置与缩放三键（方案/备份/导入必须一起走，否则换桌面图就跳位）
-    'cs-bg-fit', 'cs-bg-fullbars', 'cs-bg-pos-x', 'cs-bg-pos-y', 'cs-bg-size'
+    'cs-bg-fit', 'cs-bg-fullbars', 'cs-bg-pos-x', 'cs-bg-pos-y', 'cs-bg-size',
+    // 美化预设（内置壁纸 / 动物耳朵标注）——方案保存与导出必须一起走
+    'cs-bg-preset', 'cs-ear'
   ];
   const getChatSchemes = () => {
     try { const a = JSON.parse(gStoreChat.get(CHAT_SCHEMES_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; }

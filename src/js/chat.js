@@ -4952,6 +4952,15 @@ openPokeCard();
 }
 if (rec.side === 'in' && rec.initiative && !rec.retracted) {
 try {
+// 主动回复·动物耳朵（聊天设置→美化）：容器常驻但默认 display:none，
+// 显隐/形状完全由 #page-chat 的 cs-ear-* 类控制（chat-settings.js 挂类），此处不开 JS 分支。
+// 幂等守卫与爱心标识同款，防同一气泡重复渲染时叠出多份。
+if (!b.querySelector('.msg-ears')) {
+const ears = document.createElement('span');
+ears.className = 'msg-ears';
+ears.setAttribute('aria-hidden', 'true');
+b.appendChild(ears);
+}
 const c = cfg();
 if (cfgn(c, 'as-badge', 1) === 1 && !b.querySelector('.msg-hi-heart') && !b.querySelector('.msg-hi-mark')) {
 // FIX 2026-09-18 #727 用户直派「联系人主动发送的消息，现在是小爱心的标识，

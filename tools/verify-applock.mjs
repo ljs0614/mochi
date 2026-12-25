@@ -400,14 +400,20 @@ const injR = await cdp('Page.addScriptToEvaluateOnNewDocument', {
     "try{Object.defineProperty(navigator,'userAgent',{get:function(){return 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Mobile Safari/604.1';}});}catch(e){}" +
     "var __qg=setInterval(function(){try{var s=document.getElementById('splash');if(s&&s.parentNode){s.parentNode.removeChild(s);clearInterval(__qg);}}catch(e){}},100);"
 });
+// 2026-12-25 用户直派「完全删除这个开屏」：开屏（公告页 + 开屏问答 1/2）整体移除后，
+// 键未设时真机不再默认弹问答屏；功能与设置开关保留，显式开启仍应正常拦人、答对放行。
 await seedAndReload({});
 await sleep(1000);
 st = JSON.parse(await lockState() || '{}');
-check('N1 键未设+真机语义：默认出现问答屏', st.has && st.shown === true && st.title.indexOf('开屏问答') === 0, st.title);
+check('N1 键未设+真机语义：开屏已移除，默认不再出现问答屏', !st.shown, JSON.stringify(st));
+await seedAndReload({ 'applock-qa-en': '1' });
+await sleep(1000);
+st = JSON.parse(await lockState() || '{}');
+check('N2 显式开启后仍出现问答屏', st.has && st.shown === true && st.title.indexOf('开屏问答') === 0, st.title);
 await typeText('梦角'); await clickSubmit();
 await typeText('是'); await clickSubmit();
 st = JSON.parse(await lockState() || '{}');
-check('N2 默认开启下答对两题放行', st.shown === false, JSON.stringify(st));
+check('N3 开启后答对两题放行', st.shown === false, JSON.stringify(st));
 try { if (injR && injR.identifier) await cdp('Page.removeScriptToEvaluateOnNewDocument', { identifier: injR.identifier }); } catch (e) {}
 
 try { if (ws) ws.close(); } catch (e) {}

@@ -89,8 +89,9 @@
   function qaEnabled() {
     const v = gGet(K_QA_EN);
     if (v === '1') return true;
-    if (v === '0') return false;
-    return !IS_AUTOMATION;   // 未设置：真机默认开，无头默认关
+    // 开屏已整体移除：本机未显式开启时不再拦（原来真机默认开，打开网站第一眼就是问答 1/2）。
+    // 功能与设置开关保留，需要隐私门的人在 设置 → 开屏问答门 里手动打开即可。
+    return false;
   }
   function qaSetEn(v) { gSet(K_QA_EN, v ? '1' : '0'); }
   function qaSkipped() { return gGet(K_QA_SKIP) === '1'; }  // 本机已输暗号 → 永久跳过问答层
