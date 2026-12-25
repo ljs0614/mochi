@@ -920,6 +920,18 @@ background:#fdecec; border-left:3px solid #d23430; border-radius:12px;
 .splash-alert.splash-browser p { color:#7a1d1a; font-size:12.5px; font-weight:700; line-height:1.8; }
 .splash-alert.splash-browser strong { color:#c22b27; font-weight:800; }
 [data-theme="dark"] .splash-alert.splash-browser { background:rgba(210,52,48,.16); border-color:#e05555; box-shadow:none; }
+.bootload { position:fixed; top:0; right:0; bottom:0; left:0; z-index:9999; display:flex; align-items:center; justify-content:center; background:#f6f6f8; transition:opacity .32s ease; }
+.bootload.hide { opacity:0; pointer-events:none; }
+.bootload-box { display:flex; flex-direction:column; align-items:center; gap:14px; padding:0 24px; text-align:center; }
+.bootload-ring { width:32px; height:32px; border-radius:50%; border:3px solid rgba(17,17,17,.12); border-top-color:#111111; animation:bootload-spin .9s linear infinite; }
+.bootload-t { font-size:14px; font-weight:500; color:#111111; }
+.bootload-s { font-size:12px; color:#8a8f98; line-height:1.6; }
+[data-theme="dark"] .bootload { background:#141518; }
+[data-theme="dark"] .bootload-ring { border-color:rgba(255,255,255,.16); border-top-color:#f2f3f5; }
+[data-theme="dark"] .bootload-t { color:#f2f3f5; }
+[data-theme="dark"] .bootload-s { color:#9aa1ab; }
+@keyframes bootload-spin { to { transform:rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .bootload-ring { animation:none; } }
 :root {
 --widget-bg:#ffffff;
 --widget-border:rgba(0,0,0,.1);
@@ -10835,6 +10847,39 @@ color: #777777 !important;
 </style>
 </head>
 <body>
+  <!-- 极简启动加载页（开屏删除后的替代）：只显示进度，不含任何公告内容。
+       数据就绪（__mochiDataReady / mochi-restore-done）后自动淡出；15s 保险丝兜底。
+       内联脚本随 HTML 一起解析，首字节一到就能画出进度环，不会先闪半截界面。 -->
+  <div class="bootload" id="bootload">
+    <div class="bootload-box">
+      <div class="bootload-ring"></div>
+      <div class="bootload-t">正在准备数据…</div>
+      <div class="bootload-s">数据较多时首次打开需要几秒，请稍候</div>
+    </div>
+  </div>
+  <script>
+  (function () {
+    var el = document.getElementById('bootload');
+    if (!el) return;
+    var t0 = Date.now(), done = false, iv = 0, guard = 0;
+    function hide() {
+      if (done) return; done = true;
+      if (iv) { clearInterval(iv); iv = 0; }
+      if (guard) { clearTimeout(guard); guard = 0; }
+      el.classList.add('hide');
+      setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 360);
+    }
+    // 最短展示 400ms，避免「闪一下就消失」的观感
+    function tryHide() {
+      var wait = 400 - (Date.now() - t0);
+      if (wait > 0) { guard = setTimeout(tryHide, wait); return; }
+      hide();
+    }
+    document.addEventListener('mochi-restore-done', tryHide);
+    iv = setInterval(function () { if (window.__mochiDataReady) tryHide(); }, 150);
+    setTimeout(tryHide, 15000); // 数据恢复整体挂起时的保险丝
+  })();
+  </script>
   <div class="phone">
       <div class="phone-bg-mask"></div>
       <div class="statusbar">
@@ -12245,7 +12290,7 @@ color: #777777 !important;
         <div class="set-row" id="row-changelog">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 12c0-5.5 3.5-10 10-10 3.7 0 7 2 8.8 5M22 12c0 5.5-3.5 10-10 10-3.7 0-7-2-8.8-5"/></svg></div>
           <div class="txt">版本与更新<span class="sub">当前版本 · 一键更新到最新（更新摘要见开屏公告）</span></div>
-          <div class="val" id="about-ver-val">v3.26.597</div>
+          <div class="val" id="about-ver-val">v3.26.598</div>
           <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></div>
         </div>
         <!-- #606 开源与致谢：开源/私有部署说明 + 灵感来源与致谢（内容与功能介绍页同源，做成独立入口） -->
@@ -12314,7 +12359,7 @@ color: #777777 !important;
         </div>
       </div>
       </div><!-- /them-sec about -->
-      <div class="ver">Mochi 字卡传讯 v3.26.597</div>
+      <div class="ver">Mochi 字卡传讯 v3.26.598</div>
       <div class="ver-credit">原版小红书@言序（1842523578）</div>
       <!-- v3.27.x：设置页底部防骗声明 -->
       <div class="set-alert">
@@ -12710,7 +12755,7 @@ color: #777777 !important;
             <div class="lic-hero-top">
               <div class="lic-title">Mochi 字卡传讯</div>
               <span class="lic-badge">原版</span>
-              <span class="lic-ver">v3.26.597</span>
+              <span class="lic-ver">v3.26.598</span>
             </div>
             <div class="lic-p">原创极简风情侣字卡传讯，不是小手机：黑白灰简约设计，数据全部保存在本地、无需联网；所有内容均为代码触发、按概率运行，联系方可主动发送聊天消息。代码从零编写并完全开源——本作即原版。</div>
             <!-- v3.26.x #648：原版口径澄清——唯一原版使用网站＋其他版本均为开放二传二改产生的二传/二改版 -->
@@ -82125,4 +82170,4 @@ if (window.__mochiLoaded) window.__mochiLoaded.push("desk-folders.js");
 </body>
 </html>
 
-<!-- __MOCHI_EOF__ my2nc2aj -->
+<!-- __MOCHI_EOF__ my2nigif -->

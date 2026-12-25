@@ -29,6 +29,39 @@
 </style>
 </head>
 <body>
+  <!-- 极简启动加载页（开屏删除后的替代）：只显示进度，不含任何公告内容。
+       数据就绪（__mochiDataReady / mochi-restore-done）后自动淡出；15s 保险丝兜底。
+       内联脚本随 HTML 一起解析，首字节一到就能画出进度环，不会先闪半截界面。 -->
+  <div class="bootload" id="bootload">
+    <div class="bootload-box">
+      <div class="bootload-ring"></div>
+      <div class="bootload-t">正在准备数据…</div>
+      <div class="bootload-s">数据较多时首次打开需要几秒，请稍候</div>
+    </div>
+  </div>
+  <script>
+  (function () {
+    var el = document.getElementById('bootload');
+    if (!el) return;
+    var t0 = Date.now(), done = false, iv = 0, guard = 0;
+    function hide() {
+      if (done) return; done = true;
+      if (iv) { clearInterval(iv); iv = 0; }
+      if (guard) { clearTimeout(guard); guard = 0; }
+      el.classList.add('hide');
+      setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 360);
+    }
+    // 最短展示 400ms，避免「闪一下就消失」的观感
+    function tryHide() {
+      var wait = 400 - (Date.now() - t0);
+      if (wait > 0) { guard = setTimeout(tryHide, wait); return; }
+      hide();
+    }
+    document.addEventListener('mochi-restore-done', tryHide);
+    iv = setInterval(function () { if (window.__mochiDataReady) tryHide(); }, 150);
+    setTimeout(tryHide, 15000); // 数据恢复整体挂起时的保险丝
+  })();
+  </script>
   <div class="phone">
       <div class="phone-bg-mask"></div>
       <div class="statusbar">

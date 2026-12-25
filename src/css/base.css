@@ -1474,3 +1474,17 @@ img.media-tok-missing { background: rgba(0,0,0,.06); min-width: 48px; min-height
 .splash-alert.splash-browser p { color:#7a1d1a; font-size:12.5px; font-weight:700; line-height:1.8; }
 .splash-alert.splash-browser strong { color:#c22b27; font-weight:800; }
 [data-theme="dark"] .splash-alert.splash-browser { background:rgba(210,52,48,.16); border-color:#e05555; box-shadow:none; }
+
+/* ===== 极简启动加载页（开屏删除后的替代：只提示进度，无任何公告内容） ===== */
+.bootload { position:fixed; top:0; right:0; bottom:0; left:0; z-index:9999; display:flex; align-items:center; justify-content:center; background:#f6f6f8; transition:opacity .32s ease; }
+.bootload.hide { opacity:0; pointer-events:none; }
+.bootload-box { display:flex; flex-direction:column; align-items:center; gap:14px; padding:0 24px; text-align:center; }
+.bootload-ring { width:32px; height:32px; border-radius:50%; border:3px solid rgba(17,17,17,.12); border-top-color:#111111; animation:bootload-spin .9s linear infinite; }
+.bootload-t { font-size:14px; font-weight:500; color:#111111; }
+.bootload-s { font-size:12px; color:#8a8f98; line-height:1.6; }
+[data-theme="dark"] .bootload { background:#141518; }
+[data-theme="dark"] .bootload-ring { border-color:rgba(255,255,255,.16); border-top-color:#f2f3f5; }
+[data-theme="dark"] .bootload-t { color:#f2f3f5; }
+[data-theme="dark"] .bootload-s { color:#9aa1ab; }
+@keyframes bootload-spin { to { transform:rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .bootload-ring { animation:none; } }
