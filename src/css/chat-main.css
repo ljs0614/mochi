@@ -1877,18 +1877,22 @@ html:not([data-chat-style="wechat"]) #page-chat .msg-bubble::after {
 /* ===== 主动回复 · 动物耳朵（聊天设置→美化；chat.js 为主动消息气泡插入 .msg-ears）
    默认不显示，仅当 #page-chat 挂了 cs-ear-* 类时出现；形状/渐变按种类覆写。
    用子元素而不是气泡 ::before/::after——上面那条通用模式清空规则会误伤。 ===== */
+/* 用户直派「耳朵加在对面头像上」：锚点＝头像容器 .msg-side（.msg-av 有 overflow:hidden 会裁掉耳朵），
+   40px 宽与头像等宽、水平居中、贴着头像上沿。 */
+.msg-side { position:relative; }
 .msg-ears { display:none; }
 #page-chat[class*="cs-ear-"] .msg-ears {
-  display:block; position:absolute; left:7px; top:-11px;
-  width:26px; height:15px; z-index:4; pointer-events:none;
+  display:block; position:absolute; left:50%; top:-10px;
+  width:40px; height:14px; transform:translateX(-50%);
+  z-index:4; pointer-events:none;
 }
 .msg-ears::before, .msg-ears::after {
   content:''; position:absolute; bottom:0; width:9px; height:12px;
   background:linear-gradient(180deg,#ffd3e0,#ff8fb1);
   clip-path:polygon(50% 0,100% 100%,0 100%); border-radius:2px;
 }
-.msg-ears::before { left:0; transform:rotate(-16deg); }
-.msg-ears::after { right:0; transform:rotate(16deg); }
+.msg-ears::before { left:7px; transform:rotate(-16deg); }
+.msg-ears::after { right:7px; transform:rotate(16deg); }
 /* 狗耳：圆润垂耳 */
 #page-chat.cs-ear-dog .msg-ears::before, #page-chat.cs-ear-dog .msg-ears::after {
   width:10px; height:13px; clip-path:none;
@@ -1940,7 +1944,7 @@ html:not([data-chat-style="wechat"]) #page-chat .msg-bubble::after {
   width:11px; height:12px; clip-path:none; border-radius:50%;
   background:linear-gradient(180deg,#f6d7e0,#cfa7b6);
 }
-#page-chat.cs-ear-mouse .msg-ears { left:5px; top:-13px; }
+#page-chat.cs-ear-mouse .msg-ears { top:-13px; }
 /* 垂耳兔：长垂耳 */
 #page-chat.cs-ear-lop .msg-ears::before, #page-chat.cs-ear-lop .msg-ears::after {
   width:7px; height:18px; clip-path:none; border-radius:50% 50% 55% 55%;

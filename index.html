@@ -3140,18 +3140,20 @@ height: 0 !important;
 border: none !important;
 background: none !important;
 }
+.msg-side { position:relative; }
 .msg-ears { display:none; }
 #page-chat[class*="cs-ear-"] .msg-ears {
-display:block; position:absolute; left:7px; top:-11px;
-width:26px; height:15px; z-index:4; pointer-events:none;
+display:block; position:absolute; left:50%; top:-10px;
+width:40px; height:14px; transform:translateX(-50%);
+z-index:4; pointer-events:none;
 }
 .msg-ears::before, .msg-ears::after {
 content:''; position:absolute; bottom:0; width:9px; height:12px;
 background:linear-gradient(180deg,#ffd3e0,#ff8fb1);
 clip-path:polygon(50% 0,100% 100%,0 100%); border-radius:2px;
 }
-.msg-ears::before { left:0; transform:rotate(-16deg); }
-.msg-ears::after { right:0; transform:rotate(16deg); }
+.msg-ears::before { left:7px; transform:rotate(-16deg); }
+.msg-ears::after { right:7px; transform:rotate(16deg); }
 #page-chat.cs-ear-dog .msg-ears::before, #page-chat.cs-ear-dog .msg-ears::after {
 width:10px; height:13px; clip-path:none;
 border-radius:55% 55% 45% 45% / 65% 65% 35% 35%;
@@ -3195,7 +3197,7 @@ background:linear-gradient(180deg,#fffaf2,#e2d2bd);
 width:11px; height:12px; clip-path:none; border-radius:50%;
 background:linear-gradient(180deg,#f6d7e0,#cfa7b6);
 }
-#page-chat.cs-ear-mouse .msg-ears { left:5px; top:-13px; }
+#page-chat.cs-ear-mouse .msg-ears { top:-13px; }
 #page-chat.cs-ear-lop .msg-ears::before, #page-chat.cs-ear-lop .msg-ears::after {
 width:7px; height:18px; clip-path:none; border-radius:50% 50% 55% 55%;
 background:linear-gradient(180deg,#ffffff,#f3c3d0);
@@ -12243,7 +12245,7 @@ color: #777777 !important;
         <div class="set-row" id="row-changelog">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 12c0-5.5 3.5-10 10-10 3.7 0 7 2 8.8 5M22 12c0 5.5-3.5 10-10 10-3.7 0-7-2-8.8-5"/></svg></div>
           <div class="txt">版本与更新<span class="sub">当前版本 · 一键更新到最新（更新摘要见开屏公告）</span></div>
-          <div class="val" id="about-ver-val">v3.26.595</div>
+          <div class="val" id="about-ver-val">v3.26.596</div>
           <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></div>
         </div>
         <!-- #606 开源与致谢：开源/私有部署说明 + 灵感来源与致谢（内容与功能介绍页同源，做成独立入口） -->
@@ -12312,7 +12314,7 @@ color: #777777 !important;
         </div>
       </div>
       </div><!-- /them-sec about -->
-      <div class="ver">Mochi 字卡传讯 v3.26.595</div>
+      <div class="ver">Mochi 字卡传讯 v3.26.596</div>
       <div class="ver-credit">原版小红书@言序（1842523578）</div>
       <!-- v3.27.x：设置页底部防骗声明 -->
       <div class="set-alert">
@@ -12708,7 +12710,7 @@ color: #777777 !important;
             <div class="lic-hero-top">
               <div class="lic-title">Mochi 字卡传讯</div>
               <span class="lic-badge">原版</span>
-              <span class="lic-ver">v3.26.595</span>
+              <span class="lic-ver">v3.26.596</span>
             </div>
             <div class="lic-p">原创极简风情侣字卡传讯，不是小手机：黑白灰简约设计，数据全部保存在本地、无需联网；所有内容均为代码触发、按概率运行，联系方可主动发送聊天消息。代码从零编写并完全开源——本作即原版。</div>
             <!-- v3.26.x #648：原版口径澄清——唯一原版使用网站＋其他版本均为开放二传二改产生的二传/二改版 -->
@@ -17389,7 +17391,7 @@ color: #777777 !important;
       <div class="gs-title">主动回复 · 动物耳朵</div>
       <div class="set-group glass">
         <div class="set-row" style="pointer-events:none">
-          <div class="txt">动物耳朵标注<span class="sub">TA 主动找你的消息气泡左上角显示一对动物耳朵（渐变配色），点下方卡片切换或关闭</span></div>
+          <div class="txt">动物耳朵标注<span class="sub">TA 主动找你时，对方头像上方显示一对动物耳朵（渐变配色），点下方卡片切换或关闭</span></div>
         </div>
         <div class="cs-preset-grid" id="cs-ear-presets"></div>
       </div>
@@ -37973,11 +37975,12 @@ openPokeCard();
 }
 if (rec.side === 'in' && rec.initiative && !rec.retracted) {
 try {
-if (!b.querySelector('.msg-ears')) {
+const earHost = (av && av.parentNode) ? av.parentNode : b;
+if (!earHost.querySelector('.msg-ears')) {
 const ears = document.createElement('span');
 ears.className = 'msg-ears';
 ears.setAttribute('aria-hidden', 'true');
-b.appendChild(ears);
+earHost.appendChild(ears);
 }
 const c = cfg();
 if (cfgn(c, 'as-badge', 1) === 1 && !b.querySelector('.msg-hi-heart') && !b.querySelector('.msg-hi-mark')) {
@@ -82107,4 +82110,4 @@ if (window.__mochiLoaded) window.__mochiLoaded.push("desk-folders.js");
 </body>
 </html>
 
-<!-- __MOCHI_EOF__ my2mkb5t -->
+<!-- __MOCHI_EOF__ my2n1s2g -->

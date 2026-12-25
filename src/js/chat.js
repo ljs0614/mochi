@@ -4952,14 +4952,16 @@ openPokeCard();
 }
 if (rec.side === 'in' && rec.initiative && !rec.retracted) {
 try {
-// 主动回复·动物耳朵（聊天设置→美化）：容器常驻但默认 display:none，
-// 显隐/形状完全由 #page-chat 的 cs-ear-* 类控制（chat-settings.js 挂类），此处不开 JS 分支。
-// 幂等守卫与爱心标识同款，防同一气泡重复渲染时叠出多份。
-if (!b.querySelector('.msg-ears')) {
+// 主动回复·动物耳朵（聊天设置→美化）：用户直派「耳朵加在对面头像上」——
+// 挂到头像所在的 .msg-side（.msg-av 自身 overflow:hidden 会把耳朵裁掉），
+// 容器常驻但默认 display:none，显隐/形状完全由 #page-chat 的 cs-ear-* 类控制。
+// 幂等守卫与爱心标识同款，防同一条消息重复渲染时叠出多份。
+const earHost = (av && av.parentNode) ? av.parentNode : b;
+if (!earHost.querySelector('.msg-ears')) {
 const ears = document.createElement('span');
 ears.className = 'msg-ears';
 ears.setAttribute('aria-hidden', 'true');
-b.appendChild(ears);
+earHost.appendChild(ears);
 }
 const c = cfg();
 if (cfgn(c, 'as-badge', 1) === 1 && !b.querySelector('.msg-hi-heart') && !b.querySelector('.msg-hi-mark')) {
