@@ -4509,19 +4509,36 @@ try {
   // ===== 聊天风格（微信风格气泡/配色）=====
   // 与 data-theme 独立：微信聊天气泡可以叠加浅色或深色，两者互不干扰。
   const CHAT_STYLE_KEY = 'xy-home-v2:chat-style';
-  const getChatStyle = () => { try { return localStorage.getItem(CHAT_STYLE_KEY) === 'wechat' ? 'wechat' : 'default'; } catch (e) { return 'default'; } };
+  // 8 套聊天风格：默认 + 微信 + 6 套新模式（样式见 theme-chat-modes.css）
+  const CHAT_STYLE_MODES = [
+    { value: 'default', label: '默认', toast: '已恢复默认聊天风格' },
+    { value: 'wechat', label: '微信风格', toast: '已切换为微信聊天风格' },
+    { value: 'cards', label: '字卡剧场', toast: '已切换为字卡剧场' },
+    { value: 'tape', label: '磁带机', toast: '已切换为磁带机' },
+    { value: 'fog', label: '窗边雾字', toast: '已切换为窗边雾字' },
+    { value: 'walkie', label: '对讲机', toast: '已切换为对讲机' },
+    { value: 'retro', label: '老手机短信', toast: '已切换为老手机短信' },
+    { value: 'scifi', label: '星空 HUD', toast: '已切换为星空 HUD' }
+  ];
+  const isChatStyle = (m) => CHAT_STYLE_MODES.some(x => x.value === m);
+  const chatStyleLabel = (m) => {
+    const hit = CHAT_STYLE_MODES.filter(x => x.value === m)[0];
+    return hit ? hit.label : '默认';
+  };
+  const getChatStyle = () => { try { const v = localStorage.getItem(CHAT_STYLE_KEY); return isChatStyle(v) ? v : 'default'; } catch (e) { return 'default'; } };
   const applyChatStyle = (mode) => {
-    try { if (window.__plog) window.__plog('applyChatStyle-enter', { mode: mode }); } catch (eP) {}
-    try { localStorage.setItem(CHAT_STYLE_KEY, mode === 'wechat' ? 'wechat' : 'default'); } catch (e) {
+    const m = isChatStyle(mode) ? mode : 'default';
+    try { if (window.__plog) window.__plog('applyChatStyle-enter', { mode: m }); } catch (eP) {}
+    try { localStorage.setItem(CHAT_STYLE_KEY, m); } catch (e) {
       try { if (window.__plog) window.__plog('applyChatStyle-setItem-throw', { msg: String(e && e.message || e) }); } catch (eP2) {}
     }
-    if (mode === 'wechat') document.documentElement.setAttribute('data-chat-style', 'wechat');
+    if (m !== 'default') document.documentElement.setAttribute('data-chat-style', m);
     else document.documentElement.removeAttribute('data-chat-style');
     // 微信使用真实微信的五分钟居中时间分隔；切回默认主题时恢复原时间轴设置。
     try { if (window.chatReRenderTime) window.chatReRenderTime(); } catch (eR) {}
     try { document.dispatchEvent(new Event('chat-style-changed')); } catch (eS) {}
     try { if (window.__plog) window.__plog('applyChatStyle-after', { mode: mode, stored: localStorage.getItem(CHAT_STYLE_KEY), attr: document.documentElement.getAttribute('data-chat-style') }); } catch (eP) {}
-    try { toast(mode === 'wechat' ? '已切换为微信聊天风格' : '已恢复默认聊天风格'); } catch (e) {}
+    try { const hit = CHAT_STYLE_MODES.filter(x => x.value === m)[0]; toast(hit ? hit.toast : '已切换聊天风格'); } catch (e) {}
   };
   // 暴露到 window，也支持 console 手动切换 / 美化导入导出
   try { window.mochiChatStyle = { get: getChatStyle, set: applyChatStyle }; } catch (e) {}
@@ -4530,12 +4547,9 @@ try {
   try {
     const chatStyleRow = document.getElementById('row-chat-style');
     const chatStyleVal = document.getElementById('chat-style-val');
-    const CHAT_STYLE_PILLS = [
-      { label: '默认', value: 'default' },
-      { label: '微信风格', value: 'wechat' }
-    ];
+    const CHAT_STYLE_PILLS = CHAT_STYLE_MODES.map(x => ({ label: x.label, value: x.value }));
     const refreshChatStyleVal = () => {
-      if (chatStyleVal) chatStyleVal.textContent = (getChatStyle() === 'wechat') ? '微信风格' : '默认';
+      if (chatStyleVal) chatStyleVal.textContent = chatStyleLabel(getChatStyle());
     };
     refreshChatStyleVal();
     // ===== TEMP 手机端切换故障埋点（仅 ?phonelog=1 时启用，定位后整体移除） =====
@@ -4644,19 +4658,20 @@ try {
     if (chatStyleRow) {
       chatStyleRow.addEventListener('click', () => {
         try { if (window.__plog) window.__plog('row-handler-fire', { getStyle: getChatStyle(), hasOpenModal: typeof window.openModal === 'function' }); } catch (eP) {}
-        if (!window.openModal) { applyChatStyle(getChatStyle() === 'wechat' ? 'default' : 'wechat'); refreshChatStyleVal(); return; }
+        if (!window.openModal) { applyChatStyle(getChatStyle() === 'default' ? 'wechat' : 'default'); refreshChatStyleVal(); return; }
         const cur = getChatStyle();
         const ctl = window.openModal('聊天风格', '', (v) => {
           try { if (window.__plog) window.__plog('chatstyle-cb', { v: v }); } catch (eP) {}
-          if (v !== 'default' && v !== 'wechat') { try { if (window.__plog) window.__plog('chatstyle-cb-IGNORED', { v: v }); } catch (eP2) {} return; }
+          if (!isChatStyle(v)) { try { if (window.__plog) window.__plog('chatstyle-cb-IGNORED', { v: v }); } catch (eP2) {} return; }
           applyChatStyle(v);
           refreshChatStyleVal();
         }, { noInput: true, pillSubmit: true, pill: cur, pills: CHAT_STYLE_PILLS, staticText: '切换聊天界面的气泡样式与配色，不影响聊天功能本身' });
         if (ctl && ctl.pills) ctl.pills(CHAT_STYLE_PILLS, cur);
       });
     }
-    // 跨页面回来时同步 val
+    // 跨页面回来时同步 val；换肤事件也同步（console/导入导出改风格时回显不落后）
     document.addEventListener('mochi-restore-done', refreshChatStyleVal);
+    document.addEventListener('chat-style-changed', refreshChatStyleVal);
   } catch (e) {}
 
   // ===== v3.6.x：主题色（全局，覆盖按钮/激活态颜色） =====
