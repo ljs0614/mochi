@@ -1617,6 +1617,26 @@ letter-spacing:.5px; margin-bottom:16px; text-align:center;
 .fold-name { font-size:11px; color:var(--ink); letter-spacing:.3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; }
 [data-theme="dark"] .fold-panel { background:#1e1e1e; }
 [data-theme="dark"] .app-folder .app-ico { background:linear-gradient(160deg,#2a2a2a,#1e1e1e); }
+.theme-preset-grid {
+display:grid; grid-template-columns:repeat(3,1fr); gap:10px;
+padding:2px 12px 14px; box-sizing:border-box;
+}
+.theme-preset-card {
+display:flex; flex-direction:column; gap:6px; padding:0;
+border:1px solid var(--card-border,#e3e3e3); border-radius:14px;
+background:var(--card-bg,#fff); cursor:pointer; overflow:hidden;
+-webkit-tap-highlight-color:transparent; font:inherit;
+}
+.theme-preset-card.on {
+border-color:var(--btn-bg,#111);
+box-shadow:0 0 0 2px color-mix(in srgb, var(--btn-bg,#111) 28%, transparent);
+}
+.tp-swatch {
+display:block; height:52px;
+background:linear-gradient(135deg, var(--tp-bg,#fff) 35%, var(--tp-accent,#ccc) 135%);
+}
+.tp-name { font-size:11.5px; padding:0 6px 8px; color:var(--ink,#111); text-align:center; }
+[data-theme="dark"] .theme-preset-card { border-color:rgba(255,255,255,.14); }
 .chat-head {
 display:flex; align-items:center; gap:10px;
 padding:8px 2px 12px; flex-shrink:0;
@@ -10963,9 +10983,9 @@ color: #777777 !important;
     <div class="splash-footcard">
       <!-- v3.8.y：底部版本块——两行：名称+版本 / 部署时间+实时秒数（实时秒写入 #splash-ver-live） -->
       <!-- #570：第三行开屏新版检测（ver-check.js 渲染）：检测中 / ✓已是最新 / ⇩有新版本可点更新 -->
-      <div class="splash-ver" id="splash-ver" data-build-ts="1798178419742">
-        <span class="sv-app">Mochi 字卡传讯 <b>v3.26.593</b></span>
-        <span class="sv-deploy">部署于 2026-12-25 14:00<span id="splash-ver-live"></span></span>
+      <div class="splash-ver" id="splash-ver" data-build-ts="1798179533009">
+        <span class="sv-app">Mochi 字卡传讯 <b>v3.26.594</b></span>
+        <span class="sv-deploy">部署于 2026-12-25 14:18<span id="splash-ver-live"></span></span>
         <span class="sv-check" id="splash-ver-check" hidden></span>
       </div>
       <!-- v3.5.120：数据（IndexedDB 回填）加载完成前不显示「点击进入」按钮，
@@ -12452,7 +12472,7 @@ color: #777777 !important;
         <div class="set-row" id="row-changelog">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 12c0-5.5 3.5-10 10-10 3.7 0 7 2 8.8 5M22 12c0 5.5-3.5 10-10 10-3.7 0-7-2-8.8-5"/></svg></div>
           <div class="txt">版本与更新<span class="sub">当前版本 · 一键更新到最新（更新摘要见开屏公告）</span></div>
-          <div class="val" id="about-ver-val">v3.26.593</div>
+          <div class="val" id="about-ver-val">v3.26.594</div>
           <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></div>
         </div>
         <!-- #606 开源与致谢：开源/私有部署说明 + 灵感来源与致谢（内容与功能介绍页同源，做成独立入口） -->
@@ -12521,7 +12541,7 @@ color: #777777 !important;
         </div>
       </div>
       </div><!-- /them-sec about -->
-      <div class="ver">Mochi 字卡传讯 v3.26.593</div>
+      <div class="ver">Mochi 字卡传讯 v3.26.594</div>
       <div class="ver-credit">原版小红书@言序（1842523578）</div>
       <!-- v3.27.x：设置页底部防骗声明 -->
       <div class="set-alert">
@@ -12698,6 +12718,8 @@ color: #777777 !important;
            行 id/结构不变（供 personalize.js 与快捷按钮定位），set-group 支持点击组标题折叠。
            组内子项收纳进可折叠分组（<details class="bd-grp">）以缩短页面；行本身零改动。 -->
       <div class="them-sec" data-sec="basic">
+      <div class="cg-title">风味主题</div>
+      <div class="theme-preset-grid" id="theme-preset-grid"></div>
       <div class="cg-title">颜色与透明度</div>
       <div class="desk-cp" id="desk-color-preview">
         <div class="desk-cp-phone">
@@ -12915,7 +12937,7 @@ color: #777777 !important;
             <div class="lic-hero-top">
               <div class="lic-title">Mochi 字卡传讯</div>
               <span class="lic-badge">原版</span>
-              <span class="lic-ver">v3.26.593</span>
+              <span class="lic-ver">v3.26.594</span>
             </div>
             <div class="lic-p">原创极简风情侣字卡传讯，不是小手机：黑白灰简约设计，数据全部保存在本地、无需联网；所有内容均为代码触发、按概率运行，联系方可主动发送聊天消息。代码从零编写并完全开源——本作即原版。</div>
             <!-- v3.26.x #648：原版口径澄清——唯一原版使用网站＋其他版本均为开放二传二改产生的二传/二改版 -->
@@ -28930,6 +28952,16 @@ const BUILTIN_SCHEMES = [
 { name: '森系', builtin: true, data: { '__accent__': '#4a9d5e', '__theme__': 'light', 'widget-bg-color': '#f0fff0', 'widget-border-color': '#c8e6c9', 'widget-btn-color': '#4a9d5e', 'widget-btn-text-color': '#ffffff', 'widget-heart-color': '#4a9d5e', 'phone-bg-preset': '森林' } },
 { name: '海洋', builtin: true, data: { '__accent__': '#3a7bd5', '__theme__': 'light', 'widget-bg-color': '#f0f4ff', 'widget-border-color': '#b8d4e8', 'widget-btn-color': '#3a7bd5', 'widget-btn-text-color': '#ffffff', 'widget-heart-color': '#3a7bd5', 'phone-bg-preset': '海洋' } },
 { name: '暮色', builtin: true, data: { '__accent__': '#d6459d', '__theme__': 'dark', 'widget-bg-color': '#1c1c1e', 'widget-border-color': 'rgba(255,255,255,.12)', 'widget-btn-color': '#d6459d', 'widget-btn-text-color': '#ffffff', 'widget-heart-color': '#d6459d', 'phone-bg-preset': '星空' } },
+{ name: '海盐冰茶', builtin: true, data: { '__accent__': '#6fa8c7', '__theme__': 'light', 'widget-bg-color': '#f4fafc', 'widget-border-color': '#d6e9f2', 'widget-btn-color': '#6fa8c7', 'widget-btn-text-color': '#ffffff', 'widget-heart-color': '#6fa8c7' } },
+{ name: '橘子汽水', builtin: true, data: { '__accent__': '#f0924a', '__theme__': 'light', 'widget-bg-color': '#fff6ec', 'widget-border-color': '#ffdcb8', 'widget-btn-color': '#f0924a', 'widget-btn-text-color': '#ffffff', 'widget-heart-color': '#f0924a' } },
+{ name: '草莓奶霜', builtin: true, data: { '__accent__': '#e88fa8', '__theme__': 'light', 'widget-bg-color': '#fff2f5', 'widget-border-color': '#ffd6e0', 'widget-btn-color': '#e88fa8', 'widget-btn-text-color': '#ffffff', 'widget-heart-color': '#e88fa8' } },
+{ name: '糯米雪糕', builtin: true, data: { '__accent__': '#c9b79c', '__theme__': 'light', 'widget-bg-color': '#fdfaf5', 'widget-border-color': '#ece0cd', 'widget-btn-color': '#c9b79c', 'widget-btn-text-color': '#ffffff', 'widget-heart-color': '#c9b79c' } },
+{ name: '芋泥波波', builtin: true, data: { '__accent__': '#a98fd0', '__theme__': 'light', 'widget-bg-color': '#f8f3ff', 'widget-border-color': '#e4d7f7', 'widget-btn-color': '#a98fd0', 'widget-btn-text-color': '#ffffff', 'widget-heart-color': '#a98fd0' } },
+{ name: '鲜柠汽水', builtin: true, data: { '__accent__': '#8cc63f', '__theme__': 'light', 'widget-bg-color': '#f6fcee', 'widget-border-color': '#dcf0bd', 'widget-btn-color': '#8cc63f', 'widget-btn-text-color': '#ffffff', 'widget-heart-color': '#8cc63f' } },
+{ name: '多巴胺', builtin: true, data: { '__accent__': '#ff8a00', '__theme__': 'light', 'widget-bg-color': '#fff3e0', 'widget-border-color': '#ffd699', 'widget-btn-color': '#ff8a00', 'widget-btn-text-color': '#ffffff', 'widget-heart-color': '#ff8a00' } },
+{ name: '莫兰迪', builtin: true, data: { '__accent__': '#9a9a94', '__theme__': 'light', 'widget-bg-color': '#f4f4f2', 'widget-border-color': '#e0e0dc', 'widget-btn-color': '#9a9a94', 'widget-btn-text-color': '#ffffff', 'widget-heart-color': '#9a9a94' } },
+{ name: '萌', builtin: true, data: { '__accent__': '#ff9ec4', '__theme__': 'light', 'widget-bg-color': '#fff5fa', 'widget-border-color': '#ffd9ea', 'widget-btn-color': '#ff9ec4', 'widget-btn-text-color': '#ffffff', 'widget-heart-color': '#ff9ec4' } },
+{ name: '微信绿', builtin: true, data: { '__accent__': '#07c160', '__theme__': 'light', 'widget-bg-color': '#f0f5f2', 'widget-border-color': '#d3e8dc', 'widget-btn-color': '#07c160', 'widget-btn-text-color': '#ffffff', 'widget-heart-color': '#07c160' } },
 ];
 const collectBeautyFull = () => {
 const data = collectBeauty();
@@ -29433,6 +29465,32 @@ tabs.forEach(t => { t.classList.toggle('active', t.dataset.tab === name); });
 }
 tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.tab)));
 show(tabs[0] ? tabs[0].dataset.tab : 'color');
+})();
+(function initThemePresetGrid() {
+const grid = document.getElementById('theme-preset-grid');
+if (!grid) return;
+if (grid.dataset.built) return;
+grid.dataset.built = '1';
+BUILTIN_SCHEMES.forEach(s => {
+const d = s.data || {};
+const accent = d['__accent__'] || '#111111';
+const bg = d['widget-bg-color'] || '#ffffff';
+const card = document.createElement('button');
+card.type = 'button';
+card.className = 'theme-preset-card';
+card.style.setProperty('--tp-accent', accent);
+card.style.setProperty('--tp-bg', bg);
+card.innerHTML = '<span class="tp-swatch"></span><span class="tp-name">' + s.name + '</span>';
+card.addEventListener('click', () => {
+try { pushBeautyUndo(); } catch (e) {}
+applyBeautyData(d, 'color');
+grid.querySelectorAll('.theme-preset-card').forEach(c => c.classList.remove('on'));
+card.classList.add('on');
+toast('已套用「' + s.name + '」');
+reloadAfterBeautyWrite();
+});
+grid.appendChild(card);
+});
 })();
 (function initSettingsTabs() {
 const tabsEl = document.getElementById('set-tabs');
@@ -82115,4 +82173,4 @@ if (window.__mochiLoaded) window.__mochiLoaded.push("desk-folders.js");
 </body>
 </html>
 
-<!-- __MOCHI_EOF__ my2l04ke -->
+<!-- __MOCHI_EOF__ my2lnzkh -->

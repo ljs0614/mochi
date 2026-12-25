@@ -3769,6 +3769,17 @@ try {
     { name: '森系', builtin: true, data: { '__accent__': '#4a9d5e', '__theme__': 'light', 'widget-bg-color': '#f0fff0', 'widget-border-color': '#c8e6c9', 'widget-btn-color': '#4a9d5e', 'widget-btn-text-color': '#ffffff', 'widget-heart-color': '#4a9d5e', 'phone-bg-preset': '森林' } },
     { name: '海洋', builtin: true, data: { '__accent__': '#3a7bd5', '__theme__': 'light', 'widget-bg-color': '#f0f4ff', 'widget-border-color': '#b8d4e8', 'widget-btn-color': '#3a7bd5', 'widget-btn-text-color': '#ffffff', 'widget-heart-color': '#3a7bd5', 'phone-bg-preset': '海洋' } },
     { name: '暮色', builtin: true, data: { '__accent__': '#d6459d', '__theme__': 'dark', 'widget-bg-color': '#1c1c1e', 'widget-border-color': 'rgba(255,255,255,.12)', 'widget-btn-color': '#d6459d', 'widget-btn-text-color': '#ffffff', 'widget-heart-color': '#d6459d', 'phone-bg-preset': '星空' } },
+    // 风味主题（照参考图扩充的整包配色，一键套用即整屏换风格）
+    { name: '海盐冰茶', builtin: true, data: { '__accent__': '#6fa8c7', '__theme__': 'light', 'widget-bg-color': '#f4fafc', 'widget-border-color': '#d6e9f2', 'widget-btn-color': '#6fa8c7', 'widget-btn-text-color': '#ffffff', 'widget-heart-color': '#6fa8c7' } },
+    { name: '橘子汽水', builtin: true, data: { '__accent__': '#f0924a', '__theme__': 'light', 'widget-bg-color': '#fff6ec', 'widget-border-color': '#ffdcb8', 'widget-btn-color': '#f0924a', 'widget-btn-text-color': '#ffffff', 'widget-heart-color': '#f0924a' } },
+    { name: '草莓奶霜', builtin: true, data: { '__accent__': '#e88fa8', '__theme__': 'light', 'widget-bg-color': '#fff2f5', 'widget-border-color': '#ffd6e0', 'widget-btn-color': '#e88fa8', 'widget-btn-text-color': '#ffffff', 'widget-heart-color': '#e88fa8' } },
+    { name: '糯米雪糕', builtin: true, data: { '__accent__': '#c9b79c', '__theme__': 'light', 'widget-bg-color': '#fdfaf5', 'widget-border-color': '#ece0cd', 'widget-btn-color': '#c9b79c', 'widget-btn-text-color': '#ffffff', 'widget-heart-color': '#c9b79c' } },
+    { name: '芋泥波波', builtin: true, data: { '__accent__': '#a98fd0', '__theme__': 'light', 'widget-bg-color': '#f8f3ff', 'widget-border-color': '#e4d7f7', 'widget-btn-color': '#a98fd0', 'widget-btn-text-color': '#ffffff', 'widget-heart-color': '#a98fd0' } },
+    { name: '鲜柠汽水', builtin: true, data: { '__accent__': '#8cc63f', '__theme__': 'light', 'widget-bg-color': '#f6fcee', 'widget-border-color': '#dcf0bd', 'widget-btn-color': '#8cc63f', 'widget-btn-text-color': '#ffffff', 'widget-heart-color': '#8cc63f' } },
+    { name: '多巴胺', builtin: true, data: { '__accent__': '#ff8a00', '__theme__': 'light', 'widget-bg-color': '#fff3e0', 'widget-border-color': '#ffd699', 'widget-btn-color': '#ff8a00', 'widget-btn-text-color': '#ffffff', 'widget-heart-color': '#ff8a00' } },
+    { name: '莫兰迪', builtin: true, data: { '__accent__': '#9a9a94', '__theme__': 'light', 'widget-bg-color': '#f4f4f2', 'widget-border-color': '#e0e0dc', 'widget-btn-color': '#9a9a94', 'widget-btn-text-color': '#ffffff', 'widget-heart-color': '#9a9a94' } },
+    { name: '萌', builtin: true, data: { '__accent__': '#ff9ec4', '__theme__': 'light', 'widget-bg-color': '#fff5fa', 'widget-border-color': '#ffd9ea', 'widget-btn-color': '#ff9ec4', 'widget-btn-text-color': '#ffffff', 'widget-heart-color': '#ff9ec4' } },
+    { name: '微信绿', builtin: true, data: { '__accent__': '#07c160', '__theme__': 'light', 'widget-bg-color': '#f0f5f2', 'widget-border-color': '#d3e8dc', 'widget-btn-color': '#07c160', 'widget-btn-text-color': '#ffffff', 'widget-heart-color': '#07c160' } },
   ];
   const collectBeautyFull = () => {
     const data = collectBeauty();
@@ -4334,6 +4345,34 @@ try {
     tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.tab)));
     // 默认显示第一个省区（颜色）
     show(tabs[0] ? tabs[0].dataset.tab : 'color');
+  })();
+
+  // 风味主题卡片网格：一键套用整包配色（照参考图扩充）
+  (function initThemePresetGrid() {
+    const grid = document.getElementById('theme-preset-grid');
+    if (!grid) return;
+    if (grid.dataset.built) return;
+    grid.dataset.built = '1';
+    BUILTIN_SCHEMES.forEach(s => {
+      const d = s.data || {};
+      const accent = d['__accent__'] || '#111111';
+      const bg = d['widget-bg-color'] || '#ffffff';
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'theme-preset-card';
+      card.style.setProperty('--tp-accent', accent);
+      card.style.setProperty('--tp-bg', bg);
+      card.innerHTML = '<span class="tp-swatch"></span><span class="tp-name">' + s.name + '</span>';
+      card.addEventListener('click', () => {
+        try { pushBeautyUndo(); } catch (e) {}
+        applyBeautyData(d, 'color');
+        grid.querySelectorAll('.theme-preset-card').forEach(c => c.classList.remove('on'));
+        card.classList.add('on');
+        toast('已套用「' + s.name + '」');
+        reloadAfterBeautyWrite();
+      });
+      grid.appendChild(card);
+    });
   })();
 
   // 设置页：顶部 tag 分类（通用/聊天/系统/工具/关于），互斥显示，默认第一个
