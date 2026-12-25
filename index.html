@@ -12245,7 +12245,7 @@ color: #777777 !important;
         <div class="set-row" id="row-changelog">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 12c0-5.5 3.5-10 10-10 3.7 0 7 2 8.8 5M22 12c0 5.5-3.5 10-10 10-3.7 0-7-2-8.8-5"/></svg></div>
           <div class="txt">版本与更新<span class="sub">当前版本 · 一键更新到最新（更新摘要见开屏公告）</span></div>
-          <div class="val" id="about-ver-val">v3.26.596</div>
+          <div class="val" id="about-ver-val">v3.26.597</div>
           <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></div>
         </div>
         <!-- #606 开源与致谢：开源/私有部署说明 + 灵感来源与致谢（内容与功能介绍页同源，做成独立入口） -->
@@ -12314,7 +12314,7 @@ color: #777777 !important;
         </div>
       </div>
       </div><!-- /them-sec about -->
-      <div class="ver">Mochi 字卡传讯 v3.26.596</div>
+      <div class="ver">Mochi 字卡传讯 v3.26.597</div>
       <div class="ver-credit">原版小红书@言序（1842523578）</div>
       <!-- v3.27.x：设置页底部防骗声明 -->
       <div class="set-alert">
@@ -12710,7 +12710,7 @@ color: #777777 !important;
             <div class="lic-hero-top">
               <div class="lic-title">Mochi 字卡传讯</div>
               <span class="lic-badge">原版</span>
-              <span class="lic-ver">v3.26.596</span>
+              <span class="lic-ver">v3.26.597</span>
             </div>
             <div class="lic-p">原创极简风情侣字卡传讯，不是小手机：黑白灰简约设计，数据全部保存在本地、无需联网；所有内容均为代码触发、按概率运行，联系方可主动发送聊天消息。代码从零编写并完全开源——本作即原版。</div>
             <!-- v3.26.x #648：原版口径澄清——唯一原版使用网站＋其他版本均为开放二传二改产生的二传/二改版 -->
@@ -37975,12 +37975,15 @@ openPokeCard();
 }
 if (rec.side === 'in' && rec.initiative && !rec.retracted) {
 try {
+const earPage = document.getElementById('page-chat');
+if (earPage && earPage.className.indexOf('cs-ear-') > -1) {
 const earHost = (av && av.parentNode) ? av.parentNode : b;
 if (!earHost.querySelector('.msg-ears')) {
 const ears = document.createElement('span');
 ears.className = 'msg-ears';
 ears.setAttribute('aria-hidden', 'true');
 earHost.appendChild(ears);
+}
 }
 const c = cfg();
 if (cfgn(c, 'as-badge', 1) === 1 && !b.querySelector('.msg-hi-heart') && !b.querySelector('.msg-hi-mark')) {
@@ -54877,17 +54880,24 @@ const EAR_PRESETS = [
 { key: 'mouse', name: '鼠耳', pv: earPv('<i style="left:4px;bottom:4px;width:11px;height:12px;' + earStyle('linear-gradient(180deg,#f6d7e0,#cfa7b6)', 'border-radius:50%') + '"></i>', '<i style="right:4px;bottom:4px;width:11px;height:12px;' + earStyle('linear-gradient(180deg,#f6d7e0,#cfa7b6)', 'border-radius:50%') + '"></i>') },
 { key: 'lop', name: '垂耳兔', pv: earPv('<i style="left:7px;bottom:2px;width:7px;height:18px;' + earStyle('linear-gradient(180deg,#fff,#f3c3d0)', 'border-radius:50% 50% 55% 55%;transform:rotate(-38deg)') + '"></i>', '<i style="right:7px;bottom:2px;width:7px;height:18px;' + earStyle('linear-gradient(180deg,#fff,#f3c3d0)', 'border-radius:50% 50% 55% 55%;transform:rotate(38deg)') + '"></i>') }
 ];
+let presetGridsBuilt = false;
 function renderPresetGrid(id, items, isOn, onPick) {
 const el = document.getElementById(id);
 if (!el) return;
+if (!presetGridsBuilt) {
 el.innerHTML = '';
 items.forEach((it) => {
 const card = document.createElement('div');
-card.className = 'cs-preset-card' + (isOn(it) ? ' on' : '');
+card.className = 'cs-preset-card';
 card.innerHTML = '<span class="cs-pv">' + (it.pv || '') + '</span><span class="cs-name">' + it.name + '</span>';
 card.addEventListener('click', () => { onPick(it); });
 el.appendChild(card);
 });
+}
+const cards = el.children;
+for (let i = 0; i < items.length && i < cards.length; i++) {
+cards[i].classList.toggle('on', !!isOn(items[i]));
+}
 }
 function pickBubblePreset(it) {
 if (it.css) store.set('cs-bubble-css', String(it.css).replace(/;\s*$/, '')); else store.remove('cs-bubble-css');
@@ -54919,6 +54929,8 @@ applySettings();
 toast(it.key ? '已开启「' + it.name + '」标注' : '已关闭动物耳朵');
 }
 function syncChatPresetGrids() {
+const csPage = document.getElementById('page-chat-settings');
+if (!csPage || csPage.hidden) return;
 const curCss = store.get('cs-bubble-css') || '';
 renderPresetGrid('cs-bubble-presets', BUBBLE_PRESETS, (it) => String(it.css || '').replace(/;\s*$/, '') === String(curCss), pickBubblePreset);
 const curFont = fontVal() || '';
@@ -54927,6 +54939,7 @@ const curBg = store.get('cs-bg-preset') || '';
 renderPresetGrid('cs-bg-presets', BG_PRESETS, (it) => !!it.key && it.key === curBg, pickBgPreset);
 const curEar = store.get('cs-ear') || '';
 renderPresetGrid('cs-ear-presets', EAR_PRESETS, (it) => String(it.key || '') === String(curEar), pickEarPreset);
+presetGridsBuilt = true;
 }
 BUBBLE_PRESETS.forEach((it) => { it.pv = '<span class="cs-pv-bub" style="' + (it.pv || '') + '"></span>'; });
 FONT_PRESETS.forEach((it) => {
@@ -55490,8 +55503,10 @@ if (_csTicker.timer) { clearInterval(_csTicker.timer); _csTicker.timer = 0; }
 const page = document.getElementById('page-chat-settings');
 if (!page) return;
 const want = () => {
-if (!page.hidden && document.visibilityState === 'visible') _csTickOn();
-else _csTickOff();
+if (!page.hidden && document.visibilityState === 'visible') {
+_csTickOn();
+try { syncChatPresetGrids(); } catch (e) {}
+} else _csTickOff();
 };
 try { new MutationObserver(want).observe(page, { attributes: true, attributeFilter: ['hidden'] }); } catch (e) {}
 document.addEventListener('visibilitychange', want);
@@ -82110,4 +82125,4 @@ if (window.__mochiLoaded) window.__mochiLoaded.push("desk-folders.js");
 </body>
 </html>
 
-<!-- __MOCHI_EOF__ my2n1s2g -->
+<!-- __MOCHI_EOF__ my2nc2aj -->

@@ -1858,18 +1858,29 @@
     { key: 'mouse', name: '鼠耳', pv: earPv('<i style="left:4px;bottom:4px;width:11px;height:12px;' + earStyle('linear-gradient(180deg,#f6d7e0,#cfa7b6)', 'border-radius:50%') + '"></i>', '<i style="right:4px;bottom:4px;width:11px;height:12px;' + earStyle('linear-gradient(180deg,#f6d7e0,#cfa7b6)', 'border-radius:50%') + '"></i>') },
     { key: 'lop', name: '垂耳兔', pv: earPv('<i style="left:7px;bottom:2px;width:7px;height:18px;' + earStyle('linear-gradient(180deg,#fff,#f3c3d0)', 'border-radius:50% 50% 55% 55%;transform:rotate(-38deg)') + '"></i>', '<i style="right:7px;bottom:2px;width:7px;height:18px;' + earStyle('linear-gradient(180deg,#fff,#f3c3d0)', 'border-radius:50% 50% 55% 55%;transform:rotate(38deg)') + '"></i>') }
   ];
+  // 卡片只建一次（49 张卡 + 17 套字体的字体匹配不便宜），之后只切 .on 类：
+  // 此前每次 applySettings（启动、每次进聊天、切联系人）都整组重建，
+  // 用户升级后感知「数据加载很慢」的其中一段主线程占用就来自这里。
+  let presetGridsBuilt = false;
   function renderPresetGrid(id, items, isOn, onPick) {
     const el = document.getElementById(id);
     if (!el) return;
-    el.innerHTML = '';
-    items.forEach((it) => {
-      const card = document.createElement('div');
-      card.className = 'cs-preset-card' + (isOn(it) ? ' on' : '');
-      // pv 全来自本文件常量（无用户输入），可直接注入
-      card.innerHTML = '<span class="cs-pv">' + (it.pv || '') + '</span><span class="cs-name">' + it.name + '</span>';
-      card.addEventListener('click', () => { onPick(it); });
-      el.appendChild(card);
-    });
+    if (!presetGridsBuilt) {
+      el.innerHTML = '';
+      items.forEach((it) => {
+        const card = document.createElement('div');
+        card.className = 'cs-preset-card';
+        // pv 全来自本文件常量（无用户输入），可直接注入
+        card.innerHTML = '<span class="cs-pv">' + (it.pv || '') + '</span><span class="cs-name">' + it.name + '</span>';
+        card.addEventListener('click', () => { onPick(it); });
+        el.appendChild(card);
+      });
+    }
+    // 选中态原地切换（卡片顺序与 items 一一对应）
+    const cards = el.children;
+    for (let i = 0; i < items.length && i < cards.length; i++) {
+      cards[i].classList.toggle('on', !!isOn(items[i]));
+    }
   }
   function pickBubblePreset(it) {
     // 去掉末尾分号：applyCss 的兜底分支是「声明串 + !important」拼接，
@@ -1903,6 +1914,11 @@
     toast(it.key ? '已开启「' + it.name + '」标注' : '已关闭动物耳朵');
   }
   function syncChatPresetGrids() {
+    // 设置页没打开时不做任何渲染：这段原来挂在 applySettings() 上，启动和
+    // 每次进聊天都会跑一遍（用户升级后报「数据加载很慢」）。等真正打开
+    // 聊天设置页时由 hidden 观察器再调一次即可。
+    const csPage = document.getElementById('page-chat-settings');
+    if (!csPage || csPage.hidden) return;
     const curCss = store.get('cs-bubble-css') || '';
     renderPresetGrid('cs-bubble-presets', BUBBLE_PRESETS, (it) => String(it.css || '').replace(/;\s*$/, '') === String(curCss), pickBubblePreset);
     const curFont = fontVal() || '';
@@ -1911,6 +1927,7 @@
     renderPresetGrid('cs-bg-presets', BG_PRESETS, (it) => !!it.key && it.key === curBg, pickBgPreset);
     const curEar = store.get('cs-ear') || '';
     renderPresetGrid('cs-ear-presets', EAR_PRESETS, (it) => String(it.key || '') === String(curEar), pickEarPreset);
+    presetGridsBuilt = true;
   }
   // 气泡/壁纸预设的缩略图由各自定义拼（字体预览直接用字体栈渲染「Aa 字」）
   BUBBLE_PRESETS.forEach((it) => { it.pv = '<span class="cs-pv-bub" style="' + (it.pv || '') + '"></span>'; });
@@ -2560,8 +2577,11 @@
     const page = document.getElementById('page-chat-settings');
     if (!page) return;
     const want = () => {
-      if (!page.hidden && document.visibilityState === 'visible') _csTickOn();
-      else _csTickOff();
+      if (!page.hidden && document.visibilityState === 'visible') {
+        _csTickOn();
+        // 预设网格懒渲染：设置页首次打开时才建卡（启动/进聊天不再白跑 49 张卡）
+        try { syncChatPresetGrids(); } catch (e) {}
+      } else _csTickOff();
     };
     try { new MutationObserver(want).observe(page, { attributes: true, attributeFilter: ['hidden'] }); } catch (e) {}
     document.addEventListener('visibilitychange', want);
