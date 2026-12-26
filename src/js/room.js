@@ -1947,10 +1947,6 @@
     on('rm-achieve-btn', 'click', () => { renderAchievements(); openOv('rm-achieve-ov'); });
     window.addEventListener('resize', onViewportChange);
     window.addEventListener('orientationchange', () => setTimeout(onViewportChange, 250));
-    document.addEventListener('fullscreenchange', () => {
-      // 用户用手势/系统键退出原生全屏时，同步退出沉浸层，避免卡在只剩一间屋的状态
-      if (immersive && wantNativeFs && !document.fullscreenElement) exitImmersive();
-    });
 
     // 氛围：时段 / 天气
     bindOverlayClose('rm-ambience-ov', 'rm-ambience-close');
@@ -2274,10 +2270,8 @@
   }
   // ---- 横屏铺满（沉浸模式）----
   // auto：手机横过来（矮视口）就自动铺满；on / off：用户手动开关后固定。
-  // 支持 Fullscreen API 的机型在手动进入时顺便真全屏并尝试锁横屏；
-  // iOS Safari / 老内核没有元素全屏时退回页内沉浸层，同样铺满整屏。
+  // 只用页内 fixed 铺满，不请求原生全屏——原生全屏会把房间外的 UI 与底部 dock 一起藏掉。
   let immersive = false;
-  let wantNativeFs = false;
   function isShortLandscape() { return window.innerHeight <= 560 && window.innerWidth > window.innerHeight; }
   function syncImmersiveOrientation() {
     const scene = $('room-scene');
@@ -2300,22 +2294,10 @@
     renderRoom();
     syncImmersiveOrientation();
     if (on) {
-      if (!silent) {
-        if (scene.requestFullscreen) {
-          wantNativeFs = true;
-          const p = scene.requestFullscreen({ navigationUI: 'hide' });
-          if (p && p.catch) p.catch(function () { wantNativeFs = false; });
-        }
-        try {
-          if (window.screen && screen.orientation && screen.orientation.lock) {
-            const lp = screen.orientation.lock('landscape');
-            if (lp && lp.catch) lp.catch(function () {});
-          }
-        } catch (e) {}
-        toast('小屋铺满整屏，底部是小工具条；右上角可退出');
-      }
+      // 不走原生 Fullscreen API：浏览器原生全屏只渲染房间那一块，底部工具条会整条消失。
+      // 这里用页内 fixed 铺满（.rm-scene.rm-immersive + #page-room.immersive），UI 与 dock 都在。
+      if (!silent) toast('小屋铺满整屏，底部是小工具条；右上角可退出');
     } else {
-      wantNativeFs = false;
       if (!silent) {
         try { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen(); } catch (e) {}
         try { if (window.screen && screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (e) {}

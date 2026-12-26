@@ -9765,8 +9765,13 @@ border-radius: 0; overflow: hidden;
 display: flex; align-items: center; justify-content: center;
 background: linear-gradient(150deg, #f6ecee 0%, #efe9f3 45%, #e7efe9 100%);
 }
-.rm-scene.rm-immersive #roomSvg,
-.rm-scene.rm-immersive #flatRoomSvg {
+.rm-scene-art { display: block; width: 100%; line-height: 0; }
+.rm-scene.rm-immersive .rm-scene-art {
+width: 100%; height: 100%;
+display: flex; align-items: center; justify-content: center;
+}
+.rm-scene.rm-immersive .rm-scene-art #roomSvg,
+.rm-scene.rm-immersive .rm-scene-art #flatRoomSvg {
 width: 100%; height: 100%; max-height: none;
 padding: 0;
 }
@@ -9777,12 +9782,22 @@ bottom: max(14px, env(safe-area-inset-bottom, 0px));
 background: rgba(255,255,255,.78); padding: 6px 12px; border-radius: 20px;
 }
 .rm-scene:fullscreen { background: linear-gradient(150deg, #f6ecee 0%, #efe9f3 45%, #e7efe9 100%); }
-.rm-scene.rm-immersive.rm-portrait-rot {
-inset: auto; top: 50%; left: 50%;
+.rm-scene.rm-immersive.rm-portrait-rot .rm-scene-art {
+position: absolute; top: 50%; left: 50%;
 width: 100vh; width: 100dvh; height: 100vw;
 transform: translate(-50%, -50%) rotate(90deg);
 }
-.rm-scene.rm-immersive.rm-portrait-rot .rm-hint { white-space: normal; text-align: center; }
+#page-room.immersive .rm-hint { display: none; }
+.rm-rotate-tip { display: none; }
+.rm-scene.rm-immersive.rm-portrait-rot .rm-rotate-tip {
+display: block; position: absolute; z-index: 7;
+left: 50%; bottom: 74px; transform: translateX(-50%);
+padding: 6px 13px; border-radius: 999px;
+background: rgba(255,253,251,.82); color: #8b7583;
+font-size: 10px; white-space: nowrap;
+box-shadow: 0 6px 18px rgba(80,58,72,.10);
+pointer-events: none;
+}
 .rm-badge {
 position: absolute; left: 8px; top: 8px;
 padding: 4px 8px; border-radius: 9px;
@@ -12457,7 +12472,7 @@ color: #777777 !important;
         <div class="set-row" id="row-changelog">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 12c0-5.5 3.5-10 10-10 3.7 0 7 2 8.8 5M22 12c0 5.5-3.5 10-10 10-3.7 0-7-2-8.8-5"/></svg></div>
           <div class="txt">版本与更新<span class="sub">当前版本 · 一键更新到最新（更新摘要见开屏公告）</span></div>
-          <div class="val" id="about-ver-val">v3.26.607</div>
+          <div class="val" id="about-ver-val">v3.26.608</div>
           <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></div>
         </div>
         <!-- #606 开源与致谢：开源/私有部署说明 + 灵感来源与致谢（内容与功能介绍页同源，做成独立入口） -->
@@ -12526,7 +12541,7 @@ color: #777777 !important;
         </div>
       </div>
       </div><!-- /them-sec about -->
-      <div class="ver">Mochi 字卡传讯 v3.26.607</div>
+      <div class="ver">Mochi 字卡传讯 v3.26.608</div>
       <div class="ver-credit">原版小红书@言序（1842523578）</div>
       <!-- v3.27.x：设置页底部防骗声明 -->
       <div class="set-alert">
@@ -12922,7 +12937,7 @@ color: #777777 !important;
             <div class="lic-hero-top">
               <div class="lic-title">Mochi 字卡传讯</div>
               <span class="lic-badge">原版</span>
-              <span class="lic-ver">v3.26.607</span>
+              <span class="lic-ver">v3.26.608</span>
             </div>
             <div class="lic-p">原创极简风情侣字卡传讯，不是小手机：黑白灰简约设计，数据全部保存在本地、无需联网；所有内容均为代码触发、按概率运行，联系方可主动发送聊天消息。代码从零编写并完全开源——本作即原版。</div>
             <!-- v3.26.x #648：原版口径澄清——唯一原版使用网站＋其他版本均为开放二传二改产生的二传/二改版 -->
@@ -16707,6 +16722,7 @@ color: #777777 !important;
             <button class="rm-view" data-view="flat" type="button">横屏平面</button>
           </div>
           <div class="rm-scene" id="room-scene">
+            <div class="rm-scene-art" id="rm-scene-art">
             <svg id="roomSvg" viewBox="0 0 1100 730" role="img" aria-label="立体房间">
               <defs>
                 <linearGradient id="rmWindowSky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#cbdcf0"/><stop offset="1" stop-color="#fae1c4"/></linearGradient>
@@ -16732,6 +16748,7 @@ color: #777777 !important;
               <g id="rmFlatFurnLayer"></g>
               <g id="rmFlatAvatarLayer"></g>
             </svg>
+            </div>
             <div class="rm-tint" id="rm-tint" aria-hidden="true"></div>
             <div class="rm-stars" id="rm-stars" aria-hidden="true"></div>
             <div class="rm-fx" id="rm-fx" aria-hidden="true"></div>
@@ -16744,6 +16761,7 @@ color: #777777 !important;
             <div class="rm-badge" id="rm-badge">ROOM 01 · 3D 晴日</div>
             <div class="rm-speech" id="rm-speech"></div>
             <div class="rm-hint">点地面走过去 · 拖家具调位置 · 点梦角聊聊天</div>
+            <div class="rm-rotate-tip">↻ 把手机横过来，小屋就是正的</div>
           </div>
           <div class="rm-status-row">
             <div class="rm-status" id="room-status">…</div>
@@ -82428,4 +82446,4 @@ if (window.__mochiLoaded) window.__mochiLoaded.push("desk-folders.js");
 </body>
 </html>
 
-<!-- __MOCHI_EOF__ my3zbbl7 -->
+<!-- __MOCHI_EOF__ my3zp3sb -->

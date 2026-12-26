@@ -1857,9 +1857,6 @@ on('rm-visitor', 'click', openVisitor);
 on('rm-achieve-btn', 'click', () => { renderAchievements(); openOv('rm-achieve-ov'); });
 window.addEventListener('resize', onViewportChange);
 window.addEventListener('orientationchange', () => setTimeout(onViewportChange, 250));
-document.addEventListener('fullscreenchange', () => {
-if (immersive && wantNativeFs && !document.fullscreenElement) exitImmersive();
-});
 bindOverlayClose('rm-ambience-ov', 'rm-ambience-close');
 const timeChips = $('rm-time-chips');
 if (timeChips) timeChips.addEventListener('click', (e) => {
@@ -2156,7 +2153,6 @@ const pool = isNight()
 return rnd(pool);
 }
 let immersive = false;
-let wantNativeFs = false;
 function isShortLandscape() { return window.innerHeight <= 560 && window.innerWidth > window.innerHeight; }
 function syncImmersiveOrientation() {
 const scene = $('room-scene');
@@ -2178,22 +2174,8 @@ state.selected = null;
 renderRoom();
 syncImmersiveOrientation();
 if (on) {
-if (!silent) {
-if (scene.requestFullscreen) {
-wantNativeFs = true;
-const p = scene.requestFullscreen({ navigationUI: 'hide' });
-if (p && p.catch) p.catch(function () { wantNativeFs = false; });
-}
-try {
-if (window.screen && screen.orientation && screen.orientation.lock) {
-const lp = screen.orientation.lock('landscape');
-if (lp && lp.catch) lp.catch(function () {});
-}
-} catch (e) {}
-toast('小屋铺满整屏，底部是小工具条；右上角可退出');
-}
+if (!silent) toast('小屋铺满整屏，底部是小工具条；右上角可退出');
 } else {
-wantNativeFs = false;
 if (!silent) {
 try { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen(); } catch (e) {}
 try { if (window.screen && screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (e) {}
