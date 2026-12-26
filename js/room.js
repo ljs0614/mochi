@@ -164,6 +164,7 @@ category: 'all',
 affection: 12,
 hugs: 0,
 visits: 0,
+visitorOff: false,
 visitedRooms: ['living'],
 claimedAchievements: [],
 ambience: { time: 'auto', weather: 'clear' },
@@ -296,6 +297,7 @@ s.category = categories.some((c) => c.id === raw.category) ? raw.category : 'all
 s.affection = tone(raw.affection, base.affection, 0, 99);
 s.hugs = tone(raw.hugs, base.hugs, 0, 99999);
 s.visits = tone(raw.visits, base.visits, 0, 99999);
+s.visitorOff = !!raw.visitorOff;
 const visited = (Array.isArray(raw.visitedRooms) ? raw.visitedRooms : []).filter((id) => roomCatalog[id]);
 s.visitedRooms = Array.from(new Set(['living', s.roomId].concat(visited)));
 s.claimedAchievements = (Array.isArray(raw.claimedAchievements) ? raw.claimedAchievements : [])
@@ -620,6 +622,7 @@ renderSelection();
 renderHomeProgress();
 renderAffection();
 renderAchievements();
+renderVisitorPanel();
 renderUndo();
 renderPlanCur();
 }
@@ -1078,7 +1081,23 @@ choices: [
 ];
 let currentGuest = null;
 let visitorTimer = null;
+function renderVisitorPanel() {
+const off = !!state.visitorOff;
+const btn = $('rm-visitor-toggle');
+if (btn) btn.textContent = off ? '开启访客' : '关闭访客';
+const note = $('rm-visitor-note');
+if (note) {
+note.textContent = off
+? '门口的灯关着：不会有人来敲门，随时可以再打开。'
+: '访客每 1~2 分钟可能来一次，接待会涨心动值和梦境币。';
+}
+const dot = $('rm-visitor-dot');
+if (dot) dot.hidden = off || !currentGuest;
+const btnFloat = $('rm-visitor');
+if (btnFloat && off) { btnFloat.hidden = true; btnFloat.classList.remove('show'); }
+}
 function showVisitor(guest) {
+if (state.visitorOff) return;
 currentGuest = guest;
 const btn = $('rm-visitor');
 const bubble = $('rm-visitor-bubble');
@@ -1106,14 +1125,31 @@ box.innerHTML = guest.choices.map((c, i) =>
 '<button class="rm-chip rm-guest-choice" type="button" data-choice="' + i + '">' + escapeHtml(c.label) + '</button>'
 ).join('');
 }
+renderVisitorPanel();
 }
 function openVisitor() {
+if (state.visitorOff && !currentGuest) {
+const t = $('rm-visitor-title');
+const l = $('rm-visitor-line');
+const a = $('rm-visitor-art');
+const r = $('rm-visitor-result');
+const box = $('rm-visitor-choices');
+if (t) t.textContent = '门口很安静';
+if (l) l.textContent = '访客已经关掉了，打开后才会有人来敲门。';
+if (a) a.textContent = '门';
+if (r) r.textContent = '';
+if (box) box.innerHTML = '';
+renderVisitorPanel();
+openOv('rm-visitor-ov');
+return;
+}
 if (!currentGuest) showVisitor(rnd(guestPool));
 renderVisitor();
 openOv('rm-visitor-ov');
 }
 function scheduleVisitor() {
 clearTimeout(visitorTimer);
+if (state.visitorOff) return;
 visitorTimer = setTimeout(() => {
 if (!document.hidden && !page.hidden && !currentGuest) {
 showVisitor(rnd(guestPool));
@@ -1121,6 +1157,31 @@ toast('门口好像有谁在等你');
 }
 scheduleVisitor();
 }, 55000 + Math.random() * 50000);
+}
+function toggleVisitorOff() {
+state.visitorOff = !state.visitorOff;
+if (state.visitorOff) {
+currentGuest = null;
+const btn = $('rm-visitor');
+if (btn) { btn.hidden = true; btn.classList.remove('show'); }
+const box = $('rm-visitor-choices');
+if (box) box.innerHTML = '';
+const t = $('rm-visitor-title');
+const l = $('rm-visitor-line');
+const a = $('rm-visitor-art');
+if (t) t.textContent = '门口很安静';
+if (l) l.textContent = '访客已经关掉了，打开后才会有人来敲门。';
+if (a) a.textContent = '门';
+clearTimeout(visitorTimer);
+visitorTimer = null;
+toast('已关闭访客，门口不会有人来敲门了');
+} else {
+scheduleVisitor();
+toast('已开启访客，晚一点可能有人来敲门');
+}
+renderVisitorPanel();
+saveNow();
+vib(10);
 }
 function takeVisitorChoice(index) {
 if (!currentGuest) return;
@@ -1881,6 +1942,7 @@ on('rm-visitor-choices', 'click', (e) => {
 const btn = e.target.closest('[data-choice]');
 if (btn) takeVisitorChoice(Number(btn.dataset.choice));
 });
+on('rm-visitor-toggle', 'click', toggleVisitorOff);
 bindOverlayClose('rm-achieve-ov', 'rm-achieve-close');
 on('rm-ach-grid', 'click', (e) => {
 const btn = e.target.closest('[data-achieve]');
@@ -2142,6 +2204,7 @@ renderShop();
 renderWardrobe();
 renderFocusLogs();
 syncAutoImmersive();
+scheduleVisitor();
 }
 renderUndo();
 });
