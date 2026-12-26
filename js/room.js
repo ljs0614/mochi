@@ -163,8 +163,6 @@ selected: null,
 category: 'all',
 affection: 12,
 hugs: 0,
-visits: 0,
-visitorOff: false,
 visitedRooms: ['living'],
 claimedAchievements: [],
 ambience: { time: 'auto', weather: 'clear' },
@@ -296,8 +294,6 @@ s.daily = raw.daily && typeof raw.daily === 'object' ? raw.daily : null;
 s.category = categories.some((c) => c.id === raw.category) ? raw.category : 'all';
 s.affection = tone(raw.affection, base.affection, 0, 99);
 s.hugs = tone(raw.hugs, base.hugs, 0, 99999);
-s.visits = tone(raw.visits, base.visits, 0, 99999);
-s.visitorOff = !!raw.visitorOff;
 const visited = (Array.isArray(raw.visitedRooms) ? raw.visitedRooms : []).filter((id) => roomCatalog[id]);
 s.visitedRooms = Array.from(new Set(['living', s.roomId].concat(visited)));
 s.claimedAchievements = (Array.isArray(raw.claimedAchievements) ? raw.claimedAchievements : [])
@@ -622,7 +618,6 @@ renderSelection();
 renderHomeProgress();
 renderAffection();
 renderAchievements();
-renderVisitorPanel();
 renderUndo();
 renderPlanCur();
 }
@@ -1045,175 +1040,6 @@ renderAchievements();
 saveNow();
 vib(12);
 }
-const guestPool = [
-{
-id: 'cat', glyph: '猫', name: '纸箱小猫', bubble: '喵…',
-line: '一只小猫叼着落叶蹲在门口，尾巴轻轻扫来扫去。',
-choices: [
-{ label: '摸摸它的头', affection: 4, result: '小猫眯起眼睛，在你脚边绕了一圈才走。' },
-{ label: '分它一块小鱼干（20 币）', cost: 20, affection: 8, result: '它把小鱼干叼走了，走之前回头看了你一眼。' }
-]
-},
-{
-id: 'neighbor', glyph: '满', name: '邻居小满', bubble: '刚出炉的哦',
-line: '小满抱着一盒刚烤好的曲奇，说刚好路过。',
-choices: [
-{ label: '收下曲奇', affection: 3, coins: 30, result: '曲奇还是温的，装在小熊纸袋里。' },
-{ label: '留她坐一会儿', affection: 6, result: '她坐在地毯上聊了很久，房间一下子热闹了。' }
-]
-},
-{
-id: 'postman', glyph: '邮', name: '雨里的邮差', bubble: '有你的信',
-line: '邮差把一封没有署名的信塞进门缝就跑了。',
-choices: [
-{ label: '马上拆开', affection: 2, coins: 50, result: '信里掉出一张旧车票和一句「要好好吃饭」。' },
-{ label: '先压在花瓶下面', affection: 4, result: '你把信压在花瓶下，想着晚一点再慢慢读。' }
-]
-},
-{
-id: 'flower', glyph: '花', name: '卖花的老婆婆', bubble: '要一枝吗',
-line: '老婆婆推着小车停在门口，篮子里是刚剪下的花。',
-choices: [
-{ label: '买一枝（30 币）', cost: 30, affection: 7, result: '你把花插进奶油小花瓶，房间立刻香了一点。' },
-{ label: '陪她聊两句', affection: 4, result: '她说了很多从前的事，走的时候笑得很开心。' }
-]
-}
-];
-let currentGuest = null;
-let visitorTimer = null;
-function renderVisitorPanel() {
-const off = !!state.visitorOff;
-const btn = $('rm-visitor-toggle');
-if (btn) btn.textContent = off ? '开启访客' : '关闭访客';
-const note = $('rm-visitor-note');
-if (note) {
-note.textContent = off
-? '门口的灯关着：不会有人来敲门，随时可以再打开。'
-: '访客每 1~2 分钟可能来一次，接待会涨心动值和梦境币。';
-}
-const dot = $('rm-visitor-dot');
-if (dot) dot.hidden = off || !currentGuest;
-const btnFloat = $('rm-visitor');
-if (btnFloat && off) { btnFloat.hidden = true; btnFloat.classList.remove('show'); }
-}
-function showVisitor(guest) {
-if (state.visitorOff) return;
-currentGuest = guest;
-const btn = $('rm-visitor');
-const bubble = $('rm-visitor-bubble');
-const face = $('rm-visitor-face');
-const dot = $('rm-visitor-dot');
-if (bubble) bubble.innerHTML = '<b>' + escapeHtml(guest.bubble) + '</b>' + escapeHtml(guest.name) + '在门口';
-if (face) face.textContent = guest.glyph;
-if (btn) { btn.hidden = false; btn.classList.add('show'); }
-if (dot) dot.hidden = false;
-}
-function renderVisitor() {
-const guest = currentGuest;
-if (!guest) return;
-const t = $('rm-visitor-title');
-const l = $('rm-visitor-line');
-const a = $('rm-visitor-art');
-const r = $('rm-visitor-result');
-if (t) t.textContent = guest.name;
-if (l) l.textContent = guest.line;
-if (a) a.textContent = guest.glyph;
-if (r) r.textContent = '';
-const box = $('rm-visitor-choices');
-if (box) {
-box.innerHTML = guest.choices.map((c, i) =>
-'<button class="rm-chip rm-guest-choice" type="button" data-choice="' + i + '">' + escapeHtml(c.label) + '</button>'
-).join('');
-}
-renderVisitorPanel();
-}
-function openVisitor() {
-if (state.visitorOff && !currentGuest) {
-const t = $('rm-visitor-title');
-const l = $('rm-visitor-line');
-const a = $('rm-visitor-art');
-const r = $('rm-visitor-result');
-const box = $('rm-visitor-choices');
-if (t) t.textContent = '门口很安静';
-if (l) l.textContent = '访客已经关掉了，打开后才会有人来敲门。';
-if (a) a.textContent = '门';
-if (r) r.textContent = '';
-if (box) box.innerHTML = '';
-renderVisitorPanel();
-openOv('rm-visitor-ov');
-return;
-}
-if (!currentGuest) showVisitor(rnd(guestPool));
-renderVisitor();
-openOv('rm-visitor-ov');
-}
-function scheduleVisitor() {
-clearTimeout(visitorTimer);
-if (state.visitorOff) return;
-visitorTimer = setTimeout(() => {
-if (!document.hidden && !page.hidden && !currentGuest) {
-showVisitor(rnd(guestPool));
-toast('门口好像有谁在等你');
-}
-scheduleVisitor();
-}, 55000 + Math.random() * 50000);
-}
-function toggleVisitorOff() {
-state.visitorOff = !state.visitorOff;
-if (state.visitorOff) {
-currentGuest = null;
-const btn = $('rm-visitor');
-if (btn) { btn.hidden = true; btn.classList.remove('show'); }
-const box = $('rm-visitor-choices');
-if (box) box.innerHTML = '';
-const t = $('rm-visitor-title');
-const l = $('rm-visitor-line');
-const a = $('rm-visitor-art');
-if (t) t.textContent = '门口很安静';
-if (l) l.textContent = '访客已经关掉了，打开后才会有人来敲门。';
-if (a) a.textContent = '门';
-clearTimeout(visitorTimer);
-visitorTimer = null;
-toast('已关闭访客，门口不会有人来敲门了');
-} else {
-scheduleVisitor();
-toast('已开启访客，晚一点可能有人来敲门');
-}
-renderVisitorPanel();
-saveNow();
-vib(10);
-}
-function takeVisitorChoice(index) {
-if (!currentGuest) return;
-const guest = currentGuest;
-const choice = guest.choices[index];
-if (!choice) return;
-if (choice.cost && state.coins < choice.cost) { toast('梦境币不太够，换一种方式招待吧'); return; }
-if (choice.cost) state.coins -= choice.cost;
-if (choice.coins) state.coins += choice.coins;
-state.visits += 1;
-addAffection(choice.affection || 0);
-recordGoal('interact');
-const r = $('rm-visitor-result');
-if (r) {
-r.textContent = choice.result
-+ (choice.coins ? ' · 收到 ' + choice.coins + ' 梦境币' : '')
-+ (choice.cost ? ' · 花掉 ' + choice.cost + ' 梦境币' : '');
-}
-const box = $('rm-visitor-choices');
-if (box) box.innerHTML = '';
-toast('接待了' + guest.name + '，心动值 +' + (choice.affection || 0));
-currentGuest = null;
-const btn = $('rm-visitor');
-if (btn) { btn.hidden = true; btn.classList.remove('show'); }
-const dot = $('rm-visitor-dot');
-if (dot) dot.hidden = true;
-renderHomeProgress();
-renderAchievements();
-scheduleVisitor();
-saveNow();
-vib(14);
-}
 const achievementCatalog = [
 { id: 'first-focus', icon: '✦', name: '第一段专注', desc: '完成一次陪伴计时', reward: 60, check: () => state.focusLogs.length >= 1 },
 { id: 'full-room', icon: '⌂', name: '住满了', desc: '房间摆出 6 件家具', reward: 70, check: () => state.placed.length >= 6 },
@@ -1221,7 +1047,6 @@ const achievementCatalog = [
 { id: 'explorer', icon: '☁', name: '走遍小屋', desc: '四个房间都去过', reward: 90, check: () => state.visitedRooms.length >= 4 },
 { id: 'cozy-heart', icon: '♥', name: '心动满分', desc: '小屋心动值达到 80', reward: 120, check: () => comfortOf() >= 80 },
 { id: 'dresser', icon: '✿', name: '搭配收藏', desc: '收藏一套穿搭', reward: 50, check: () => state.savedLooks.some(Boolean) },
-{ id: 'host', icon: '✉', name: '好客的人', desc: '接待 3 位访客', reward: 70, check: () => state.visits >= 3 },
 { id: 'lamplight', icon: '☾', name: '留一盏灯', desc: '点亮房间里的灯', reward: 40, check: () => state.placed.some((o) => (o.id === 'lamp' || o.id === 'mushroom') && o.active) },
 { id: 'warm-hug', icon: '♡', name: '抱够了', desc: '和梦角抱抱 3 次', reward: 50, check: () => state.hugs >= 3 }
 ];
@@ -1266,10 +1091,10 @@ function openOv(id) { const el = $(id); if (el) el.hidden = false; }
 function closeOv(id) { const el = $(id); if (el) el.hidden = true; }
 function closeAllOv() {
 ['rm-shop-ov', 'rm-wardrobe-ov', 'rm-map-ov', 'rm-deco-ov', 'rm-focus-ov', 'rm-sense-ov', 'rm-info-ov',
-'rm-ambience-ov', 'rm-visitor-ov', 'rm-achieve-ov'].forEach(closeOv);
+'rm-ambience-ov', 'rm-achieve-ov'].forEach(closeOv);
 }
 function closeTopOv() {
-const ids = ['rm-achieve-ov', 'rm-visitor-ov', 'rm-ambience-ov', 'rm-info-ov', 'rm-sense-ov', 'rm-focus-ov',
+const ids = ['rm-achieve-ov', 'rm-ambience-ov', 'rm-info-ov', 'rm-sense-ov', 'rm-focus-ov',
 'rm-deco-ov', 'rm-map-ov', 'rm-wardrobe-ov', 'rm-shop-ov'];
 for (let i = 0; i < ids.length; i++) {
 const el = $(ids[i]);
@@ -1913,8 +1738,6 @@ saveNow();
 });
 on('rm-hug-btn', 'click', hugPartner);
 on('rm-ambience-btn', 'click', openAmbience);
-on('rm-visitor-tool', 'click', openVisitor);
-on('rm-visitor', 'click', openVisitor);
 on('rm-achieve-btn', 'click', () => { renderAchievements(); openOv('rm-achieve-ov'); });
 window.addEventListener('resize', onViewportChange);
 window.addEventListener('orientationchange', () => setTimeout(onViewportChange, 250));
@@ -1937,12 +1760,6 @@ renderAmbience();
 saveNow();
 toast('窗外天气：' + weatherLabels[chip.dataset.weather]);
 });
-bindOverlayClose('rm-visitor-ov', 'rm-visitor-close');
-on('rm-visitor-choices', 'click', (e) => {
-const btn = e.target.closest('[data-choice]');
-if (btn) takeVisitorChoice(Number(btn.dataset.choice));
-});
-on('rm-visitor-toggle', 'click', toggleVisitorOff);
 bindOverlayClose('rm-achieve-ov', 'rm-achieve-close');
 on('rm-ach-grid', 'click', (e) => {
 const btn = e.target.closest('[data-achieve]');
@@ -2195,16 +2012,12 @@ ensureDaily();
 applyRoomData(state.rooms[state.roomId] || defaultRooms()[state.roomId]);
 resetAvatarActors();
 closeAllOv();
-currentGuest = null;
-const vb = $('rm-visitor');
-if (vb) { vb.hidden = true; vb.classList.remove('show'); }
 if (!page.hidden) {
 renderRoom();
 renderShop();
 renderWardrobe();
 renderFocusLogs();
 syncAutoImmersive();
-scheduleVisitor();
 }
 renderUndo();
 });
@@ -2283,7 +2096,6 @@ renderFocusLogs();
 updateTimerUI();
 renderAchievements();
 syncAutoImmersive();
-scheduleVisitor();
 saveNow();
 setTimeout(() => { if (!page.hidden) showPartnerSpeech(introLine()); }, 520);
 }
@@ -2309,7 +2121,6 @@ renderFocusLogs();
 updateTimerUI();
 bindAll();
 setInterval(tickAvatars, 1000);
-scheduleVisitor();
 window.openRoom = openRoom;
 window.closeRoom = closeRoom;
 window.__roomState = function () {

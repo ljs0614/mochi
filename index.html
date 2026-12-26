@@ -9859,30 +9859,6 @@ width: 7px; height: 7px; border-radius: 50%;
 background: #e0899a; box-shadow: 0 0 0 2px #fffaf7;
 }
 .rm-dot[hidden] { display: none; }
-.rm-visitor {
-position: absolute; right: 5%; bottom: 26%; z-index: 5;
-display: flex; align-items: flex-end; gap: 8px;
-border: 0; background: transparent; padding: 0; cursor: pointer;
-}
-.rm-visitor[hidden] { display: none; }
-.rm-visitor.show { animation: rmRise .3s ease; }
-.rm-visitor-bubble {
-background: rgba(255,253,251,.96); border: 1px solid #fff;
-border-radius: 16px 16px 4px 16px; padding: 8px 11px;
-font-size: 10.5px; line-height: 1.5; color: #7c6a76;
-box-shadow: 0 10px 26px rgba(80,58,72,.16);
-max-width: 170px; text-align: left;
-}
-.rm-visitor-bubble b { display: block; font-size: 11.5px; margin-bottom: 2px; color: #6d5a67; }
-.rm-visitor-face {
-flex: 0 0 auto; width: 46px; height: 46px; border-radius: 50%;
-display: grid; place-items: center; font-size: 18px; color: #fff;
-background: linear-gradient(160deg, #ebc9d3, #c9bede);
-border: 2px solid #fff; box-shadow: 0 8px 22px rgba(80,58,72,.16);
-animation: rmVisitorBob 2.4s ease-in-out infinite;
-}
-@keyframes rmVisitorBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
-@keyframes rmRise { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 .rm-status-row { display: flex; align-items: center; gap: 8px; }
 .rm-status-row .rm-status { flex: 1 1 auto; min-width: 0; text-align: left; }
 .rm-hug {
@@ -9939,17 +9915,6 @@ border: 1px solid rgba(94,70,87,.12); border-radius: 11px;
 background: #fff; color: #7a6773; font-size: 11px; font-family: inherit; cursor: pointer;
 }
 .rm-chip.active { background: #eee8f5; border-color: #d7c9e4; color: #715d80; font-weight: 650; }
-.rm-guest {
-width: 84px; height: 84px; margin: 6px auto 14px; border-radius: 50%;
-display: grid; place-items: center; font-size: 31px; color: #fff;
-background: linear-gradient(160deg, #e8c6d0, #c8bddc);
-border: 6px solid rgba(255,255,255,.9); box-shadow: 0 12px 28px rgba(88,61,79,.14);
-}
-.rm-guest-choices { display: flex; flex-direction: column; gap: 8px; margin-bottom: 6px; }
-.rm-guest-choice { width: 100%; text-align: left; min-height: 40px; }
-.rm-note-row { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
-.rm-visit-note { flex: 1 1 auto; min-width: 0; margin: 0; font-size: 9.5px; color: #958692; line-height: 1.6; }
-.rm-note-row .rm-soft { flex: 0 0 auto; min-height: 32px; padding: 0 12px; font-size: 10.5px; }
 .rm-ach-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
 .rm-ach {
 display: flex; align-items: center; gap: 8px;
@@ -10018,7 +9983,6 @@ align-items: center; justify-content: center; padding: 8px;
 flex: 0 0 auto; width: min(560px, 94vw); max-height: 92dvh; border-radius: 22px;
 }
 #page-room.immersive .rm-toast { z-index: 138; }
-#page-room.immersive .rm-scene.rm-immersive .rm-visitor { bottom: 96px; }
 #page-room.immersive .rm-scene.rm-immersive .rm-full-exit { z-index: 132; }
 .rm-progress {
 padding: 13px 14px; border-radius: 22px;
@@ -12475,7 +12439,7 @@ color: #777777 !important;
         <div class="set-row" id="row-changelog">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 12c0-5.5 3.5-10 10-10 3.7 0 7 2 8.8 5M22 12c0 5.5-3.5 10-10 10-3.7 0-7-2-8.8-5"/></svg></div>
           <div class="txt">版本与更新<span class="sub">当前版本 · 一键更新到最新（更新摘要见开屏公告）</span></div>
-          <div class="val" id="about-ver-val">v3.26.609</div>
+          <div class="val" id="about-ver-val">v3.26.610</div>
           <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></div>
         </div>
         <!-- #606 开源与致谢：开源/私有部署说明 + 灵感来源与致谢（内容与功能介绍页同源，做成独立入口） -->
@@ -12544,7 +12508,7 @@ color: #777777 !important;
         </div>
       </div>
       </div><!-- /them-sec about -->
-      <div class="ver">Mochi 字卡传讯 v3.26.609</div>
+      <div class="ver">Mochi 字卡传讯 v3.26.610</div>
       <div class="ver-credit">原版小红书@言序（1842523578）</div>
       <!-- v3.27.x：设置页底部防骗声明 -->
       <div class="set-alert">
@@ -12940,7 +12904,7 @@ color: #777777 !important;
             <div class="lic-hero-top">
               <div class="lic-title">Mochi 字卡传讯</div>
               <span class="lic-badge">原版</span>
-              <span class="lic-ver">v3.26.609</span>
+              <span class="lic-ver">v3.26.610</span>
             </div>
             <div class="lic-p">原创极简风情侣字卡传讯，不是小手机：黑白灰简约设计，数据全部保存在本地、无需联网；所有内容均为代码触发、按概率运行，联系方可主动发送聊天消息。代码从零编写并完全开源——本作即原版。</div>
             <!-- v3.26.x #648：原版口径澄清——唯一原版使用网站＋其他版本均为开放二传二改产生的二传/二改版 -->
@@ -16755,10 +16719,6 @@ color: #777777 !important;
             <div class="rm-tint" id="rm-tint" aria-hidden="true"></div>
             <div class="rm-stars" id="rm-stars" aria-hidden="true"></div>
             <div class="rm-fx" id="rm-fx" aria-hidden="true"></div>
-            <button class="rm-visitor" id="rm-visitor" type="button" aria-label="门口有访客，去接待" hidden>
-              <span class="rm-visitor-bubble" id="rm-visitor-bubble"><b>叩叩…</b>门口好像有人</span>
-              <span class="rm-visitor-face" id="rm-visitor-face">客</span>
-            </button>
             <button class="rm-mini rm-full-btn" id="rm-full-btn" type="button" aria-label="横屏全屏">⛶ 全屏</button>
             <button class="rm-mini rm-full-exit" id="rm-full-exit" type="button" hidden>✕ 退出全屏</button>
             <div class="rm-badge" id="rm-badge">ROOM 01 · 3D 晴日</div>
@@ -16788,7 +16748,6 @@ color: #777777 !important;
           <button id="room-btn-sense" type="button">💫 感应</button>
           <button id="room-btn-deco" type="button">🎨 装扮</button>
           <button id="rm-ambience-btn" type="button">🕯 氛围</button>
-          <button id="rm-visitor-tool" type="button">🚪 访客<span class="rm-dot" id="rm-visitor-dot" hidden></span></button>
           <button id="rm-achieve-btn" type="button">🏅 成就<span class="rm-dot" id="rm-achieve-dot" hidden></span></button>
         </div>
 
@@ -17046,24 +17005,6 @@ color: #777777 !important;
             <button class="rm-chip" data-weather="petals" type="button">落花</button>
           </div>
           <p class="rm-trial" id="rm-ambience-note"></p>
-        </section>
-      </div>
-
-      <div class="rm-ov" id="rm-visitor-ov" hidden>
-        <section class="rm-sheet" role="dialog" aria-modal="true" aria-label="门口访客">
-          <button class="rm-x" id="rm-visitor-close" type="button" aria-label="关闭">✕</button>
-          <div class="rm-sheet-head">
-            <div class="rm-eyebrow">A LITTLE VISIT</div>
-            <h2 id="rm-visitor-title">门口有人</h2>
-            <p id="rm-visitor-line">有人在门口轻轻敲了敲。</p>
-          </div>
-          <div class="rm-guest" id="rm-visitor-art">客</div>
-          <div class="rm-guest-choices" id="rm-visitor-choices"></div>
-          <p class="rm-trial" id="rm-visitor-result"></p>
-          <div class="rm-note-row">
-            <p class="rm-visit-note" id="rm-visitor-note"></p>
-            <button class="rm-soft" id="rm-visitor-toggle" type="button">关闭访客</button>
-          </div>
         </section>
       </div>
 
@@ -82453,4 +82394,4 @@ if (window.__mochiLoaded) window.__mochiLoaded.push("desk-folders.js");
 </body>
 </html>
 
-<!-- __MOCHI_EOF__ my3zzzuk -->
+<!-- __MOCHI_EOF__ my40c07q -->
