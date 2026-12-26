@@ -5747,13 +5747,23 @@
               <g id="rmFlatFurnLayer"></g>
               <g id="rmFlatAvatarLayer"></g>
             </svg>
+            <div class="rm-tint" id="rm-tint" aria-hidden="true"></div>
+            <div class="rm-stars" id="rm-stars" aria-hidden="true"></div>
+            <div class="rm-fx" id="rm-fx" aria-hidden="true"></div>
+            <button class="rm-visitor" id="rm-visitor" type="button" aria-label="门口有访客，去接待" hidden>
+              <span class="rm-visitor-bubble" id="rm-visitor-bubble"><b>叩叩…</b>门口好像有人</span>
+              <span class="rm-visitor-face" id="rm-visitor-face">客</span>
+            </button>
             <button class="rm-mini rm-full-btn" id="rm-full-btn" type="button" aria-label="横屏全屏">⛶ 全屏</button>
             <button class="rm-mini rm-full-exit" id="rm-full-exit" type="button" hidden>✕ 退出全屏</button>
             <div class="rm-badge" id="rm-badge">ROOM 01 · 3D 晴日</div>
             <div class="rm-speech" id="rm-speech"></div>
             <div class="rm-hint">点地面走过去 · 拖家具调位置 · 点梦角聊聊天</div>
           </div>
-          <div class="rm-status" id="room-status">…</div>
+          <div class="rm-status-row">
+            <div class="rm-status" id="room-status">…</div>
+            <button class="rm-hug" id="rm-hug-btn" type="button" title="抱一抱会提高心动值">抱抱 ♡</button>
+          </div>
           <div class="rm-sel" id="rm-sel" hidden>
             <span class="rm-sel-name" id="rm-sel-name">家具</span>
             <button class="rm-mini" id="rm-use-btn" type="button">使用</button>
@@ -5771,6 +5781,9 @@
           <button id="rm-wish-btn" type="button">⭐ 心愿</button>
           <button id="room-btn-sense" type="button">💫 感应</button>
           <button id="room-btn-deco" type="button">🎨 装扮</button>
+          <button id="rm-ambience-btn" type="button">🕯 氛围</button>
+          <button id="rm-visitor-tool" type="button">🚪 访客<span class="rm-dot" id="rm-visitor-dot" hidden></span></button>
+          <button id="rm-achieve-btn" type="button">🏅 成就<span class="rm-dot" id="rm-achieve-dot" hidden></span></button>
         </div>
 
         <section class="rm-progress" id="rm-wish" aria-label="小屋心动值与今日小心愿">
@@ -5780,6 +5793,7 @@
               <strong>小屋心动值</strong>
               <p id="rm-comfort-note">每一件喜欢的家具，都让这里更像家</p>
             </div>
+            <div class="rm-affection" title="心动值：抱一抱、接待访客都会让它变高">♡ <span id="rm-affection">12</span></div>
             <div class="rm-comfort-score"><span id="rm-comfort-score">0</span><small> / 100</small></div>
           </div>
           <div class="rm-track" aria-hidden="true"><i id="rm-comfort-fill" style="width:0%"></i></div>
@@ -5999,6 +6013,60 @@
           </div>
           <div class="rm-info-body" id="rm-info-body"></div>
           <button class="rm-primary rm-block" id="rm-info-ok" type="button">好</button>
+        </section>
+      </div>
+
+      <div class="rm-ov" id="rm-ambience-ov" hidden>
+        <section class="rm-sheet" role="dialog" aria-modal="true" aria-label="房间氛围">
+          <button class="rm-x" id="rm-ambience-close" type="button" aria-label="关闭">✕</button>
+          <div class="rm-sheet-head">
+            <div class="rm-eyebrow">ROOM MOOD</div>
+            <h2>房间氛围</h2>
+            <p>换个时段和天气，房间的光就不一样了</p>
+          </div>
+          <h3 class="rm-h3">时段</h3>
+          <div class="rm-chips" id="rm-time-chips">
+            <button class="rm-chip" data-time="auto" type="button">跟随时间</button>
+            <button class="rm-chip" data-time="dawn" type="button">清晨</button>
+            <button class="rm-chip" data-time="day" type="button">白日</button>
+            <button class="rm-chip" data-time="dusk" type="button">黄昏</button>
+            <button class="rm-chip" data-time="night" type="button">夜晚</button>
+          </div>
+          <h3 class="rm-h3">天气</h3>
+          <div class="rm-chips" id="rm-weather-chips">
+            <button class="rm-chip" data-weather="clear" type="button">晴朗</button>
+            <button class="rm-chip" data-weather="rain" type="button">小雨</button>
+            <button class="rm-chip" data-weather="snow" type="button">落雪</button>
+            <button class="rm-chip" data-weather="petals" type="button">落花</button>
+          </div>
+          <p class="rm-trial" id="rm-ambience-note"></p>
+        </section>
+      </div>
+
+      <div class="rm-ov" id="rm-visitor-ov" hidden>
+        <section class="rm-sheet" role="dialog" aria-modal="true" aria-label="门口访客">
+          <button class="rm-x" id="rm-visitor-close" type="button" aria-label="关闭">✕</button>
+          <div class="rm-sheet-head">
+            <div class="rm-eyebrow">A LITTLE VISIT</div>
+            <h2 id="rm-visitor-title">门口有人</h2>
+            <p id="rm-visitor-line">有人在门口轻轻敲了敲。</p>
+          </div>
+          <div class="rm-guest" id="rm-visitor-art">客</div>
+          <div class="rm-guest-choices" id="rm-visitor-choices"></div>
+          <p class="rm-trial" id="rm-visitor-result"></p>
+        </section>
+      </div>
+
+      <div class="rm-ov" id="rm-achieve-ov" hidden>
+        <section class="rm-sheet" role="dialog" aria-modal="true" aria-label="小屋成就">
+          <button class="rm-x" id="rm-achieve-close" type="button" aria-label="关闭">✕</button>
+          <div class="rm-sheet-head">
+            <div class="rm-eyebrow">LITTLE ACHIEVEMENTS</div>
+            <h2>小屋成就</h2>
+            <p>慢慢收集，每一条都是你们一起生活的痕迹</p>
+          </div>
+          <div class="rm-ach-grid" id="rm-ach-grid"></div>
+          <p class="rm-trial" id="rm-ach-note"></p>
         </section>
       </div>
 

@@ -177,7 +177,15 @@
     focusLogs: [],
     daily: null,
     selected: null,
-    category: 'all'
+    category: 'all',
+    // 小游戏化：心动值 / 抱抱 / 访客 / 成就 / 氛围 / 横屏铺满偏好
+    affection: 12,
+    hugs: 0,
+    visits: 0,
+    visitedRooms: ['living'],
+    claimedAchievements: [],
+    ambience: { time: 'auto', weather: 'clear' },
+    immersivePref: 'auto'
   };
 
   // 四间屋子的默认布置（各自不同，不是同背景换家具）
@@ -308,6 +316,20 @@
       }));
     s.daily = raw.daily && typeof raw.daily === 'object' ? raw.daily : null;
     s.category = categories.some((c) => c.id === raw.category) ? raw.category : 'all';
+    s.affection = tone(raw.affection, base.affection, 0, 99);
+    s.hugs = tone(raw.hugs, base.hugs, 0, 99999);
+    s.visits = tone(raw.visits, base.visits, 0, 99999);
+    const visited = (Array.isArray(raw.visitedRooms) ? raw.visitedRooms : []).filter((id) => roomCatalog[id]);
+    s.visitedRooms = Array.from(new Set(['living', s.roomId].concat(visited)));
+    s.claimedAchievements = (Array.isArray(raw.claimedAchievements) ? raw.claimedAchievements : [])
+      .filter((id) => typeof id === 'string')
+      .slice(0, 60);
+    const amb = raw.ambience && typeof raw.ambience === 'object' ? raw.ambience : {};
+    s.ambience = {
+      time: ['auto', 'dawn', 'day', 'dusk', 'night'].indexOf(amb.time) >= 0 ? amb.time : 'auto',
+      weather: ['clear', 'rain', 'snow', 'petals'].indexOf(amb.weather) >= 0 ? amb.weather : 'clear'
+    };
+    s.immersivePref = ['auto', 'on', 'off'].indexOf(raw.immersivePref) >= 0 ? raw.immersivePref : 'auto';
     s.selected = null;
     delete s.avatars;
     return s;
@@ -636,11 +658,12 @@
     Array.prototype.forEach.call(document.querySelectorAll('#rm-view-switch .rm-view'), (b) => {
       b.classList.toggle('active', b.dataset.view === state.view);
     });
-    const badge = $('rm-badge');
-    if (badge) badge.textContent = room.code + ' · ' + (state.view === 'iso' ? '3D ' + room.atm : '横屏 · ' + room.atm);
+    renderAmbience();
     renderAvatars();
     renderSelection();
     renderHomeProgress();
+    renderAffection();
+    renderAchievements();
     renderUndo();
     renderPlanCur();
   }
@@ -675,6 +698,7 @@
     if (!roomCatalog[roomId] || roomId === state.roomId) { closeOv('rm-map-ov'); return; }
     syncCurrentRoom();
     state.roomId = roomId;
+    if (state.visitedRooms.indexOf(roomId) < 0) state.visitedRooms.push(roomId);
     applyRoomData(state.rooms[roomId] || defaultRooms()[roomId]);
     resetAvatarActors();
     closeOv('rm-map-ov');
@@ -975,14 +999,281 @@
     saveState();
   }
 
+  // ---- 氛围：时段 / 天气（只影响光感与窗外粒子，不动家具与存档布置） ----
+  const periodShort = { dawn: '清晨', day: '午后', dusk: '黄昏', night: '夜晚' };
+  const periodNotes = {
+    dawn: '天刚亮，光是淡淡的橘色',
+    day: '午后的光很轻，落在木地板上',
+    dusk: '太阳慢慢偏西，房间整个暖了起来',
+    night: '夜里点一盏灯，就很安心'
+  };
+  const weatherLabels = { clear: '晴朗', rain: '小雨', snow: '落雪', petals: '落花' };
+  const weatherNotes = {
+    clear: '窗外的天很干净',
+    rain: '雨声把房间衬得更安静',
+    snow: '雪落在窗外，屋里很暖',
+    petals: '有几片花瓣被风吹了进来'
+  };
+  function currentPeriod() {
+    const h = new Date().getHours();
+    if (h < 6) return 'night';
+    if (h < 9) return 'dawn';
+    if (h < 17) return 'day';
+    if (h < 20) return 'dusk';
+    return 'night';
+  }
+  function activePeriod() { return state.ambience.time === 'auto' ? currentPeriod() : state.ambience.time; }
+  function renderAmbience() {
+    const scene = $('room-scene');
+    if (!scene) return;
+    const period = activePeriod();
+    const weather = state.ambience.weather;
+    scene.dataset.period = period;
+    scene.dataset.weather = weather;
+    const fx = $('rm-fx');
+    if (fx) {
+      const count = weather === 'clear' ? 0 : weather === 'rain' ? 26 : weather === 'snow' ? 20 : 14;
+      const parts = [];
+      for (let i = 0; i < count; i++) {
+        const round = weather !== 'rain';
+        const size = round ? (weather === 'snow' ? 3 + Math.random() * 4 : 6 + Math.random() * 5) : 0;
+        const dur = weather === 'rain' ? 1.3 + Math.random() * .9 : weather === 'snow' ? 8 + Math.random() * 6 : 9 + Math.random() * 6;
+        parts.push('<i class="rm-fx-i ' + weather + '" style="left:' + (Math.random() * 100).toFixed(1) + '%;'
+          + 'width:' + (round ? size.toFixed(1) : '1.5') + 'px;height:' + (round ? size.toFixed(1) : (10 + Math.random() * 12).toFixed(0)) + 'px;'
+          + 'animation-duration:' + dur.toFixed(1) + 's;animation-delay:' + (-Math.random() * dur).toFixed(1) + 's;'
+          + '--drift:' + ((Math.random() - .5) * 110).toFixed(0) + 'px;'
+          + 'opacity:' + (weather === 'rain' ? .5 + Math.random() * .35 : .55 + Math.random() * .45).toFixed(2) + '"></i>');
+      }
+      fx.innerHTML = parts.join('');
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('#rm-time-chips .rm-chip'), (c) => {
+      c.classList.toggle('active', c.dataset.time === state.ambience.time);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('#rm-weather-chips .rm-chip'), (c) => {
+      c.classList.toggle('active', c.dataset.weather === weather);
+    });
+    const note = $('rm-ambience-note');
+    if (note) note.textContent = periodNotes[period] + ' · ' + weatherNotes[weather];
+    const badge = $('rm-badge');
+    if (badge) {
+      const room = roomCatalog[state.roomId] || roomCatalog.living;
+      badge.textContent = room.code + ' · ' + (state.view === 'iso' ? '3D' : '横屏') + ' · '
+        + periodShort[period] + weatherLabels[weather] + ' · ♡ ' + state.affection;
+    }
+  }
+  function openAmbience() { renderAmbience(); openOv('rm-ambience-ov'); }
+
+  // ---- 心动值（抱一抱 / 接待访客升高，与心愿、成就联动） ----
+  function renderAffection() {
+    const el = $('rm-affection');
+    if (el) el.textContent = state.affection;
+  }
+  function addAffection(amount) {
+    state.affection = Math.max(0, Math.min(99, state.affection + amount));
+    renderAffection();
+    renderAchievements();
+    saveState();
+  }
+  function floatHearts(clientX, clientY) {
+    for (let i = 0; i < 5; i++) {
+      const heart = document.createElement('span');
+      heart.className = 'rm-heart';
+      heart.textContent = i % 2 ? '♡' : '✦';
+      heart.style.left = (clientX + (Math.random() - .5) * 40) + 'px';
+      heart.style.top = (clientY - 6) + 'px';
+      heart.style.setProperty('--dx', ((Math.random() - .5) * 70).toFixed(0) + 'px');
+      document.body.appendChild(heart);
+      setTimeout(() => { if (heart.parentNode) heart.parentNode.removeChild(heart); }, 1150);
+    }
+  }
+  let lastHugAt = 0;
+  function hugPartner(evt) {
+    if (Date.now() - lastHugAt < 1200) return;
+    lastHugAt = Date.now();
+    state.hugs += 1;
+    addAffection(2);
+    recordGoal('interact');
+    showPartnerSpeech(rnd(['“诶…抱抱收到了。”', '“再抱久一点点也可以。”', '“今天也很想被这样抱着。”']));
+    if (evt && typeof evt.clientX === 'number') floatHearts(evt.clientX, evt.clientY);
+    toast('抱了抱' + pn() + '，心动值 +2（现在 ' + state.affection + '）');
+    renderAchievements();
+    saveNow();
+    vib(12);
+  }
+
+  // ---- 门口访客（随机上门，选项影响心动值与梦境币） ----
+  const guestPool = [
+    {
+      id: 'cat', glyph: '猫', name: '纸箱小猫', bubble: '喵…',
+      line: '一只小猫叼着落叶蹲在门口，尾巴轻轻扫来扫去。',
+      choices: [
+        { label: '摸摸它的头', affection: 4, result: '小猫眯起眼睛，在你脚边绕了一圈才走。' },
+        { label: '分它一块小鱼干（20 币）', cost: 20, affection: 8, result: '它把小鱼干叼走了，走之前回头看了你一眼。' }
+      ]
+    },
+    {
+      id: 'neighbor', glyph: '满', name: '邻居小满', bubble: '刚出炉的哦',
+      line: '小满抱着一盒刚烤好的曲奇，说刚好路过。',
+      choices: [
+        { label: '收下曲奇', affection: 3, coins: 30, result: '曲奇还是温的，装在小熊纸袋里。' },
+        { label: '留她坐一会儿', affection: 6, result: '她坐在地毯上聊了很久，房间一下子热闹了。' }
+      ]
+    },
+    {
+      id: 'postman', glyph: '邮', name: '雨里的邮差', bubble: '有你的信',
+      line: '邮差把一封没有署名的信塞进门缝就跑了。',
+      choices: [
+        { label: '马上拆开', affection: 2, coins: 50, result: '信里掉出一张旧车票和一句「要好好吃饭」。' },
+        { label: '先压在花瓶下面', affection: 4, result: '你把信压在花瓶下，想着晚一点再慢慢读。' }
+      ]
+    },
+    {
+      id: 'flower', glyph: '花', name: '卖花的老婆婆', bubble: '要一枝吗',
+      line: '老婆婆推着小车停在门口，篮子里是刚剪下的花。',
+      choices: [
+        { label: '买一枝（30 币）', cost: 30, affection: 7, result: '你把花插进奶油小花瓶，房间立刻香了一点。' },
+        { label: '陪她聊两句', affection: 4, result: '她说了很多从前的事，走的时候笑得很开心。' }
+      ]
+    }
+  ];
+  let currentGuest = null;
+  let visitorTimer = null;
+  function showVisitor(guest) {
+    currentGuest = guest;
+    const btn = $('rm-visitor');
+    const bubble = $('rm-visitor-bubble');
+    const face = $('rm-visitor-face');
+    const dot = $('rm-visitor-dot');
+    if (bubble) bubble.innerHTML = '<b>' + escapeHtml(guest.bubble) + '</b>' + escapeHtml(guest.name) + '在门口';
+    if (face) face.textContent = guest.glyph;
+    if (btn) { btn.hidden = false; btn.classList.add('show'); }
+    if (dot) dot.hidden = false;
+  }
+  function renderVisitor() {
+    const guest = currentGuest;
+    if (!guest) return;
+    const t = $('rm-visitor-title');
+    const l = $('rm-visitor-line');
+    const a = $('rm-visitor-art');
+    const r = $('rm-visitor-result');
+    if (t) t.textContent = guest.name;
+    if (l) l.textContent = guest.line;
+    if (a) a.textContent = guest.glyph;
+    if (r) r.textContent = '';
+    const box = $('rm-visitor-choices');
+    if (box) {
+      box.innerHTML = guest.choices.map((c, i) =>
+        '<button class="rm-chip rm-guest-choice" type="button" data-choice="' + i + '">' + escapeHtml(c.label) + '</button>'
+      ).join('');
+    }
+  }
+  function openVisitor() {
+    if (!currentGuest) showVisitor(rnd(guestPool));
+    renderVisitor();
+    openOv('rm-visitor-ov');
+  }
+  function scheduleVisitor() {
+    clearTimeout(visitorTimer);
+    visitorTimer = setTimeout(() => {
+      if (!document.hidden && !page.hidden && !currentGuest) {
+        showVisitor(rnd(guestPool));
+        toast('门口好像有谁在等你');
+      }
+      scheduleVisitor();
+    }, 55000 + Math.random() * 50000);
+  }
+  function takeVisitorChoice(index) {
+    if (!currentGuest) return;
+    const guest = currentGuest;
+    const choice = guest.choices[index];
+    if (!choice) return;
+    if (choice.cost && state.coins < choice.cost) { toast('梦境币不太够，换一种方式招待吧'); return; }
+    if (choice.cost) state.coins -= choice.cost;
+    if (choice.coins) state.coins += choice.coins;
+    state.visits += 1;
+    addAffection(choice.affection || 0);
+    recordGoal('interact');
+    const r = $('rm-visitor-result');
+    if (r) {
+      r.textContent = choice.result
+        + (choice.coins ? ' · 收到 ' + choice.coins + ' 梦境币' : '')
+        + (choice.cost ? ' · 花掉 ' + choice.cost + ' 梦境币' : '');
+    }
+    const box = $('rm-visitor-choices');
+    if (box) box.innerHTML = '';
+    toast('接待了' + guest.name + '，心动值 +' + (choice.affection || 0));
+    currentGuest = null;
+    const btn = $('rm-visitor');
+    if (btn) { btn.hidden = true; btn.classList.remove('show'); }
+    const dot = $('rm-visitor-dot');
+    if (dot) dot.hidden = true;
+    renderHomeProgress();
+    renderAchievements();
+    scheduleVisitor();
+    saveNow();
+    vib(14);
+  }
+
+  // ---- 成就（达成后手动领取梦境币，避免自动加币） ----
+  const achievementCatalog = [
+    { id: 'first-focus', icon: '✦', name: '第一段专注', desc: '完成一次陪伴计时', reward: 60, check: () => state.focusLogs.length >= 1 },
+    { id: 'full-room', icon: '⌂', name: '住满了', desc: '房间摆出 6 件家具', reward: 70, check: () => state.placed.length >= 6 },
+    { id: 'collector', icon: '★', name: '小小收藏家', desc: '拥有 12 件不同单品', reward: 100, check: () => Object.keys(state.owned).filter((k) => state.owned[k] > 0).length >= 12 },
+    { id: 'explorer', icon: '☁', name: '走遍小屋', desc: '四个房间都去过', reward: 90, check: () => state.visitedRooms.length >= 4 },
+    { id: 'cozy-heart', icon: '♥', name: '心动满分', desc: '小屋心动值达到 80', reward: 120, check: () => comfortOf() >= 80 },
+    { id: 'dresser', icon: '✿', name: '搭配收藏', desc: '收藏一套穿搭', reward: 50, check: () => state.savedLooks.some(Boolean) },
+    { id: 'host', icon: '✉', name: '好客的人', desc: '接待 3 位访客', reward: 70, check: () => state.visits >= 3 },
+    { id: 'lamplight', icon: '☾', name: '留一盏灯', desc: '点亮房间里的灯', reward: 40, check: () => state.placed.some((o) => (o.id === 'lamp' || o.id === 'mushroom') && o.active) },
+    { id: 'warm-hug', icon: '♡', name: '抱够了', desc: '和梦角抱抱 3 次', reward: 50, check: () => state.hugs >= 3 }
+  ];
+  function renderAchievements() {
+    const grid = $('rm-ach-grid');
+    const dot = $('rm-achieve-dot');
+    const note = $('rm-ach-note');
+    let ready = 0;
+    let html = '';
+    achievementCatalog.forEach((item) => {
+      let done = false;
+      try { done = !!item.check(); } catch (e) { done = false; }
+      const claimed = state.claimedAchievements.indexOf(item.id) >= 0;
+      if (done && !claimed) ready++;
+      html += '<article class="rm-ach' + (done ? ' done' : '') + '">'
+        + '<span class="rm-ach-icon">' + item.icon + '</span>'
+        + '<div class="rm-ach-copy"><strong>' + escapeHtml(item.name) + '</strong><small>'
+        + escapeHtml(item.desc) + ' · ' + item.reward + ' 币</small></div>'
+        + '<button class="rm-ach-claim' + (done && !claimed ? ' ready' : '') + '" type="button" data-achieve="' + item.id + '"'
+        + (done && !claimed ? '' : ' disabled') + '>' + (claimed ? '已领' : done ? '领取' : '未完成') + '</button>'
+        + '</article>';
+    });
+    if (grid) grid.innerHTML = html;
+    if (dot) dot.hidden = ready === 0;
+    if (note) note.textContent = ready ? '有 ' + ready + ' 个成就可以领取奖励' : '能领的成就都领完啦，继续慢慢生活吧';
+  }
+  function claimAchievement(id) {
+    const item = achievementCatalog.filter((a) => a.id === id)[0];
+    if (!item) return;
+    let done = false;
+    try { done = !!item.check(); } catch (e) { done = false; }
+    if (!done || state.claimedAchievements.indexOf(id) >= 0) return;
+    state.claimedAchievements.push(id);
+    state.coins += item.reward;
+    renderHomeProgress();
+    renderAchievements();
+    saveNow();
+    toast('达成「' + item.name + '」，收到 ' + item.reward + ' 梦境币');
+    vib(15);
+  }
+
   // ---- 浮层开关 ----
   function openOv(id) { const el = $(id); if (el) el.hidden = false; }
   function closeOv(id) { const el = $(id); if (el) el.hidden = true; }
   function closeAllOv() {
-    ['rm-shop-ov', 'rm-wardrobe-ov', 'rm-map-ov', 'rm-deco-ov', 'rm-focus-ov', 'rm-sense-ov', 'rm-info-ov'].forEach(closeOv);
+    ['rm-shop-ov', 'rm-wardrobe-ov', 'rm-map-ov', 'rm-deco-ov', 'rm-focus-ov', 'rm-sense-ov', 'rm-info-ov',
+      'rm-ambience-ov', 'rm-visitor-ov', 'rm-achieve-ov'].forEach(closeOv);
   }
   function closeTopOv() {
-    const ids = ['rm-info-ov', 'rm-sense-ov', 'rm-focus-ov', 'rm-deco-ov', 'rm-map-ov', 'rm-wardrobe-ov', 'rm-shop-ov'];
+    const ids = ['rm-achieve-ov', 'rm-visitor-ov', 'rm-ambience-ov', 'rm-info-ov', 'rm-sense-ov', 'rm-focus-ov',
+      'rm-deco-ov', 'rm-map-ov', 'rm-wardrobe-ov', 'rm-shop-ov'];
     for (let i = 0; i < ids.length; i++) {
       const el = $(ids[i]);
       if (el && !el.hidden) { el.hidden = true; return true; }
@@ -1640,14 +1931,60 @@
     });
     on('room-btn-sense', 'click', () => { renderSense(); openOv('rm-sense-ov'); });
     on('room-btn-deco', 'click', () => { renderSwatches(); renderThemes(); openOv('rm-deco-ov'); });
-    on('room-info-btn', 'click', openInfo);
-    on('rm-full-btn', 'click', enterImmersive);
-    on('rm-full-exit', 'click', exitImmersive);
-    window.addEventListener('resize', syncImmersiveOrientation);
-    window.addEventListener('orientationchange', () => setTimeout(syncImmersiveOrientation, 250));
+    on('rm-info-btn', 'click', openInfo);
+    on('rm-full-btn', 'click', toggleImmersive);
+    on('rm-full-exit', 'click', () => {
+      // 手动退出后把偏好固定成 off，横过来也不会再自动铺满
+      state.immersivePref = 'off';
+      setImmersive(false, false);
+      toast('已回到竖屏布局');
+      saveNow();
+    });
+    on('rm-hug-btn', 'click', hugPartner);
+    on('rm-ambience-btn', 'click', openAmbience);
+    on('rm-visitor-tool', 'click', openVisitor);
+    on('rm-visitor', 'click', openVisitor);
+    on('rm-achieve-btn', 'click', () => { renderAchievements(); openOv('rm-achieve-ov'); });
+    window.addEventListener('resize', onViewportChange);
+    window.addEventListener('orientationchange', () => setTimeout(onViewportChange, 250));
     document.addEventListener('fullscreenchange', () => {
       // 用户用手势/系统键退出原生全屏时，同步退出沉浸层，避免卡在只剩一间屋的状态
       if (immersive && wantNativeFs && !document.fullscreenElement) exitImmersive();
+    });
+
+    // 氛围：时段 / 天气
+    bindOverlayClose('rm-ambience-ov', 'rm-ambience-close');
+    const timeChips = $('rm-time-chips');
+    if (timeChips) timeChips.addEventListener('click', (e) => {
+      const chip = e.target.closest('[data-time]');
+      if (!chip) return;
+      state.ambience.time = chip.dataset.time;
+      renderAmbience();
+      saveNow();
+      toast('房间时段：' + periodShort[activePeriod()] + (state.ambience.time === 'auto' ? '（跟随真实时间）' : ''));
+    });
+    const weatherChips = $('rm-weather-chips');
+    if (weatherChips) weatherChips.addEventListener('click', (e) => {
+      const chip = e.target.closest('[data-weather]');
+      if (!chip) return;
+      state.ambience.weather = chip.dataset.weather;
+      renderAmbience();
+      saveNow();
+      toast('窗外天气：' + weatherLabels[chip.dataset.weather]);
+    });
+
+    // 门口访客
+    bindOverlayClose('rm-visitor-ov', 'rm-visitor-close');
+    on('rm-visitor-choices', 'click', (e) => {
+      const btn = e.target.closest('[data-choice]');
+      if (btn) takeVisitorChoice(Number(btn.dataset.choice));
+    });
+
+    // 成就
+    bindOverlayClose('rm-achieve-ov', 'rm-achieve-close');
+    on('rm-ach-grid', 'click', (e) => {
+      const btn = e.target.closest('[data-achieve]');
+      if (btn) claimAchievement(btn.dataset.achieve);
     });
 
     // 商场
@@ -1870,10 +2207,13 @@
       vib(15);
     });
 
-    // 键盘：Esc 收浮层
+    // 键盘：Esc 先收浮层，再退出铺满
     document.addEventListener('keydown', (e) => {
       if (page.hidden) return;
-      if (e.key === 'Escape') { if (!closeTopOv()) selectObject(null); }
+      if (e.key !== 'Escape') return;
+      if (closeTopOv()) return;
+      if (immersive) { exitImmersive(); return; }
+      selectObject(null);
     });
 
     // 入口：返回 / 桌面图标 / 聊天更多功能
@@ -1911,7 +2251,16 @@
       applyRoomData(state.rooms[state.roomId] || defaultRooms()[state.roomId]);
       resetAvatarActors();
       closeAllOv();
-      if (!page.hidden) { renderRoom(); renderShop(); renderWardrobe(); renderFocusLogs(); }
+      currentGuest = null;
+      const vb = $('rm-visitor');
+      if (vb) { vb.hidden = true; vb.classList.remove('show'); }
+      if (!page.hidden) {
+        renderRoom();
+        renderShop();
+        renderWardrobe();
+        renderFocusLogs();
+        syncAutoImmersive();
+      }
       renderUndo();
     });
   }
@@ -1923,55 +2272,74 @@
       : ['“你来了。”', '“欢迎回来。”', '“今天也一起待着吧。”'];
     return rnd(pool);
   }
-  // ---- 横屏全屏（沉浸模式）----
-  // 支持 Fullscreen API 的机型直接真全屏并尝试锁定横屏；
+  // ---- 横屏铺满（沉浸模式）----
+  // auto：手机横过来（矮视口）就自动铺满；on / off：用户手动开关后固定。
+  // 支持 Fullscreen API 的机型在手动进入时顺便真全屏并尝试锁横屏；
   // iOS Safari / 老内核没有元素全屏时退回页内沉浸层，同样铺满整屏。
   let immersive = false;
   let wantNativeFs = false;
+  function isShortLandscape() { return window.innerHeight <= 560 && window.innerWidth > window.innerHeight; }
   function syncImmersiveOrientation() {
     const scene = $('room-scene');
     if (!scene) return;
     // 竖屏视口（系统没跟着转/锁横屏失败）时，整间屋旋转 90° 铺满，避免中间一小条
     scene.classList.toggle('rm-portrait-rot', immersive && window.innerHeight > window.innerWidth);
   }
-  function enterImmersive() {
+  function setImmersive(on, silent) {
     const scene = $('room-scene');
-    if (!scene || immersive) return;
-    immersive = true;
-    scene.classList.add('rm-immersive');
+    if (!scene || on === immersive) return;
+    immersive = on;
+    page.classList.toggle('immersive', on);
+    scene.classList.toggle('rm-immersive', on);
     const exitBtn = $('rm-full-exit');
-    if (exitBtn) exitBtn.hidden = false;
-    if (state.view !== 'flat') { state.view = 'flat'; }
-    state.selected = null;
-    renderRoom();
-    syncImmersiveOrientation();
-    if (scene.requestFullscreen) {
-      wantNativeFs = true;
-      const p = scene.requestFullscreen({ navigationUI: 'hide' });
-      if (p && p.catch) p.catch(function () { wantNativeFs = false; });
+    if (exitBtn) exitBtn.hidden = !on;
+    if (on) {
+      if (state.view !== 'flat') state.view = 'flat';
+      state.selected = null;
     }
-    try {
-      if (window.screen && screen.orientation && screen.orientation.lock) {
-        const lp = screen.orientation.lock('landscape');
-        if (lp && lp.catch) lp.catch(function () {});
-      }
-    } catch (e) {}
-    toast('把手机横过来，小屋就铺满整屏；右上角可退出');
-  }
-  function exitImmersive() {
-    if (!immersive) return;
-    immersive = false;
-    wantNativeFs = false;
-    const scene = $('room-scene');
-    if (scene) scene.classList.remove('rm-immersive');
-    const exitBtn = $('rm-full-exit');
-    if (exitBtn) exitBtn.hidden = true;
-    syncImmersiveOrientation();
-    try { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen(); } catch (e) {}
-    try { if (window.screen && screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (e) {}
     renderRoom();
+    syncImmersiveOrientation();
+    if (on) {
+      if (!silent) {
+        if (scene.requestFullscreen) {
+          wantNativeFs = true;
+          const p = scene.requestFullscreen({ navigationUI: 'hide' });
+          if (p && p.catch) p.catch(function () { wantNativeFs = false; });
+        }
+        try {
+          if (window.screen && screen.orientation && screen.orientation.lock) {
+            const lp = screen.orientation.lock('landscape');
+            if (lp && lp.catch) lp.catch(function () {});
+          }
+        } catch (e) {}
+        toast('小屋铺满整屏，底部是小工具条；右上角可退出');
+      }
+    } else {
+      wantNativeFs = false;
+      if (!silent) {
+        try { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen(); } catch (e) {}
+        try { if (window.screen && screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (e) {}
+      }
+    }
   }
-  function toggleImmersive() { if (immersive) exitImmersive(); else enterImmersive(); }
+  function enterImmersive() { setImmersive(true, false); }
+  function exitImmersive() { setImmersive(false, false); }
+  function toggleImmersive() {
+    const turningOn = !immersive;
+    state.immersivePref = turningOn ? 'on' : 'off';
+    setImmersive(turningOn, false);
+    if (!turningOn) toast('已回到竖屏布局');
+    saveNow();
+  }
+  function syncAutoImmersive() {
+    if (state.immersivePref === 'on') setImmersive(true, true);
+    else if (state.immersivePref === 'off') setImmersive(false, true);
+    else setImmersive(isShortLandscape(), true);
+  }
+  function onViewportChange() {
+    syncImmersiveOrientation();
+    if (!page.hidden) syncAutoImmersive();
+  }
 
   function openRoom() {
     state = loadState();
@@ -1991,6 +2359,9 @@
     renderSwatches();
     renderFocusLogs();
     updateTimerUI();
+    renderAchievements();
+    syncAutoImmersive();
+    scheduleVisitor();
     saveNow();
     setTimeout(() => { if (!page.hidden) showPartnerSpeech(introLine()); }, 520);
   }
@@ -2017,6 +2388,7 @@
     updateTimerUI();
     bindAll();
     setInterval(tickAvatars, 1000);
+    scheduleVisitor();
     window.openRoom = openRoom;
     window.closeRoom = closeRoom;
     window.__roomState = function () {
