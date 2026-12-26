@@ -6232,6 +6232,19 @@ delay = Math.max(60000, __t7.getTime() - Date.now()) + randInt(60, 600) * 1000;
 }
 try { window.__rsDrawS = Math.round(delay / 100) / 10; } catch (eRD) {} // #571 本次掷到的设定延迟（秒）
 if (!__nmHold) showTyping();
+// 消息打分（grade-prob，默认 0=关闭）：按概率让 TA 先回一条「这条我给你打 N 分」（N=1~100 随机），
+// 引用本次用户消息（quoteSrc/quoteSrcIdx 同 quote-prob 同源快照，不动 lastQuotedText 去重状态），
+// 带「打分」来源 chip（tagNoDup＝chip 不重复正文）。延迟钳在正式回复之前；夜间由 addIn 夜间闸拦截。
+if (hit(c['grade-prob'])) {
+const __gDelay = Math.max(300, Math.min(randInt(600, 1500), delay - 300));
+setTimeout(() => {
+if (!sameCid()) return;
+addIn('这条我给你打 ' + randInt(1, 100) + ' 分', {
+quote: quoteSrc || undefined, qidx: quoteSrc ? quoteSrcIdx : -1,
+tag: '打分', tagNoDup: true
+});
+}, __gDelay);
+}
 setTimeout(() => {
 if (!sameCid()) { hideTyping(); return; }
 hideTyping();

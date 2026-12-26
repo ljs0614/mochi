@@ -11,6 +11,10 @@
     'rn-prob': 20, 'touch-prob': 5,
     'sticker-prob': 10, 'emoji-prob': 5, 'image-prob': 5, 'voice-prob': 10,
     'kaomoji-prob': 5, 'quote-prob': 30,
+    // 消息打分（grade-prob，%，默认 0=关闭）：你每发一条消息，TA 按此概率先回一条
+    // 「这条我给你打 N 分」（N=1~100 随机，引用原消息、带「打分」来源 chip，在正式回复之前落地）。
+    // 已读不回命中时不打分；夜间静默由 addIn 夜间闸自行拦截。消费点见 chat.js scheduleReply
+    'grade-prob': 0,
     'rc-prob': 25, 'rc-refix': 35, 'rc-en': 1, 'cf-prob': 20,
     'py-en': 1, 'py-prob': 50, 'py-min': 2, 'py-max': 5,
     // #650：多字卡「拼接随机标点」——py-punct-en 总开关（默认开）；六个拼接符号池开关
