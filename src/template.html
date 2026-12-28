@@ -6724,6 +6724,31 @@
           <div class="txt">清空我的头像</div>
         </div>
       </div>
+      <!-- 梦角拼豆形象（聊天页厘米秀；逻辑在 chat-pet.js）：
+           开关持久化、展示梦角切换、独立衣帽柜、动作与关键词触发/概率设置 -->
+      <div class="gs-title" data-tag="profile">梦角拼豆形象</div>
+      <div class="set-group glass" data-tag="profile" id="cs-pet-group">
+        <div class="set-row" id="cs-pet-show-row">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.5-6 8-6s8 2 8 6"/><path d="M17 5l1.2 1.2M20 8l-1.2 1.2"/></svg></div>
+          <div class="txt">是否显示形象<span class="sub">关闭后聊天页不显示拼豆小人；开启即恢复，无需刷新</span></div>
+          <label class="toggle"><input type="checkbox" id="cs-pet-show" checked><span class="tk"></span></label>
+        </div>
+        <div class="set-row" id="cs-pet-char-row">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="M17 14l2 2-2 2"/></svg></div>
+          <div class="txt">展示的梦角<span class="sub">切换聊天页当前展示的梦角，切换即时生效</span></div>
+          <div class="val" id="cs-pet-char-val">沈翊</div>
+        </div>
+        <div class="set-row" id="cs-pet-wardrobe-row">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4a2 2 0 012 2v1l6 4v9H4v-9l6-4V6a2 2 0 012-2z"/><path d="M12 11v7"/></svg></div>
+          <div class="txt">衣帽柜<span class="sub">沈翊 / 李淇 / 查理苏 各自独立衣帽柜，服饰配饰互不共用</span></div>
+          <div class="val">打开</div>
+        </div>
+        <div class="set-row" id="cs-pet-action-row">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h4l2-7 4 14 2-7h2"/></svg></div>
+          <div class="txt">动作、表情与关键词触发<span class="sub">梦角与我都能触发动作；设置关键词自动反应与触发概率</span></div>
+          <div class="val">设置</div>
+        </div>
+      </div>
       <div class="gs-title" data-tag="msg">发送按钮</div>
       <div class="set-group glass" data-tag="msg">
         <div class="set-row" id="cs-send-show-row">
