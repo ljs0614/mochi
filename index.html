@@ -10993,6 +10993,128 @@ color: #F0F0F0 !important;
 background: transparent !important;
 color: #777777 !important;
 }
+.chat-pet {
+position: absolute;
+right: 10px;
+bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+z-index: 40;
+width: 88px;
+display: flex; flex-direction: column; align-items: center;
+user-select: none; -webkit-user-select: none;
+touch-action: none;
+font-family: inherit;
+}
+.cp-bubble {
+position: absolute; right: 76px; bottom: 46px;
+width: max-content; max-width: 148px;
+padding: 7px 10px; border-radius: 16px 16px 4px 16px;
+background: rgba(255,253,251,.97); border: 1px solid #fff;
+color: #51434f; font-size: 10.5px; line-height: 1.55;
+box-shadow: 0 8px 22px rgba(75,55,67,.14);
+opacity: 0; transform: translateY(4px);
+transition: opacity .22s, transform .22s;
+pointer-events: none;
+}
+.chat-pet.cp-on-left .cp-bubble { right: auto; left: 76px; border-radius: 16px 16px 16px 4px; }
+.cp-bubble.show { opacity: 1; transform: translateY(0); }
+.cp-stage {
+position: relative; display: block; width: 88px; height: 116px;
+padding: 0; border: 0; background: transparent; cursor: pointer;
+-webkit-tap-highlight-color: transparent;
+font-family: inherit;
+}
+.cp-stage:active .cp-art { transform: scale(.97); }
+.cp-art {
+display: block; width: 88px; height: 88px; margin-top: 2px;
+filter: drop-shadow(0 7px 10px rgba(95,68,84,.16));
+animation: cpBob 2.8s ease-in-out infinite;
+transition: transform .15s;
+}
+.cp-art svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.cp-art svg .cp-eyes {
+transform-box: fill-box; transform-origin: center;
+animation: cpBlink 4.6s infinite;
+}
+@keyframes cpBob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes cpBlink { 0%,94%,100% { transform: scaleY(1); } 96% { transform: scaleY(.12); } }
+.cp-tag {
+position: absolute; left: 50%; bottom: 2px; transform: translateX(-50%);
+padding: 2px 9px 3px; border-radius: 999px;
+background: rgba(255,253,251,.96); border: 1px solid rgba(201,146,164,.28);
+color: #a87787; font-size: 10px; line-height: 1.4; white-space: nowrap;
+box-shadow: 0 3px 8px rgba(95,68,84,.10);
+}
+.cp-sheet-wrap { position: absolute; inset: 0; z-index: 78; display: flex; align-items: flex-end; }
+.cp-sheet-wrap[hidden] { display: none; }
+.cp-mask { position: absolute; inset: 0; background: rgba(65,50,61,.32); }
+.cp-sheet {
+position: relative; width: 100%; max-height: 80%;
+display: flex; flex-direction: column; overflow: hidden;
+background: #fffaf7; color: #51434f;
+border-radius: 24px 24px 0 0;
+box-shadow: 0 -12px 40px rgba(66,48,59,.18);
+animation: cpSheetUp .22s ease;
+}
+@keyframes cpSheetUp { from { transform: translateY(18px); opacity: .6; } to { transform: translateY(0); opacity: 1; } }
+@media (max-height: 560px) { .cp-sheet { max-height: 94%; } }
+.cp-sheet-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px 6px; flex-shrink: 0; }
+.cp-sheet-title { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.cp-sheet-title b { font-size: 16px; color: #51434f; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 150px; }
+.cp-sheet-title span { font-size: 9.5px; color: #ad92a1; letter-spacing: .14em; white-space: nowrap; }
+.cp-x {
+flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%;
+border: 0; background: #f3ecef; color: #75617a; font-size: 14px; cursor: pointer;
+}
+.cp-preview { display: flex; align-items: center; gap: 12px; padding: 2px 16px 10px; flex-shrink: 0; }
+.cp-preview-art {
+flex: 0 0 auto; width: 96px; height: 96px; border-radius: 20px;
+display: flex; align-items: center; justify-content: center;
+background: radial-gradient(circle at 50% 62%, #fff 0%, #fdf3f6 62%, #f6ebf1 100%);
+border: 1px solid rgba(255,255,255,.9);
+box-shadow: 0 6px 18px rgba(105,78,92,.08);
+}
+.cp-preview-art svg { width: 84px; height: 84px; display: block; }
+.cp-preview-tip { margin: 0; font-size: 10.5px; color: #958692; line-height: 1.65; }
+.cp-sheet-scroll {
+flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+-webkit-overflow-scrolling: touch;
+padding: 2px 16px 6px;
+scrollbar-width: none; -ms-overflow-style: none;
+}
+.cp-sheet-scroll::-webkit-scrollbar { display: none; }
+.cp-row { margin-bottom: 12px; }
+.cp-row:last-child { margin-bottom: 4px; }
+.cp-row-label { font-size: 9.5px; color: #ad92a1; letter-spacing: .14em; margin-bottom: 6px; }
+.cp-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.cp-chip {
+display: inline-flex; align-items: center; gap: 5px;
+min-height: 34px; padding: 0 12px;
+border: 1px solid rgba(94,70,87,.12); border-radius: 11px;
+background: #fff; color: #7a6773; font-size: 11.5px; font-family: inherit;
+cursor: pointer; white-space: nowrap;
+}
+.cp-chip.active { background: #eee8f5; border-color: #d7c9e4; color: #715d80; font-weight: 650; }
+.cp-swatch {
+width: 10px; height: 10px; border-radius: 50%;
+border: 1px solid rgba(0,0,0,.10); display: inline-block; flex: 0 0 auto;
+}
+.cp-sheet-foot {
+flex-shrink: 0; display: flex; gap: 8px;
+padding: 10px 16px calc(14px + env(safe-area-inset-bottom, 0px));
+border-top: 1px solid rgba(94,70,87,.07);
+}
+.cp-random {
+flex: 1; min-height: 40px; border: 0; border-radius: 13px;
+background: #75617e; color: #fff; font-size: 12.5px; font-weight: 650; font-family: inherit;
+cursor: pointer;
+}
+.cp-random:active { opacity: .88; }
+.cp-reset {
+flex: 0 0 auto; min-height: 40px; padding: 0 14px;
+border: 1px solid rgba(94,70,87,.12); border-radius: 13px;
+background: #fff; color: #7a6773; font-size: 11.5px; font-family: inherit;
+cursor: pointer;
+}
 </style>
 </head>
 <body>
@@ -12439,7 +12561,7 @@ color: #777777 !important;
         <div class="set-row" id="row-changelog">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 12c0-5.5 3.5-10 10-10 3.7 0 7 2 8.8 5M22 12c0 5.5-3.5 10-10 10-3.7 0-7-2-8.8-5"/></svg></div>
           <div class="txt">版本与更新<span class="sub">当前版本 · 一键更新到最新（更新摘要见开屏公告）</span></div>
-          <div class="val" id="about-ver-val">v3.26.610</div>
+          <div class="val" id="about-ver-val">v3.26.611</div>
           <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></div>
         </div>
         <!-- #606 开源与致谢：开源/私有部署说明 + 灵感来源与致谢（内容与功能介绍页同源，做成独立入口） -->
@@ -12508,7 +12630,7 @@ color: #777777 !important;
         </div>
       </div>
       </div><!-- /them-sec about -->
-      <div class="ver">Mochi 字卡传讯 v3.26.610</div>
+      <div class="ver">Mochi 字卡传讯 v3.26.611</div>
       <div class="ver-credit">原版小红书@言序（1842523578）</div>
       <!-- v3.27.x：设置页底部防骗声明 -->
       <div class="set-alert">
@@ -12904,7 +13026,7 @@ color: #777777 !important;
             <div class="lic-hero-top">
               <div class="lic-title">Mochi 字卡传讯</div>
               <span class="lic-badge">原版</span>
-              <span class="lic-ver">v3.26.610</span>
+              <span class="lic-ver">v3.26.611</span>
             </div>
             <div class="lic-p">原创极简风情侣字卡传讯，不是小手机：黑白灰简约设计，数据全部保存在本地、无需联网；所有内容均为代码触发、按概率运行，联系方可主动发送聊天消息。代码从零编写并完全开源——本作即原版。</div>
             <!-- v3.26.x #648：原版口径澄清——唯一原版使用网站＋其他版本均为开放二传二改产生的二传/二改版 -->
@@ -17954,7 +18076,7 @@ color: #777777 !important;
   // v3.5.123：readonly 起手（防 Chrome 密码弹条破坏表单签名）——这里立即解除，
   // 早于所有功能模块，任何设备都不会出现输入框不可用的情况
   (function () { var _ci = document.getElementById('chat-input'); if (_ci) _ci.readOnly = false; })();
-window.__jsErrors = window.__jsErrors || []; window.__mochiLoaded = window.__mochiLoaded || []; window.__mochiJsFiles = ["device.js","idb.js","contacts.js","applock.js","card-lock.js","dcp-master.js","media-pool.js","storage-slim.js","perf-check.js","img-compress.js","clock.js","tabs.js","desktop-slider.js","quote-cards.js","personalize.js","chat.js","group-chat.js","chatcard.js","chat-settings.js","reply-settings.js","fav-settings.js","default-cards-data.js","dict-ext-data.js","default-cards.js","quote-spell.js","dream-free.js","mood-followup-data.js","mood-reply-cards.js","ta-mood-data.js","ta-mood.js","qmc-decrypt.js","music-player.js","calendar.js","divination.js","avatar-lib.js","ta-ask.js","ck-question.js","incoming-requests.js","ta-invite.js","bg-keep.js","records.js","call.js","mail.js","feed.js","loc-lib.js","p2-features.js","gift-shop.js","memo-app.js","memo-arc.js","my-arc.js","period.js","accounting.js","garden.js","room.js","room-chat.js","drift-bottle.js","decision.js","group-decision.js","pong.js","snake-game.js","breakout.js","connect-four.js","coop-mine.js","fishing.js","memory-game.js","gomoku.js","linkup.js","match3.js","auction.js","arcade.js","truth-spin.js","guess-number.js","chat-fx.js","mood-diary.js","sfx.js","fullscreen.js","data-backup.js","feature-data.js","pwa.js","ver-check.js","cjian.js","feature-hub.js","settings-help.js","onboarding.js","page-coach.js","card-audit.js","mobile-adapt.js","desk-folders.js"]; window.__mochiExtFiles = ["calendar.js","mail.js","memo-app.js","memo-arc.js","my-arc.js","accounting.js","garden.js","room.js","room-chat.js","drift-bottle.js","decision.js","group-decision.js","mood-diary.js","pong.js","snake-game.js","breakout.js","connect-four.js","coop-mine.js","fishing.js","memory-game.js","gomoku.js","linkup.js","match3.js","arcade.js","settings-help.js","onboarding.js","card-audit.js","divination.js","loc-lib.js","ck-question.js","ta-invite.js","gift-shop.js","feed.js","cjian.js","call.js","music-player.js"];
+window.__jsErrors = window.__jsErrors || []; window.__mochiLoaded = window.__mochiLoaded || []; window.__mochiJsFiles = ["device.js","idb.js","contacts.js","applock.js","card-lock.js","dcp-master.js","media-pool.js","storage-slim.js","perf-check.js","img-compress.js","clock.js","tabs.js","desktop-slider.js","quote-cards.js","personalize.js","chat.js","group-chat.js","chatcard.js","chat-settings.js","reply-settings.js","fav-settings.js","default-cards-data.js","dict-ext-data.js","default-cards.js","quote-spell.js","dream-free.js","mood-followup-data.js","mood-reply-cards.js","ta-mood-data.js","ta-mood.js","qmc-decrypt.js","music-player.js","calendar.js","divination.js","avatar-lib.js","ta-ask.js","ck-question.js","incoming-requests.js","ta-invite.js","bg-keep.js","records.js","call.js","mail.js","feed.js","loc-lib.js","p2-features.js","gift-shop.js","memo-app.js","memo-arc.js","my-arc.js","period.js","accounting.js","garden.js","room.js","room-chat.js","drift-bottle.js","decision.js","group-decision.js","pong.js","snake-game.js","breakout.js","connect-four.js","coop-mine.js","fishing.js","memory-game.js","gomoku.js","linkup.js","match3.js","auction.js","arcade.js","truth-spin.js","guess-number.js","chat-fx.js","mood-diary.js","sfx.js","fullscreen.js","data-backup.js","feature-data.js","pwa.js","ver-check.js","cjian.js","feature-hub.js","settings-help.js","onboarding.js","page-coach.js","card-audit.js","mobile-adapt.js","desk-folders.js","chat-pet.js"]; window.__mochiExtFiles = ["calendar.js","mail.js","memo-app.js","memo-arc.js","my-arc.js","accounting.js","garden.js","room.js","room-chat.js","drift-bottle.js","decision.js","group-decision.js","mood-diary.js","pong.js","snake-game.js","breakout.js","connect-four.js","coop-mine.js","fishing.js","memory-game.js","gomoku.js","linkup.js","match3.js","arcade.js","settings-help.js","onboarding.js","card-audit.js","divination.js","loc-lib.js","ck-question.js","ta-invite.js","gift-shop.js","feed.js","cjian.js","call.js","music-player.js"];
 (function () { try {
 (function () {
 try { window.__jsErrors = window.__jsErrors || []; } catch (e0) {}
@@ -82335,7 +82457,595 @@ init();
 }
 })();
 if (window.__mochiLoaded) window.__mochiLoaded.push("desk-folders.js");
-} catch (__e) { try { console.error("[JS] desk-folders.js", __e && __e.message || __e); } catch (x) {} if (window.__jsErrors) window.__jsErrors.push("[desk-folders.js] " + String(__e && __e.message || __e)); } })();</script>
+} catch (__e) { try { console.error("[JS] desk-folders.js", __e && __e.message || __e); } catch (x) {} if (window.__jsErrors) window.__jsErrors.push("[desk-folders.js] " + String(__e && __e.message || __e)); } })();
+(function () { try {
+(function () {
+const page = document.getElementById('page-chat');
+if (!page) return;
+const KEY = 'chat-pet';
+const $ = (id) => document.getElementById(id);
+function store() {
+try { const s = window.activeStore ? window.activeStore() : null; if (s && s.get) return s; } catch (e) {}
+return null;
+}
+function rawGet(k) {
+const s = store();
+if (s) { try { const v = s.get(k); if (v !== null && v !== undefined) return v; } catch (e) {} }
+try { return localStorage.getItem(k); } catch (e) { return null; }
+}
+function rawSet(k, v) {
+const s = store();
+if (s) { try { s.set(k, v); return; } catch (e) {} }
+try { localStorage.setItem(k, v); } catch (e) {}
+}
+function rnd(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+function vib(p) { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} }
+function esc(v) {
+return String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+const hairColors = {
+charcoal: { name: '炭黑', main: '#4a3b36', hi: '#66534c' },
+chestnut: { name: '栗棕', main: '#8a6247', hi: '#a67c5d' },
+milktea: { name: '奶茶', main: '#c9a57d', hi: '#e0c19d' },
+mist: { name: '雾蓝', main: '#8e9dc0', hi: '#a9b7d6' },
+sakura: { name: '樱粉', main: '#e0a5b5', hi: '#f2c2cf' }
+};
+const hairStyles = {
+fluffy: {
+name: '蓬松短发',
+front: { oy: 1, rows: [
+'.......hhhhhhhhhh.......',
+'......hhhhhhhhhhhh......',
+'.....hhhHHHhhhhhhhh.....',
+'.....hhhhhhhhhhhhhh.....',
+'.....hhhhhhhhhhhhhh.....',
+'.....hh.hhhhhhhh.hh.....',
+'.....hh..........hh.....',
+'.....hh..........hh.....',
+'.....hh..........hh.....'
+] }
+},
+long: {
+name: '中长发',
+back: { oy: 4, rows: [
+'.....hhhhhhhhhhhhhh.....',
+'.....hhhhhhhhhhhhhh.....',
+'.....hhhhhhhhhhhhhh.....',
+'.....hhhhhhhhhhhhhh.....',
+'.....hhhhhhhhhhhhhh.....',
+'.....hhhhhhhhhhhhhh.....',
+'.....hhhhhhhhhhhhhh.....',
+'.....hhhhhhhhhhhhhh.....',
+'.....hhhhhhhhhhhhhh.....',
+'.....hhhhhhhhhhhhhh.....'
+] },
+front: { oy: 1, rows: [
+'.......hhhhhhhhhh.......',
+'......hhhhhhhhhhhh......',
+'.....hhhHHHhhhhhhhh.....',
+'.....hhhhhhhhhhhhhh.....',
+'.....hhhhhhhhhhhhhh.....',
+'.....hh.hhhhhhhh.hh.....',
+'.....hh..........hh.....',
+'.....hh..........hh.....',
+'.....hh..........hh.....',
+'.....hh..........hh.....',
+'.....hh..........hh.....'
+] }
+},
+bun: {
+name: '丸子头',
+front: { oy: 1, rows: [
+'.......hhhhhhhhhh.......',
+'......hhhhhhhhhhhh......',
+'.....hhhHHHhhhhhhhh.....',
+'.....hhhhhhhhhhhhhh.....',
+'.....hhhhhhhhhhhhhh.....',
+'.....hh.hhhhhhhh.hh.....',
+'.....hh..........hh.....',
+'.....hh..........hh.....',
+'.....hh..........hh.....'
+] },
+top: { oy: 0, rows: [
+'..........hHHh..........',
+'.........hhhhhh.........'
+] }
+}
+};
+const tops = {
+tee: {
+ox: 6, oy: 13, name: '白T恤', t: '#f7f3ec', T: '#e3ddd2', q: '#f7f3ec', rows: [
+'..tttssttt..',
+'tttttttttttt',
+'tttttttttttt',
+'ssttttttttss',
+'ssttttttttss',
+'ssttttttttss'
+]
+},
+jacket: {
+ox: 6, oy: 13, name: '棕夹克', t: '#b07a54', T: '#8f5f3e', q: '#f7f3ec', rows: [
+'..ttqqqqtt..',
+'ttttqqqqtttt',
+'ttttqqqqtttt',
+'tttTqqqqTttt',
+'tttTqqqqTttt',
+'ttttqqqqtttt'
+]
+},
+plaid: {
+ox: 6, oy: 13, name: '格子衬衫', t: '#6f6a7d', T: '#5a5566', q: '#d8d3e0', rows: [
+'..tttssttt..',
+'tqtqtqtqtqtq',
+'qtqtqtqtqtqt',
+'tqtqtqtqtqtq',
+'qtqtqtqtqtqt',
+'tqtqtqtqtqtq'
+]
+},
+hoodie: {
+ox: 6, oy: 13, name: '蓝卫衣', t: '#5a82cf', T: '#4366ad', q: '#5a82cf', rows: [
+'..tttssttt..',
+'tttttttttttt',
+'tttttttttttt',
+'ttttTTTTtttt',
+'ttttTTTTtttt',
+'tttttttttttt'
+]
+},
+vest: {
+ox: 6, oy: 13, name: '针织背心', t: '#c4a377', T: '#a8895e', q: '#f7f3ec', rows: [
+'..ttqqqqtt..',
+'qqttttttttqq',
+'qqttttttttqq',
+'qqttttttttqq',
+'qqttttttttqq',
+'qqttttttttqq'
+]
+},
+coat: {
+ox: 6, oy: 13, name: '红外套', t: '#d4675a', T: '#b54e43', q: '#f7f3ec', rows: [
+'..tttssttt..',
+'tttttqqttttt',
+'tttttqqttttt',
+'tttttqqttttt',
+'tttttqqttttt',
+'tttttttttttt'
+]
+}
+};
+const bottoms = {
+pants: {
+ox: 6, oy: 19, name: '长裤', p: '#5a5568', P: '#433f50', rows: [
+'..pppppppp..',
+'..ppp..ppp..',
+'..ppp..ppp..'
+]
+},
+shorts: {
+ox: 6, oy: 19, name: '短裤', p: '#7d8fa8', P: '#657791', rows: [
+'..pppppppp..',
+'..ppp..ppp..',
+'..sss..sss..'
+]
+},
+skirt: {
+ox: 6, oy: 19, name: '百褶裙', p: '#c58a98', P: '#a8707e', rows: [
+'..pppppppp..',
+'.pPpPpPpPpP.',
+'.pPpPpPpPpP.'
+]
+}
+};
+const shoes = {
+white: { ox: 8, oy: 22, name: '小白鞋', o: '#eae4da', O: '#c9c1b4', rows: ['ooo..ooo', 'OOO..OOO'] },
+black: { ox: 8, oy: 22, name: '黑皮鞋', o: '#423d48', O: '#2e2a33', rows: ['ooo..ooo', 'OOO..OOO'] },
+brown: { ox: 8, oy: 22, name: '栗色短靴', o: '#8b6547', O: '#6f4e36', rows: ['ooo..ooo', 'OOO..OOO'] }
+};
+const accs = {
+none: { name: '不戴' },
+glasses: {
+name: '圆框眼镜', a: '#6a5560', A: '#594650', oy: 7, rows: [
+'.......aaaa..aaaa.......',
+'.......a..a..a..a.......',
+'.......a..a..a..a.......',
+'.......aaaa..aaaa.......'
+]
+},
+beret: {
+name: '贝雷帽', a: '#c47b82', A: '#a8626a', oy: 0, rows: [
+'.........aaaaaa.........',
+'.......aaaaaaaaaa.......',
+'......aaaaaaaaaaaa......'
+]
+},
+headphones: {
+name: '头戴耳机', a: '#7d86b8', A: '#616a9c', oy: 1, rows: [
+'........aaaaaaaa........',
+'.......a........a.......'
+],
+extra: { oy: 9, rows: [
+'.....aa..........aa.....',
+'.....aA..........Aa.....'
+] }
+},
+ears: {
+name: '猫耳发箍', a: '#5a4640', A: '#f4b3c3', oy: 0, rows: [
+'.......aa......aa.......',
+'......aAa......aAa......',
+'......aaaaaaaaaaaa......'
+]
+}
+};
+const SKIN = [
+{ oy: 3, rows: [
+'.......ssssssssss.......',
+'......ssssssssssss......',
+'......ssssssssssss......',
+'......ssssssssssss......',
+'......ssssssssssss......',
+'......ssssssssssss......',
+'......ssssssssssss......',
+'......ssssssssssss......',
+'.......ssssssssss.......',
+'........ssssssss........',
+'...........ss...........'
+] },
+{ oy: 19, rows: ['......ss........ss......'] }
+];
+const FACE = { oy: 8, rows: [
+'........we....we........',
+'........ee....ee........',
+'.......b........b.......',
+'...........mm...........'
+] };
+const defaultOutfit = { hairStyle: 'fluffy', hairColor: 'charcoal', top: 'tee', bottom: 'pants', shoes: 'white', acc: 'none' };
+const OUTFIT_KEYS = ['hairStyle', 'hairColor', 'top', 'bottom', 'shoes', 'acc'];
+function sanitizeOutfit(raw) {
+const src = raw && typeof raw === 'object' ? raw : {};
+const pools = { hairStyle: hairStyles, hairColor: hairColors, top: tops, bottom: bottoms, shoes: shoes, acc: accs };
+const out = {};
+OUTFIT_KEYS.forEach((k) => {
+const id = String(src[k] || '');
+out[k] = Object.prototype.hasOwnProperty.call(pools[k], id) ? id : defaultOutfit[k];
+});
+return out;
+}
+let data = loadData();
+function loadData() {
+let raw = null;
+try {
+const v = rawGet(KEY);
+if (typeof v === 'string' && v) raw = JSON.parse(v);
+else if (v && typeof v === 'object') raw = v;
+} catch (e) { raw = null; }
+const out = { outfit: sanitizeOutfit(raw && raw.outfit), pos: null };
+if (raw && raw.pos && typeof raw.pos === 'object') {
+const px = Number(raw.pos.x), py = Number(raw.pos.y);
+if (isFinite(px) && isFinite(py)) out.pos = { x: Math.max(0, Math.min(1, px)), y: Math.max(0, Math.min(1, py)) };
+}
+return out;
+}
+function saveData() {
+try { rawSet(KEY, JSON.stringify(data)); } catch (e) {}
+}
+function buildGrid(outfit) {
+const grid = new Array(24 * 24).fill('.');
+const paint = (layer) => {
+if (!layer || !layer.rows) return;
+const ox = layer.ox || 0, oy = layer.oy || 0;
+layer.rows.forEach((row, ry) => {
+for (let rx = 0; rx < row.length; rx++) {
+const ch = row[rx];
+if (ch === '.' || ch === ' ') continue;
+const x = ox + rx, y = oy + ry;
+if (x < 0 || x >= 24 || y < 0 || y >= 24) continue;
+grid[y * 24 + x] = ch;
+}
+});
+};
+const hs = hairStyles[outfit.hairStyle] || hairStyles.fluffy;
+if (hs.back) paint(hs.back);
+SKIN.forEach(paint);
+paint(bottoms[outfit.bottom] || bottoms.pants);
+paint(shoes[outfit.shoes] || shoes.white);
+paint(tops[outfit.top] || tops.tee);
+paint(FACE);
+paint(hs.front);
+if (hs.top) paint(hs.top);
+const acc = accs[outfit.acc];
+if (acc && acc.rows) { paint(acc); if (acc.extra) paint(acc.extra); }
+return grid;
+}
+function buildPalette(outfit) {
+const hc = hairColors[outfit.hairColor] || hairColors.charcoal;
+const tp = tops[outfit.top] || tops.tee;
+const bt = bottoms[outfit.bottom] || bottoms.pants;
+const sh = shoes[outfit.shoes] || shoes.white;
+const ac = accs[outfit.acc] || accs.none;
+return {
+s: '#ffe2d0', S: '#f3c7b3', e: '#2f2a33', w: '#ffffff', b: '#f7b3c0', m: '#cf8a92',
+h: hc.main, H: hc.hi,
+t: tp.t, T: tp.T, q: tp.q,
+p: bt.p, P: bt.P,
+o: sh.o, O: sh.O,
+a: ac.a || '#6a5560', A: ac.A || '#594650'
+};
+}
+function renderSvg(outfit) {
+const grid = buildGrid(outfit);
+const pal = buildPalette(outfit);
+const bodyRects = [];
+const eyeRects = [];
+for (let y = 0; y < 24; y++) {
+for (let x = 0; x < 24; x++) {
+const ch = grid[y * 24 + x];
+if (ch === '.') continue;
+const color = pal[ch];
+if (!color) continue;
+const rect = '<rect x="' + (x + 0.08).toFixed(2) + '" y="' + (y + 0.08).toFixed(2)
++ '" width="0.84" height="0.84" rx="0.3" fill="' + color + '"/>';
+if (ch === 'e' || ch === 'w') eyeRects.push(rect);
+else bodyRects.push(rect);
+}
+}
+return '<svg viewBox="0 0 24 24" role="img" aria-hidden="true">'
++ bodyRects.join('')
++ (eyeRects.length ? '<g class="cp-eyes">' + eyeRects.join('') + '</g>' : '')
++ '</svg>';
+}
+let root = null;
+let sheetWrap = null;
+let stageArt = null;
+let previewArt = null;
+let bubble = null;
+let bubbleTimer = null;
+let dragMoved = false;
+let dirtyChanged = false;
+const linesGreet = ['今天也来陪你啦。', '要不要给我换身衣服？', '点我就能换装哦。'];
+const linesChanged = ['这样好看吗？', '换好啦，喜欢这件。', '再换一件也可以。'];
+function catRow(key, label, items, swatch) {
+return '<div class="cp-row"><div class="cp-row-label">' + label + '</div>'
++ '<div class="cp-chips" data-cat="' + key + '">'
++ items.map((it) => {
+return '<button class="cp-chip" type="button" data-cat="' + key + '" data-id="' + it.id + '">'
++ (swatch ? '<i class="cp-swatch" style="background:' + it.color + '"></i>' : '')
++ '<span>' + esc(it.name) + '</span></button>';
+}).join('')
++ '</div></div>';
+}
+function itemsOf(obj, withColor) {
+return Object.keys(obj).map((id) => ({ id: id, name: obj[id].name, color: withColor ? obj[id].main : '' }));
+}
+function ensureDom() {
+if (root) return;
+root = document.createElement('div');
+root.id = 'chat-pet';
+root.className = 'chat-pet';
+root.innerHTML = '<div class="cp-bubble" id="cp-bubble"></div>'
++ '<button class="cp-stage" id="cp-stage" type="button" aria-label="梦角拼豆形象，点击换装" title="点我换装">'
++ '<span class="cp-art" id="cp-art"></span><span class="cp-tag">换装</span></button>';
+page.appendChild(root);
+stageArt = $('cp-art');
+bubble = $('cp-bubble');
+sheetWrap = document.createElement('div');
+sheetWrap.id = 'chat-pet-sheet';
+sheetWrap.className = 'cp-sheet-wrap';
+sheetWrap.hidden = true;
+sheetWrap.innerHTML = '<div class="cp-mask" id="cp-mask"></div>'
++ '<section class="cp-sheet" role="dialog" aria-modal="true" aria-label="梦角拼豆换装">'
++ '<div class="cp-sheet-head"><div class="cp-sheet-title"><b id="cp-partner">梦角</b><span>拼豆换装</span></div>'
++ '<button class="cp-x" id="cp-close" type="button" aria-label="关闭">✕</button></div>'
++ '<div class="cp-preview"><div class="cp-preview-art" id="cp-preview-art"></div>'
++ '<p class="cp-preview-tip">点下面的选项就能换发型和衣服，换好会自动记住，下次打开还是这一身。</p></div>'
++ '<div class="cp-sheet-scroll">'
++ catRow('hairStyle', '发型', itemsOf(hairStyles)) + catRow('hairColor', '发色', itemsOf(hairColors, true))
++ catRow('top', '上衣', itemsOf(tops)) + catRow('bottom', '下装', itemsOf(bottoms))
++ catRow('shoes', '鞋子', itemsOf(shoes)) + catRow('acc', '配饰', itemsOf(accs))
++ '</div>'
++ '<div class="cp-sheet-foot"><button class="cp-random" id="cp-random" type="button">🎲 随机搭配</button>'
++ '<button class="cp-reset" id="cp-reset" type="button">恢复默认</button></div>'
++ '</section>';
+page.appendChild(sheetWrap);
+previewArt = $('cp-preview-art');
+bind();
+renderAll();
+applyPos();
+observePage();
+}
+function renderAll() {
+if (!root) return;
+const svg = renderSvg(data.outfit);
+if (stageArt) stageArt.innerHTML = svg;
+if (previewArt) previewArt.innerHTML = svg;
+const pn = $('chat-partner-name');
+const pname = pn ? pn.textContent.trim() : '';
+const title = $('cp-partner');
+if (title) title.textContent = (pname && pname !== 'TA') ? pname : '梦角';
+if (sheetWrap) {
+sheetWrap.querySelectorAll('.cp-chip').forEach((chip) => {
+chip.classList.toggle('active', data.outfit[chip.dataset.cat] === chip.dataset.id);
+});
+}
+}
+function applyPos() {
+if (!root || page.hidden) return;
+const pr = page.getBoundingClientRect();
+if (!pr.width || !pr.height) return;
+const rw = root.offsetWidth || 88, rh = root.offsetHeight || 104;
+if (data.pos) {
+const maxL = Math.max(0, pr.width - rw);
+const maxT = Math.max(46, pr.height - rh - 64);
+const left = Math.round(Math.max(0, Math.min(maxL, data.pos.x * pr.width)));
+const top = Math.round(Math.max(0, Math.min(maxT, data.pos.y * pr.height)));
+root.style.left = left + 'px'; root.style.top = top + 'px';
+root.style.right = 'auto'; root.style.bottom = 'auto';
+root.classList.toggle('cp-on-left', left + rw / 2 < pr.width / 2);
+} else {
+root.style.left = ''; root.style.top = ''; root.style.right = ''; root.style.bottom = '';
+root.classList.remove('cp-on-left');
+}
+}
+function say(text, ms) {
+if (!bubble) return;
+bubble.textContent = text;
+bubble.classList.add('show');
+clearTimeout(bubbleTimer);
+bubbleTimer = setTimeout(() => bubble.classList.remove('show'), ms || 4200);
+}
+function openSheet() {
+if (!sheetWrap) return;
+dirtyChanged = false;
+renderAll();
+sheetWrap.hidden = false;
+if (bubble) bubble.classList.remove('show');
+}
+function closeSheet() {
+if (!sheetWrap) return;
+sheetWrap.hidden = true;
+if (dirtyChanged && !page.hidden) setTimeout(() => say(rnd(linesChanged), 2600), 180);
+dirtyChanged = false;
+}
+function pick(cat, id) {
+const pools = { hairStyle: hairStyles, hairColor: hairColors, top: tops, bottom: bottoms, shoes: shoes, acc: accs };
+if (!pools[cat] || !Object.prototype.hasOwnProperty.call(pools[cat], id)) return;
+if (data.outfit[cat] === id) return;
+data.outfit[cat] = id;
+dirtyChanged = true;
+saveData();
+renderAll();
+vib(8);
+}
+function randomOutfit() {
+data.outfit = sanitizeOutfit({
+hairStyle: rnd(Object.keys(hairStyles)),
+hairColor: rnd(Object.keys(hairColors)),
+top: rnd(Object.keys(tops)),
+bottom: rnd(Object.keys(bottoms)),
+shoes: rnd(Object.keys(shoes)),
+acc: rnd(Object.keys(accs))
+});
+dirtyChanged = true;
+saveData();
+renderAll();
+vib(12);
+}
+function resetOutfit() {
+data.outfit = sanitizeOutfit(defaultOutfit);
+data.pos = null;
+dirtyChanged = true;
+saveData();
+renderAll();
+applyPos();
+vib(8);
+}
+function bind() {
+const stage = $('cp-stage');
+if (!stage) return;
+stage.addEventListener('pointerdown', (e) => {
+if (e.button && e.button !== 0) return;
+const pr = page.getBoundingClientRect();
+const rr = root.getBoundingClientRect();
+const startX = e.clientX, startY = e.clientY;
+const offX = e.clientX - rr.left, offY = e.clientY - rr.top;
+let dragging = false;
+dragMoved = false;
+const move = (ev) => {
+if (!dragging && Math.abs(ev.clientX - startX) + Math.abs(ev.clientY - startY) > 5) dragging = true;
+if (!dragging) return;
+dragMoved = true;
+const maxL = Math.max(0, pr.width - rr.width);
+const maxT = Math.max(46, pr.height - rr.height - 64);
+const left = Math.max(0, Math.min(maxL, ev.clientX - pr.left - offX));
+const top = Math.max(0, Math.min(maxT, ev.clientY - pr.top - offY));
+root.style.left = left + 'px'; root.style.top = top + 'px';
+root.style.right = 'auto'; root.style.bottom = 'auto';
+root.classList.toggle('cp-on-left', left + rr.width / 2 < pr.width / 2);
+};
+const up = () => {
+window.removeEventListener('pointermove', move);
+window.removeEventListener('pointerup', up);
+window.removeEventListener('pointercancel', up);
+if (!dragging) return;
+const fin = root.getBoundingClientRect();
+data.pos = {
+x: Math.max(0, Math.min(1, (fin.left - pr.left) / pr.width)),
+y: Math.max(0, Math.min(1, (fin.top - pr.top) / pr.height))
+};
+saveData();
+};
+window.addEventListener('pointermove', move);
+window.addEventListener('pointerup', up);
+window.addEventListener('pointercancel', up);
+});
+stage.addEventListener('click', () => {
+if (dragMoved) { dragMoved = false; return; }
+openSheet();
+});
+if (!sheetWrap) return;
+const close = $('cp-close');
+if (close) close.addEventListener('click', closeSheet);
+const mask = $('cp-mask');
+if (mask) mask.addEventListener('click', closeSheet);
+sheetWrap.addEventListener('click', (e) => {
+const chip = e.target.closest ? e.target.closest('.cp-chip') : null;
+if (chip) { pick(chip.dataset.cat, chip.dataset.id); return; }
+if (e.target.id === 'cp-random' || (e.target.closest && e.target.closest('#cp-random'))) { randomOutfit(); return; }
+if (e.target.id === 'cp-reset' || (e.target.closest && e.target.closest('#cp-reset'))) { resetOutfit(); }
+});
+document.addEventListener('keydown', (e) => {
+if (e.key !== 'Escape' || !sheetWrap || sheetWrap.hidden || page.hidden) return;
+closeSheet();
+});
+}
+let pageWasVisible = false;
+function observePage() {
+pageWasVisible = !page.hidden;
+if (pageWasVisible) setTimeout(() => say(rnd(linesGreet), 4200), 900);
+if (window.MutationObserver) {
+new MutationObserver(() => {
+if (!page.hidden && !pageWasVisible) {
+pageWasVisible = true;
+renderAll();
+applyPos();
+setTimeout(() => say(rnd(linesGreet), 4200), 700);
+} else if (page.hidden && pageWasVisible) {
+pageWasVisible = false;
+closeSheet();
+if (bubble) bubble.classList.remove('show');
+}
+}).observe(page, { attributes: true, attributeFilter: ['hidden', 'class'] });
+}
+window.addEventListener('resize', () => { if (!page.hidden) applyPos(); });
+}
+document.addEventListener('contact-switched', () => {
+data = loadData();
+dragMoved = false;
+if (root) {
+renderAll();
+applyPos();
+if (sheetWrap && !sheetWrap.hidden) closeSheet();
+}
+});
+function boot() {
+ensureDom();
+if (!page.hidden) {
+renderAll();
+applyPos();
+}
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+else boot();
+window.__chatPet = {
+open: openSheet,
+close: closeSheet,
+random: randomOutfit,
+reset: resetOutfit,
+state: function () { return JSON.parse(JSON.stringify(data)); }
+};
+})();
+if (window.__mochiLoaded) window.__mochiLoaded.push("chat-pet.js");
+} catch (__e) { try { console.error("[JS] chat-pet.js", __e && __e.message || __e); } catch (x) {} if (window.__jsErrors) window.__jsErrors.push("[chat-pet.js] " + String(__e && __e.message || __e)); } })();</script>
 <script defer src="js/calendar.js"></script>
 <script defer src="js/mail.js"></script>
 <script defer src="js/memo-app.js"></script>
@@ -82394,4 +83104,4 @@ if (window.__mochiLoaded) window.__mochiLoaded.push("desk-folders.js");
 </body>
 </html>
 
-<!-- __MOCHI_EOF__ my40c07q -->
+<!-- __MOCHI_EOF__ my7d2169 -->

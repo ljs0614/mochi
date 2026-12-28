@@ -1,0 +1,137 @@
+/* ===== 聊天页梦角拼豆形象（厘米秀；src/js/chat-pet.js） =====
+   固定在聊天页右下角（输入栏上方），可拖动；点开换装面板。
+   颜色用固定的马卡龙浅色，不跟随深色主题，保证任何主题下都好看。 */
+
+.chat-pet {
+  position: absolute;
+  right: 10px;
+  bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+  z-index: 40;
+  width: 88px;
+  display: flex; flex-direction: column; align-items: center;
+  user-select: none; -webkit-user-select: none;
+  touch-action: none;
+  font-family: inherit;
+}
+
+/* 对话气泡（在形象左侧，拖到左半边时自动换到右侧） */
+.cp-bubble {
+  position: absolute; right: 76px; bottom: 46px;
+  width: max-content; max-width: 148px;
+  padding: 7px 10px; border-radius: 16px 16px 4px 16px;
+  background: rgba(255,253,251,.97); border: 1px solid #fff;
+  color: #51434f; font-size: 10.5px; line-height: 1.55;
+  box-shadow: 0 8px 22px rgba(75,55,67,.14);
+  opacity: 0; transform: translateY(4px);
+  transition: opacity .22s, transform .22s;
+  pointer-events: none;
+}
+.chat-pet.cp-on-left .cp-bubble { right: auto; left: 76px; border-radius: 16px 16px 16px 4px; }
+.cp-bubble.show { opacity: 1; transform: translateY(0); }
+
+/* 形象舞台 */
+.cp-stage {
+  position: relative; display: block; width: 88px; height: 116px;
+  padding: 0; border: 0; background: transparent; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  font-family: inherit;
+}
+.cp-stage:active .cp-art { transform: scale(.97); }
+.cp-art {
+  display: block; width: 88px; height: 88px; margin-top: 2px;
+  filter: drop-shadow(0 7px 10px rgba(95,68,84,.16));
+  animation: cpBob 2.8s ease-in-out infinite;
+  transition: transform .15s;
+}
+.cp-art svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.cp-art svg .cp-eyes {
+  transform-box: fill-box; transform-origin: center;
+  animation: cpBlink 4.6s infinite;
+}
+@keyframes cpBob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes cpBlink { 0%,94%,100% { transform: scaleY(1); } 96% { transform: scaleY(.12); } }
+
+.cp-tag {
+  position: absolute; left: 50%; bottom: 2px; transform: translateX(-50%);
+  padding: 2px 9px 3px; border-radius: 999px;
+  background: rgba(255,253,251,.96); border: 1px solid rgba(201,146,164,.28);
+  color: #a87787; font-size: 10px; line-height: 1.4; white-space: nowrap;
+  box-shadow: 0 3px 8px rgba(95,68,84,.10);
+}
+
+/* ---- 换装面板（页内底部抽屉） ---- */
+.cp-sheet-wrap { position: absolute; inset: 0; z-index: 78; display: flex; align-items: flex-end; }
+.cp-sheet-wrap[hidden] { display: none; }
+.cp-mask { position: absolute; inset: 0; background: rgba(65,50,61,.32); }
+.cp-sheet {
+  position: relative; width: 100%; max-height: 80%;
+  display: flex; flex-direction: column; overflow: hidden;
+  background: #fffaf7; color: #51434f;
+  border-radius: 24px 24px 0 0;
+  box-shadow: 0 -12px 40px rgba(66,48,59,.18);
+  animation: cpSheetUp .22s ease;
+}
+@keyframes cpSheetUp { from { transform: translateY(18px); opacity: .6; } to { transform: translateY(0); opacity: 1; } }
+@media (max-height: 560px) { .cp-sheet { max-height: 94%; } }
+
+.cp-sheet-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px 6px; flex-shrink: 0; }
+.cp-sheet-title { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.cp-sheet-title b { font-size: 16px; color: #51434f; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 150px; }
+.cp-sheet-title span { font-size: 9.5px; color: #ad92a1; letter-spacing: .14em; white-space: nowrap; }
+.cp-x {
+  flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%;
+  border: 0; background: #f3ecef; color: #75617a; font-size: 14px; cursor: pointer;
+}
+
+.cp-preview { display: flex; align-items: center; gap: 12px; padding: 2px 16px 10px; flex-shrink: 0; }
+.cp-preview-art {
+  flex: 0 0 auto; width: 96px; height: 96px; border-radius: 20px;
+  display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(circle at 50% 62%, #fff 0%, #fdf3f6 62%, #f6ebf1 100%);
+  border: 1px solid rgba(255,255,255,.9);
+  box-shadow: 0 6px 18px rgba(105,78,92,.08);
+}
+.cp-preview-art svg { width: 84px; height: 84px; display: block; }
+.cp-preview-tip { margin: 0; font-size: 10.5px; color: #958692; line-height: 1.65; }
+
+.cp-sheet-scroll {
+  flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 2px 16px 6px;
+  scrollbar-width: none; -ms-overflow-style: none;
+}
+.cp-sheet-scroll::-webkit-scrollbar { display: none; }
+.cp-row { margin-bottom: 12px; }
+.cp-row:last-child { margin-bottom: 4px; }
+.cp-row-label { font-size: 9.5px; color: #ad92a1; letter-spacing: .14em; margin-bottom: 6px; }
+.cp-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.cp-chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  min-height: 34px; padding: 0 12px;
+  border: 1px solid rgba(94,70,87,.12); border-radius: 11px;
+  background: #fff; color: #7a6773; font-size: 11.5px; font-family: inherit;
+  cursor: pointer; white-space: nowrap;
+}
+.cp-chip.active { background: #eee8f5; border-color: #d7c9e4; color: #715d80; font-weight: 650; }
+.cp-swatch {
+  width: 10px; height: 10px; border-radius: 50%;
+  border: 1px solid rgba(0,0,0,.10); display: inline-block; flex: 0 0 auto;
+}
+
+.cp-sheet-foot {
+  flex-shrink: 0; display: flex; gap: 8px;
+  padding: 10px 16px calc(14px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid rgba(94,70,87,.07);
+}
+.cp-random {
+  flex: 1; min-height: 40px; border: 0; border-radius: 13px;
+  background: #75617e; color: #fff; font-size: 12.5px; font-weight: 650; font-family: inherit;
+  cursor: pointer;
+}
+.cp-random:active { opacity: .88; }
+.cp-reset {
+  flex: 0 0 auto; min-height: 40px; padding: 0 14px;
+  border: 1px solid rgba(94,70,87,.12); border-radius: 13px;
+  background: #fff; color: #7a6773; font-size: 11.5px; font-family: inherit;
+  cursor: pointer;
+}
