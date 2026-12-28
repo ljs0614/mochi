@@ -67,7 +67,7 @@
     user: {
       title: '我的专属衣帽柜',
       looks: {
-        default: { name: '米白开衫', desc: '参考图原款 · 深棕长发 + 金丝圆框眼镜 + 波点高领 + 米白开衫', img: 'pet/user.png', swatch: '#e9d9c6' },
+        default: { name: '米白开衫', desc: '参考图原款 · 深棕长卷发 + 金丝圆框眼镜 + 深色高领 + 米色开衫', img: 'pet/user.png', swatch: '#e9d9c6' },
         blue: { name: '雾蓝开衫', desc: '开衫换色 · 雾蓝，长发与金丝眼镜不变', img: 'pet/user_blue.png', swatch: '#c4d4e6' },
         pink: { name: '樱粉开衫', desc: '开衫换色 · 樱粉，长发与金丝眼镜不变', img: 'pet/user_pink.png', swatch: '#efd0d7' }
       }
