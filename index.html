@@ -10998,15 +10998,15 @@ position: absolute;
 right: 6px;
 bottom: calc(84px + env(safe-area-inset-bottom, 0px));
 z-index: 40;
-width: 184px;
+width: 140px;
 display: flex; flex-direction: column; align-items: center;
-user-select: none; -webkit-user-select: none;
+-webkit-user-select: none; user-select: none;
 touch-action: none;
 font-family: inherit;
 }
 .chat-pet[hidden] { display: none; }
 .cp-bubble {
-position: absolute; right: 188px; bottom: 54px;
+position: absolute; right: 144px; bottom: 54px;
 width: max-content; max-width: 146px;
 padding: 7px 10px; border-radius: 16px 16px 4px 16px;
 background: rgba(255,253,251,.97); border: 1px solid #fff;
@@ -11016,12 +11016,12 @@ opacity: 0; transform: translateY(4px);
 transition: opacity .22s, transform .22s;
 pointer-events: none;
 }
-.chat-pet.cp-on-left .cp-bubble { right: auto; left: 188px; border-radius: 16px 16px 16px 4px; }
+.chat-pet.cp-on-left .cp-bubble { right: auto; left: 144px; border-radius: 16px 16px 16px 4px; }
 .cp-bubble.show { opacity: 1; transform: translateY(0); }
 .cp-stage {
 position: relative; display: flex; flex-direction: column;
 align-items: center; justify-content: flex-end;
-width: 184px; height: 132px;
+width: 140px; height: 132px;
 padding: 0; border: 0; background: transparent; cursor: pointer;
 -webkit-tap-highlight-color: transparent; font-family: inherit;
 }
@@ -11040,7 +11040,7 @@ transition: transform .15s;
 display: block; width: 100%; height: 100%; object-fit: contain;
 filter: drop-shadow(0 6px 9px rgba(95,68,84,.18));
 animation: cpBob 2.8s ease-in-out infinite;
-pointer-events: none; user-select: none;
+pointer-events: none; -webkit-user-select: none; user-select: none;
 transition: filter .25s;
 }
 .cp-fig-dream .cp-img { animation-delay: .9s; }
@@ -11101,24 +11101,16 @@ animation: cpFloat var(--dur, 1s) ease-out var(--delay, 0s) forwards;
 .cp-do-stretch { animation: cpStretch .9s ease 1; }
 @keyframes cpStretch { 0%,100% { transform: translateY(0) scaleY(1); } 45% { transform: translateY(-5px) scaleY(1.05); } }
 .cp-duo-hug .cp-fig-dream { animation: cpHugDream 1.3s ease; }
-.cp-duo-hug .cp-fig-user { animation: cpHugUser 1.3s ease; }
-@keyframes cpHugDream { 0%,100% { transform: translateX(0) rotate(0); } 36%,66% { transform: translateX(-11px) rotate(-5deg); } }
-@keyframes cpHugUser { 0%,100% { transform: translateX(0) rotate(0); } 36%,66% { transform: translateX(11px) rotate(5deg); } }
+@keyframes cpHugDream { 0%,100% { transform: translateX(0) rotate(0); } 36%,66% { transform: translateX(-6px) rotate(-5deg) scale(1.03); } }
 .cp-duo-highfive .cp-fig-dream { animation: cpHighDream 1.2s ease; }
-.cp-duo-highfive .cp-fig-user { animation: cpHighUser 1.2s ease; }
-@keyframes cpHighDream { 0%,100% { transform: translate(0,0) rotate(0); } 40% { transform: translate(-8px,-11px) rotate(-5deg); } 70% { transform: translate(-8px,0) rotate(0); } }
-@keyframes cpHighUser { 0%,100% { transform: translate(0,0) rotate(0); } 40% { transform: translate(8px,-11px) rotate(5deg); } 70% { transform: translate(8px,0) rotate(0); } }
-.cp-duo-heartduo .cp-fig-dream, .cp-duo-heartduo .cp-fig-user { animation: cpHeartDuo 1.1s ease 1; }
+@keyframes cpHighDream { 0%,100% { transform: translateY(0) rotate(0); } 40% { transform: translateY(-11px) rotate(-5deg); } 70% { transform: translateY(0) rotate(0); } }
+.cp-duo-heartduo .cp-fig-dream { animation: cpHeartDuo 1.1s ease 1; }
 @keyframes cpHeartDuo { 0%,100% { transform: scale(1) rotate(0); } 35% { transform: scale(1.07) rotate(-3deg); } 65% { transform: scale(1.07) rotate(3deg); } }
 .cp-duo-headpat .cp-fig-dream { animation: cpPatDream 1.3s ease; }
-.cp-duo-headpat .cp-fig-user { animation: cpPatUser 1.3s ease; }
-@keyframes cpPatDream { 0%,100% { transform: translateX(0) rotate(0); } 35%,70% { transform: translateX(-14px) rotate(-7deg); } }
-@keyframes cpPatUser { 0%,100% { transform: translateY(0) rotate(0); } 40%,70% { transform: translateY(3px) rotate(-3deg); } }
+@keyframes cpPatDream { 0%,100% { transform: translateY(0) rotate(0); } 35%,70% { transform: translateY(4px) rotate(-6deg); } }
 .cp-duo-hold .cp-fig-dream { animation: cpHoldDream 1.5s ease; }
-.cp-duo-hold .cp-fig-user { animation: cpHoldUser 1.5s ease; }
-@keyframes cpHoldDream { 0%,100% { transform: translateX(0) rotate(0); } 30%,70% { transform: translateX(-6px) rotate(3deg); } }
-@keyframes cpHoldUser { 0%,100% { transform: translateX(0) rotate(0); } 30%,70% { transform: translateX(6px) rotate(-3deg); } }
-.cp-duo-cheer .cp-fig-dream, .cp-duo-cheer .cp-fig-user { animation: cpCheer 1.1s ease 2; }
+@keyframes cpHoldDream { 0%,100% { transform: translateX(0) rotate(0); } 30%,70% { transform: translateX(-5px) rotate(3deg); } }
+.cp-duo-cheer .cp-fig-dream { animation: cpCheer 1.1s ease 2; }
 @keyframes cpCheer { 0%,100% { transform: translateY(0); } 40% { transform: translateY(-13px) rotate(3deg); } 70% { transform: translateY(0); } }
 .cp-panel-wrap {
 position: fixed; inset: 0; z-index: 160;
@@ -11181,7 +11173,6 @@ overflow: hidden;
 .cp-wd-meta { min-width: 0; }
 .cp-wd-meta b { display: block; font-size: 14px; color: #51434f; margin-bottom: 3px; }
 .cp-wd-meta p { margin: 0; font-size: 10px; color: #958692; line-height: 1.55; }
-.cp-wd-tip { margin-top: 6px !important; color: #b39ba7 !important; font-size: 9.5px !important; }
 .cp-btn-soft {
 margin-top: 7px; min-height: 32px; padding: 0 12px; border: 0; border-radius: 10px;
 background: #eee8f5; color: #715d80; font-size: 11px; font-family: inherit; cursor: pointer;
@@ -12730,7 +12721,7 @@ background: radial-gradient(circle at 50% 58%, #fff 0%, #fbf1f5 70%, #f4eaf0 100
         <div class="set-row" id="row-changelog">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 12c0-5.5 3.5-10 10-10 3.7 0 7 2 8.8 5M22 12c0 5.5-3.5 10-10 10-3.7 0-7-2-8.8-5"/></svg></div>
           <div class="txt">版本与更新<span class="sub">当前版本 · 一键更新到最新（更新摘要见开屏公告）</span></div>
-          <div class="val" id="about-ver-val">v3.26.613</div>
+          <div class="val" id="about-ver-val">v3.26.614</div>
           <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></div>
         </div>
         <!-- #606 开源与致谢：开源/私有部署说明 + 灵感来源与致谢（内容与功能介绍页同源，做成独立入口） -->
@@ -12799,7 +12790,7 @@ background: radial-gradient(circle at 50% 58%, #fff 0%, #fbf1f5 70%, #f4eaf0 100
         </div>
       </div>
       </div><!-- /them-sec about -->
-      <div class="ver">Mochi 字卡传讯 v3.26.613</div>
+      <div class="ver">Mochi 字卡传讯 v3.26.614</div>
       <div class="ver-credit">原版小红书@言序（1842523578）</div>
       <!-- v3.27.x：设置页底部防骗声明 -->
       <div class="set-alert">
@@ -13195,7 +13186,7 @@ background: radial-gradient(circle at 50% 58%, #fff 0%, #fbf1f5 70%, #f4eaf0 100
             <div class="lic-hero-top">
               <div class="lic-title">Mochi 字卡传讯</div>
               <span class="lic-badge">原版</span>
-              <span class="lic-ver">v3.26.613</span>
+              <span class="lic-ver">v3.26.614</span>
             </div>
             <div class="lic-p">原创极简风情侣字卡传讯，不是小手机：黑白灰简约设计，数据全部保存在本地、无需联网；所有内容均为代码触发、按概率运行，联系方可主动发送聊天消息。代码从零编写并完全开源——本作即原版。</div>
             <!-- v3.26.x #648：原版口径澄清——唯一原版使用网站＋其他版本均为开放二传二改产生的二传/二改版 -->
@@ -17988,7 +17979,7 @@ background: radial-gradient(circle at 50% 58%, #fff 0%, #fbf1f5 70%, #f4eaf0 100
       <div class="set-group glass" data-tag="profile" id="cs-pet-group">
         <div class="set-row" id="cs-pet-show-row">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.5-6 8-6s8 2 8 6"/><path d="M17 5l1.2 1.2M20 8l-1.2 1.2"/></svg></div>
-          <div class="txt">是否显示形象<span class="sub">关闭后聊天页不显示拼豆小人；开启即恢复，无需刷新</span></div>
+          <div class="txt">是否显示形象<span class="sub">关闭后聊天页不显示梦角形象；开启即恢复，无需刷新</span></div>
           <label class="toggle"><input type="checkbox" id="cs-pet-show" checked><span class="tk"></span></label>
         </div>
         <div class="set-row" id="cs-pet-char-row">
@@ -18003,7 +17994,7 @@ background: radial-gradient(circle at 50% 58%, #fff 0%, #fbf1f5 70%, #f4eaf0 100
         </div>
         <div class="set-row" id="cs-pet-action-row">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h4l2-7 4 14 2-7h2"/></svg></div>
-          <div class="txt">动作、表情与关键词触发<span class="sub">梦角与我都能触发动作；设置关键词自动反应与触发概率</span></div>
+          <div class="txt">动作、表情与关键词触发<span class="sub">梦角可触发表情与动作；设置关键词自动反应与触发概率</span></div>
           <div class="val">设置</div>
         </div>
       </div>
@@ -82659,7 +82650,7 @@ if (!page) return;
 const KEY = 'chat-pet';
 const $ = (id) => document.getElementById(id);
 const DREAM_IDS = ['shenyi', 'liqi', 'chali'];
-const ALL_IDS = ['shenyi', 'liqi', 'chali', 'user'];
+const ALL_IDS = DREAM_IDS;
 function store() {
 try { const s = window.activeStore ? window.activeStore() : null; if (s && s.get) return s; } catch (e) {}
 return null;
@@ -82680,8 +82671,7 @@ function clone(v) { return JSON.parse(JSON.stringify(v)); }
 const CHAR_INFO = {
 shenyi: { name: '沈翊', kind: 'dream' },
 liqi: { name: '李淇', kind: 'dream' },
-chali: { name: '查理苏', kind: 'dream' },
-user: { name: '我', kind: 'user' }
+chali: { name: '查理苏', kind: 'dream' }
 };
 const CLOSETS = {
 shenyi: {
@@ -82706,14 +82696,6 @@ looks: {
 default: { name: '米白毛绒帽', desc: '参考图原款 · 米白毛绒帽（棕白纹带+流苏）+ 米色围脖 + 银发紫眸', img: 'pet/chali.png', swatch: '#f0e8dc' },
 pink: { name: '樱粉毛绒帽', desc: '帽子外套换色 · 樱粉，棕带与围脖不变', img: 'pet/chali_pink.png', swatch: '#f4d6de' },
 blue: { name: '雾蓝毛绒帽', desc: '帽子外套换色 · 雾蓝，棕带与围脖不变', img: 'pet/chali_blue.png', swatch: '#d6e2f4' }
-}
-},
-user: {
-title: '我的专属衣帽柜',
-looks: {
-default: { name: '米白开衫', desc: '参考图原款 · 深棕长卷发 + 金丝圆框眼镜 + 深色高领 + 米色开衫', img: 'pet/user.png', swatch: '#e9d9c6' },
-blue: { name: '雾蓝开衫', desc: '开衫换色 · 雾蓝，长发与金丝眼镜不变', img: 'pet/user_blue.png', swatch: '#c4d4e6' },
-pink: { name: '樱粉开衫', desc: '开衫换色 · 樱粉，长发与金丝眼镜不变', img: 'pet/user_pink.png', swatch: '#efd0d7' }
 }
 }
 };
@@ -82763,8 +82745,7 @@ const DEFAULT_RULES = [
 const TARGETS = [
 { id: 'speaker', name: '发消息的人' },
 { id: 'dream', name: '梦角' },
-{ id: 'user', name: '我' },
-{ id: 'both', name: '两人一起' }
+{ id: 'both', name: '梦角（互动）' }
 ];
 function actionExists(id) { return !!(EXPR_MAP[id] || SOLO_MAP[id] || DUO_MAP[id]); }
 function actionName(id) {
@@ -82831,35 +82812,29 @@ const look = lookOf(charId);
 return '<img class="cp-img' + (cls ? ' ' + cls : '') + '" src="' + look.img + '" alt="' + CHAR_INFO[charId].name + '" draggable="false">';
 }
 const state = {
-expr: { dream: 'neutral', user: 'neutral' },
-timers: { dream: null, user: null },
+expr: { dream: 'neutral' },
+timers: { dream: null },
 panelTab: 'wardrobe',
 wardrobeChar: 'shenyi',
-actTarget: 'dream',
 dragMoved: false,
 dirtyChanged: false
 };
 let root = null, panelWrap = null, pickerWrap = null;
 let elBubble = null, elStage = null, elNameDream = null;
 let bubbleTimer = null;
-function figureEls(side) {
-const ids = side === 'dream' ? ['cp-fig-dream', 'cp-act-dream'] : ['cp-fig-user', 'cp-act-user'];
-return ids.map((id) => $(id)).filter(Boolean);
+function figureEls() {
+return ['cp-fig-dream', 'cp-act-dream'].map((id) => $(id)).filter(Boolean);
 }
-function figArtIds(side) {
-return side === 'dream' ? ['cp-art-dream', 'cp-act-art-dream'] : ['cp-art-user', 'cp-act-art-user'];
+function figMoodIds() {
+return ['cp-mood-dream', 'cp-act-mood-dream'].map((id) => $(id)).filter(Boolean);
 }
-function figMoodIds(side) {
-const ids = side === 'dream' ? ['cp-mood-dream', 'cp-act-mood-dream'] : ['cp-mood-user', 'cp-act-mood-user'];
-return ids.map((id) => $(id)).filter(Boolean);
-}
-function applyExpr(side, exprId) {
+function applyExpr(exprId) {
 const e = EXPR_MAP[exprId] || EXPR_MAP.neutral;
-figureEls(side).forEach((el) => {
+figureEls().forEach((el) => {
 ['neutral', 'happy', 'shy', 'surprise', 'wink', 'sad', 'angry', 'sleepy'].forEach((k) => el.classList.remove('cp-expr-' + k));
 if (e.id !== 'neutral') el.classList.add('cp-expr-' + e.id);
 });
-figMoodIds(side).forEach((el) => {
+figMoodIds().forEach((el) => {
 el.textContent = e.id === 'neutral' ? '' : e.mood;
 el.classList.toggle('show', e.id !== 'neutral');
 });
@@ -82868,13 +82843,11 @@ function renderPet() {
 if (!root) return;
 const dreamId = data.activeChar;
 ['cp-art-dream', 'cp-act-art-dream'].forEach((id) => { const el = $(id); if (el) el.innerHTML = avatarImg(dreamId); });
-['cp-art-user', 'cp-act-art-user'].forEach((id) => { const el = $(id); if (el) el.innerHTML = avatarImg('user'); });
 const name = CHAR_INFO[dreamId].name;
 if (elNameDream) elNameDream.textContent = name;
 const actName = $('cp-act-name-dream');
 if (actName) actName.textContent = name;
-applyExpr('dream', state.expr.dream);
-applyExpr('user', state.expr.user);
+applyExpr(state.expr.dream);
 const val = $('cs-pet-char-val');
 if (val) val.textContent = name;
 const sw = $('cs-pet-show');
@@ -82892,19 +82865,19 @@ const sw = $('cs-pet-show');
 if (sw) sw.checked = !!data.visible;
 }
 function stopTimers() {
-clearTimeout(state.timers.dream); clearTimeout(state.timers.user);
-state.timers.dream = state.timers.user = null;
+clearTimeout(state.timers.dream);
+state.timers.dream = null;
 }
 function setExpr(side, exprId, holdMs) {
 if (!EXPR_MAP[exprId]) exprId = 'neutral';
-state.expr[side] = exprId;
-applyExpr(side, exprId);
-clearTimeout(state.timers[side]);
-state.timers[side] = null;
+state.expr.dream = exprId;
+applyExpr(exprId);
+clearTimeout(state.timers.dream);
+state.timers.dream = null;
 if (holdMs !== 0) {
-state.timers[side] = setTimeout(() => {
-state.expr[side] = 'neutral';
-applyExpr(side, 'neutral');
+state.timers.dream = setTimeout(() => {
+state.expr.dream = 'neutral';
+applyExpr('neutral');
 }, holdMs || 3200);
 }
 }
@@ -82916,8 +82889,7 @@ clearTimeout(bubbleTimer);
 bubbleTimer = setTimeout(() => elBubble.classList.remove('show'), ms || 4000);
 }
 function saySide(side, text) {
-const name = side === 'user' ? '我' : CHAR_INFO[data.activeChar].name;
-say(name + '：' + text, 3000);
+say(CHAR_INFO[data.activeChar].name + '：' + text, 3000);
 }
 function fxLayers() {
 return ['cp-fx-layer', 'cp-act-fx'].map((id) => $(id)).filter(Boolean);
@@ -82930,30 +82902,30 @@ const host = layer.parentElement;
 if (!host || host.hidden) return;
 for (let i = 0; i < (n || 5); i++) {
 const s = document.createElement('span');
-s.className = 'cp-fx-item cp-fx-' + (side || 'center');
+s.className = 'cp-fx-item cp-fx-center';
 s.textContent = rnd(glyphs);
 s.style.setProperty('--dx', (Math.random() * 60 - 30).toFixed(0) + 'px');
 s.style.setProperty('--dur', (0.85 + Math.random() * 0.5).toFixed(2) + 's');
 s.style.setProperty('--delay', (Math.random() * 0.18).toFixed(2) + 's');
-s.style.left = (side === 'user' ? (30 + Math.random() * 18) : side === 'dream' ? (58 + Math.random() * 18) : (42 + Math.random() * 22)) + '%';
-s.style.top = (24 + Math.random() * 16) + '%';
+s.style.left = (44 + Math.random() * 24) + '%';
+s.style.top = (22 + Math.random() * 16) + '%';
 layer.appendChild(s);
 setTimeout(() => { if (s.parentNode) s.parentNode.removeChild(s); }, 1700);
 }
 });
 }
-function playSolo(actionId, side) {
+function playSolo(actionId) {
 const act = SOLO_MAP[actionId];
 if (!act) return;
-if (act.expr) setExpr(side, act.expr, 3200);
-figureEls(side).forEach((el) => {
+if (act.expr) setExpr('dream', act.expr, 3200);
+figureEls().forEach((el) => {
 el.classList.remove('cp-do-' + act.anim);
 void el.offsetWidth;
 el.classList.add('cp-do-' + act.anim);
 setTimeout(() => el.classList.remove('cp-do-' + act.anim), 1400);
 });
-if (act.fx) spawnFx(act.fx, side, 4);
-if (act.say) setTimeout(() => { if (data.visible) saySide(side, rnd(act.say)); }, 120);
+if (act.fx) spawnFx(act.fx, 'center', 4);
+if (act.say) setTimeout(() => { if (data.visible) saySide('dream', rnd(act.say)); }, 120);
 vib(8);
 }
 function playDuo(actionId) {
@@ -82967,25 +82939,17 @@ h.classList.add('cp-duo-' + act.anim);
 setTimeout(() => h.classList.remove('cp-duo-' + act.anim), 1700);
 });
 if (act.exprDream) setExpr('dream', act.exprDream, 3200);
-if (act.exprUser) setExpr('user', act.exprUser, 3200);
 if (act.fx) spawnFx(act.fx, 'center', 6);
 vib(10);
 }
 function triggerAction(actionId, target) {
 if (DUO_MAP[actionId]) { playDuo(actionId); return; }
-if (SOLO_MAP[actionId]) {
-if (target === 'both') { playSolo(actionId, 'dream'); playSolo(actionId, 'user'); }
-else playSolo(actionId, target === 'user' ? 'user' : 'dream');
-return;
-}
-if (EXPR_MAP[actionId]) {
-if (target === 'both') { setExpr('dream', actionId); setExpr('user', actionId); }
-else setExpr(target === 'user' ? 'user' : 'dream', actionId);
-}
+if (SOLO_MAP[actionId]) { playSolo(actionId); return; }
+if (EXPR_MAP[actionId]) setExpr('dream', actionId);
 }
 function triggerManual(actionId) {
 if (DUO_MAP[actionId]) { playDuo(actionId); return; }
-triggerAction(actionId, state.actTarget === 'user' ? 'user' : 'dream');
+triggerAction(actionId, 'dream');
 }
 function ensureDom() {
 if (root) return;
@@ -82995,7 +82959,6 @@ root.className = 'chat-pet';
 root.innerHTML = '<div class="cp-bubble" id="cp-bubble"></div>'
 + '<button class="cp-stage" id="cp-stage" type="button" aria-label="梦角形象，点击打开衣帽与动作" title="点我换装 / 做动作">'
 + '<span class="cp-figs">'
-+ '<span class="cp-figure cp-fig-user" id="cp-fig-user"><span class="cp-art" id="cp-art-user"></span><span class="cp-mood" id="cp-mood-user"></span><span class="cp-name">我</span></span>'
 + '<span class="cp-figure cp-fig-dream" id="cp-fig-dream"><span class="cp-art" id="cp-art-dream"></span><span class="cp-mood" id="cp-mood-dream"></span><span class="cp-name" id="cp-name-dream">沈翊</span></span>'
 + '</span>'
 + '<span class="cp-fx-layer" id="cp-fx-layer"></span>'
@@ -83160,9 +83123,8 @@ if (ALL_IDS.indexOf(state.wardrobeChar) < 0) state.wardrobeChar = data.activeCha
 const wc = state.wardrobeChar;
 const clos = CLOSETS[wc];
 const cur = data.looks[wc];
-const isDream = DREAM_IDS.indexOf(wc) >= 0;
 const isActive = wc === data.activeChar;
-const tabs = ALL_IDS.map((id) => '<button type="button" class="cp-wtab' + (wc === id ? ' active' : '') + '" data-wchar="' + id + '">' + CHAR_INFO[id].name + '</button>').join('');
+const tabs = DREAM_IDS.map((id) => '<button type="button" class="cp-wtab' + (wc === id ? ' active' : '') + '" data-wchar="' + id + '">' + CHAR_INFO[id].name + '</button>').join('');
 const looks = Object.keys(clos.looks).map((id) => {
 const it = clos.looks[id];
 return '<button type="button" class="cp-chip cp-look-chip' + (cur === id ? ' active' : '') + '" data-look="' + id + '">'
@@ -83171,7 +83133,7 @@ return '<button type="button" class="cp-chip cp-look-chip' + (cur === id ? ' act
 pane.innerHTML = '<div class="cp-wtabs">' + tabs + '</div>'
 + '<div class="cp-wd-preview"><div class="cp-wd-art" id="cp-wd-art">' + avatarImg(wc) + '</div>'
 + '<div class="cp-wd-meta"><b>' + CHAR_INFO[wc].name + '</b><p>' + esc(clos.title) + ' · 独立存档，不与其他角色共用</p>'
-+ (isDream ? '<button class="cp-btn-soft" type="button" id="cp-wd-set" ' + (isActive ? 'disabled' : '') + '>' + (isActive ? '正在聊天页展示' : '设为当前展示') + '</button>' : '<p class="cp-wd-tip">「我」的形象固定与梦角同台展示</p>')
++ '<button class="cp-btn-soft" type="button" id="cp-wd-set" ' + (isActive ? 'disabled' : '') + '>' + (isActive ? '正在聊天页展示' : '设为当前展示') + '</button>'
 + '</div></div>'
 + '<div class="cp-row"><div class="cp-row-label">服饰与配饰造型</div><div class="cp-chips">' + looks + '</div></div>'
 + '<p class="cp-hint" id="cp-look-desc">' + esc(clos.looks[cur].desc) + '</p>'
@@ -83187,15 +83149,11 @@ const soloChips = SOLO_ACTIONS.map((e) => '<button type="button" class="cp-chip"
 const duoChips = DUO_ACTIONS.map((e) => '<button type="button" class="cp-chip cp-chip-duo" data-act="' + e.id + '">' + e.name + '</button>').join('');
 pane.innerHTML = '<div class="cp-act-stage" id="cp-act-stage">'
 + '<div class="cp-figs">'
-+ '<div class="cp-figure cp-fig-user" id="cp-act-user"><span class="cp-art" id="cp-act-art-user"></span><span class="cp-mood" id="cp-act-mood-user"></span><span class="cp-name">我</span></div>'
 + '<div class="cp-figure cp-fig-dream" id="cp-act-dream"><span class="cp-art" id="cp-act-art-dream"></span><span class="cp-mood" id="cp-act-mood-dream"></span><span class="cp-name" id="cp-act-name-dream">' + dreamName + '</span></div>'
 + '</div><div class="cp-fx-layer" id="cp-act-fx"></div></div>'
-+ '<div class="cp-act-target"><span>动作对象</span>'
-+ '<button type="button" class="cp-tchip' + (state.actTarget === 'dream' ? ' active' : '') + '" data-atarget="dream">' + dreamName + '</button>'
-+ '<button type="button" class="cp-tchip' + (state.actTarget === 'user' ? ' active' : '') + '" data-atarget="user">我</button></div>'
-+ '<div class="cp-row"><div class="cp-row-label">表情</div><div class="cp-chips">' + exprChips + '</div></div>'
-+ '<div class="cp-row"><div class="cp-row-label">单人动作（作用于上方所选对象）</div><div class="cp-chips">' + soloChips + '</div></div>'
-+ '<div class="cp-row"><div class="cp-row-label">互动动作（梦角与我一起）</div><div class="cp-chips">' + duoChips + '</div></div>'
++ '<div class="cp-row"><div class="cp-row-label">表情（' + dreamName + '）</div><div class="cp-chips">' + exprChips + '</div></div>'
++ '<div class="cp-row"><div class="cp-row-label">单人动作（' + dreamName + '）</div><div class="cp-chips">' + soloChips + '</div></div>'
++ '<div class="cp-row"><div class="cp-row-label">互动动作（' + dreamName + ' 的贴贴、比心等）</div><div class="cp-chips">' + duoChips + '</div></div>'
 + '<p class="cp-hint">点选项立即触发；聊天时还会按「关键词」和「概率」自动触发。</p>';
 renderPet();
 }
@@ -83279,11 +83237,7 @@ vib(10);
 return;
 }
 const at = t.closest('[data-atarget]');
-if (at) {
-state.actTarget = at.dataset.atarget === 'user' ? 'user' : 'dream';
-renderActions();
-return;
-}
+if (at) return;
 const act = t.closest('[data-act]');
 if (act) {
 triggerManual(act.dataset.act);
@@ -83478,7 +83432,7 @@ if (panelWrap && !panelWrap.hidden) closePanel();
 });
 document.addEventListener('contact-switched', () => {
 data = loadData();
-state.expr = { dream: 'neutral', user: 'neutral' };
+state.expr = { dream: 'neutral' };
 stopTimers();
 state.dragMoved = false;
 if (root) {
@@ -83575,4 +83529,4 @@ if (window.__mochiLoaded) window.__mochiLoaded.push("chat-pet.js");
 </body>
 </html>
 
-<!-- __MOCHI_EOF__ my7fsnvg -->
+<!-- __MOCHI_EOF__ my7gaia5 -->

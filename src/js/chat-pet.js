@@ -1,9 +1,9 @@
 // ===== 聊天页梦角形象（参考图半身小人 · 衣帽柜 / 动作 / 关键词 / 概率）v3 =====
-// 形象直接采用四张参考图裁切的透明底半身像：
-// 沈翊 / 李淇 / 查理苏 三个梦角 + 用户本人「我」同台展示；可拖动。
+// 形象直接采用三张参考图裁切的透明底半身像：
+// 沈翊 / 李淇 / 查理苏 三个梦角，每次只展示当前选中的梦角；可拖动。
 // 聊天设置→形象：显示开关（实时生效、持久化）、切换展示的梦角；
 // 每个角色有独立衣帽柜（服饰配色/配饰打包为独立造型资源，互不共用、单独存档）；
-// 表情 / 单人动作 / 双人互动动作；聊天关键词自动触发；动作与规则均可调 0~100% 概率。
+// 表情 / 单人动作 / 互动动作；聊天关键词自动触发；动作与规则均可调 0~100% 概率。
 // 数据按联系人隔离：activeStore() 键 chat-pet（无 activeStore 时退回 localStorage 同键）。
 (function () {
   const page = document.getElementById('page-chat');
@@ -11,7 +11,7 @@
   const KEY = 'chat-pet';
   const $ = (id) => document.getElementById(id);
   const DREAM_IDS = ['shenyi', 'liqi', 'chali'];
-  const ALL_IDS = ['shenyi', 'liqi', 'chali', 'user'];
+  const ALL_IDS = DREAM_IDS;
 
   // ---- 存储 ----
   function store() {
@@ -36,8 +36,7 @@
   const CHAR_INFO = {
     shenyi: { name: '沈翊', kind: 'dream' },
     liqi: { name: '李淇', kind: 'dream' },
-    chali: { name: '查理苏', kind: 'dream' },
-    user: { name: '我', kind: 'user' }
+    chali: { name: '查理苏', kind: 'dream' }
   };
   const CLOSETS = {
     shenyi: {
@@ -62,14 +61,6 @@
         default: { name: '米白毛绒帽', desc: '参考图原款 · 米白毛绒帽（棕白纹带+流苏）+ 米色围脖 + 银发紫眸', img: 'pet/chali.png', swatch: '#f0e8dc' },
         pink: { name: '樱粉毛绒帽', desc: '帽子外套换色 · 樱粉，棕带与围脖不变', img: 'pet/chali_pink.png', swatch: '#f4d6de' },
         blue: { name: '雾蓝毛绒帽', desc: '帽子外套换色 · 雾蓝，棕带与围脖不变', img: 'pet/chali_blue.png', swatch: '#d6e2f4' }
-      }
-    },
-    user: {
-      title: '我的专属衣帽柜',
-      looks: {
-        default: { name: '米白开衫', desc: '参考图原款 · 深棕长卷发 + 金丝圆框眼镜 + 深色高领 + 米色开衫', img: 'pet/user.png', swatch: '#e9d9c6' },
-        blue: { name: '雾蓝开衫', desc: '开衫换色 · 雾蓝，长发与金丝眼镜不变', img: 'pet/user_blue.png', swatch: '#c4d4e6' },
-        pink: { name: '樱粉开衫', desc: '开衫换色 · 樱粉，长发与金丝眼镜不变', img: 'pet/user_pink.png', swatch: '#efd0d7' }
       }
     }
   };
@@ -122,8 +113,7 @@
   const TARGETS = [
     { id: 'speaker', name: '发消息的人' },
     { id: 'dream', name: '梦角' },
-    { id: 'user', name: '我' },
-    { id: 'both', name: '两人一起' }
+    { id: 'both', name: '梦角（互动）' }
   ];
 
   function actionExists(id) { return !!(EXPR_MAP[id] || SOLO_MAP[id] || DUO_MAP[id]); }
@@ -197,11 +187,10 @@
 
   // ---- 运行时状态 ----
   const state = {
-    expr: { dream: 'neutral', user: 'neutral' },
-    timers: { dream: null, user: null },
+    expr: { dream: 'neutral' },
+    timers: { dream: null },
     panelTab: 'wardrobe',
     wardrobeChar: 'shenyi',
-    actTarget: 'dream',
     dragMoved: false,
     dirtyChanged: false
   };
@@ -209,25 +198,20 @@
   let elBubble = null, elStage = null, elNameDream = null;
   let bubbleTimer = null;
 
-  function figureEls(side) {
-    const ids = side === 'dream' ? ['cp-fig-dream', 'cp-act-dream'] : ['cp-fig-user', 'cp-act-user'];
-    return ids.map((id) => $(id)).filter(Boolean);
+  function figureEls() {
+    return ['cp-fig-dream', 'cp-act-dream'].map((id) => $(id)).filter(Boolean);
   }
-  function figArtIds(side) {
-    return side === 'dream' ? ['cp-art-dream', 'cp-act-art-dream'] : ['cp-art-user', 'cp-act-art-user'];
-  }
-  function figMoodIds(side) {
-    const ids = side === 'dream' ? ['cp-mood-dream', 'cp-act-mood-dream'] : ['cp-mood-user', 'cp-act-mood-user'];
-    return ids.map((id) => $(id)).filter(Boolean);
+  function figMoodIds() {
+    return ['cp-mood-dream', 'cp-act-mood-dream'].map((id) => $(id)).filter(Boolean);
   }
 
-  function applyExpr(side, exprId) {
+  function applyExpr(exprId) {
     const e = EXPR_MAP[exprId] || EXPR_MAP.neutral;
-    figureEls(side).forEach((el) => {
+    figureEls().forEach((el) => {
       ['neutral', 'happy', 'shy', 'surprise', 'wink', 'sad', 'angry', 'sleepy'].forEach((k) => el.classList.remove('cp-expr-' + k));
       if (e.id !== 'neutral') el.classList.add('cp-expr-' + e.id);
     });
-    figMoodIds(side).forEach((el) => {
+    figMoodIds().forEach((el) => {
       el.textContent = e.id === 'neutral' ? '' : e.mood;
       el.classList.toggle('show', e.id !== 'neutral');
     });
@@ -236,13 +220,11 @@
     if (!root) return;
     const dreamId = data.activeChar;
     ['cp-art-dream', 'cp-act-art-dream'].forEach((id) => { const el = $(id); if (el) el.innerHTML = avatarImg(dreamId); });
-    ['cp-art-user', 'cp-act-art-user'].forEach((id) => { const el = $(id); if (el) el.innerHTML = avatarImg('user'); });
     const name = CHAR_INFO[dreamId].name;
     if (elNameDream) elNameDream.textContent = name;
     const actName = $('cp-act-name-dream');
     if (actName) actName.textContent = name;
-    applyExpr('dream', state.expr.dream);
-    applyExpr('user', state.expr.user);
+    applyExpr(state.expr.dream);
     const val = $('cs-pet-char-val');
     if (val) val.textContent = name;
     const sw = $('cs-pet-show');
@@ -261,19 +243,19 @@
     if (sw) sw.checked = !!data.visible;
   }
   function stopTimers() {
-    clearTimeout(state.timers.dream); clearTimeout(state.timers.user);
-    state.timers.dream = state.timers.user = null;
+    clearTimeout(state.timers.dream);
+    state.timers.dream = null;
   }
   function setExpr(side, exprId, holdMs) {
     if (!EXPR_MAP[exprId]) exprId = 'neutral';
-    state.expr[side] = exprId;
-    applyExpr(side, exprId);
-    clearTimeout(state.timers[side]);
-    state.timers[side] = null;
+    state.expr.dream = exprId;
+    applyExpr(exprId);
+    clearTimeout(state.timers.dream);
+    state.timers.dream = null;
     if (holdMs !== 0) {
-      state.timers[side] = setTimeout(() => {
-        state.expr[side] = 'neutral';
-        applyExpr(side, 'neutral');
+      state.timers.dream = setTimeout(() => {
+        state.expr.dream = 'neutral';
+        applyExpr('neutral');
       }, holdMs || 3200);
     }
   }
@@ -285,8 +267,7 @@
     bubbleTimer = setTimeout(() => elBubble.classList.remove('show'), ms || 4000);
   }
   function saySide(side, text) {
-    const name = side === 'user' ? '我' : CHAR_INFO[data.activeChar].name;
-    say(name + '：' + text, 3000);
+    say(CHAR_INFO[data.activeChar].name + '：' + text, 3000);
   }
 
   // ---- 动作与特效 ----
@@ -301,30 +282,30 @@
       if (!host || host.hidden) return;
       for (let i = 0; i < (n || 5); i++) {
         const s = document.createElement('span');
-        s.className = 'cp-fx-item cp-fx-' + (side || 'center');
+        s.className = 'cp-fx-item cp-fx-center';
         s.textContent = rnd(glyphs);
         s.style.setProperty('--dx', (Math.random() * 60 - 30).toFixed(0) + 'px');
         s.style.setProperty('--dur', (0.85 + Math.random() * 0.5).toFixed(2) + 's');
         s.style.setProperty('--delay', (Math.random() * 0.18).toFixed(2) + 's');
-        s.style.left = (side === 'user' ? (30 + Math.random() * 18) : side === 'dream' ? (58 + Math.random() * 18) : (42 + Math.random() * 22)) + '%';
-        s.style.top = (24 + Math.random() * 16) + '%';
+        s.style.left = (44 + Math.random() * 24) + '%';
+        s.style.top = (22 + Math.random() * 16) + '%';
         layer.appendChild(s);
         setTimeout(() => { if (s.parentNode) s.parentNode.removeChild(s); }, 1700);
       }
     });
   }
-  function playSolo(actionId, side) {
+  function playSolo(actionId) {
     const act = SOLO_MAP[actionId];
     if (!act) return;
-    if (act.expr) setExpr(side, act.expr, 3200);
-    figureEls(side).forEach((el) => {
+    if (act.expr) setExpr('dream', act.expr, 3200);
+    figureEls().forEach((el) => {
       el.classList.remove('cp-do-' + act.anim);
       void el.offsetWidth;
       el.classList.add('cp-do-' + act.anim);
       setTimeout(() => el.classList.remove('cp-do-' + act.anim), 1400);
     });
-    if (act.fx) spawnFx(act.fx, side, 4);
-    if (act.say) setTimeout(() => { if (data.visible) saySide(side, rnd(act.say)); }, 120);
+    if (act.fx) spawnFx(act.fx, 'center', 4);
+    if (act.say) setTimeout(() => { if (data.visible) saySide('dream', rnd(act.say)); }, 120);
     vib(8);
   }
   function playDuo(actionId) {
@@ -338,25 +319,17 @@
       setTimeout(() => h.classList.remove('cp-duo-' + act.anim), 1700);
     });
     if (act.exprDream) setExpr('dream', act.exprDream, 3200);
-    if (act.exprUser) setExpr('user', act.exprUser, 3200);
     if (act.fx) spawnFx(act.fx, 'center', 6);
     vib(10);
   }
   function triggerAction(actionId, target) {
     if (DUO_MAP[actionId]) { playDuo(actionId); return; }
-    if (SOLO_MAP[actionId]) {
-      if (target === 'both') { playSolo(actionId, 'dream'); playSolo(actionId, 'user'); }
-      else playSolo(actionId, target === 'user' ? 'user' : 'dream');
-      return;
-    }
-    if (EXPR_MAP[actionId]) {
-      if (target === 'both') { setExpr('dream', actionId); setExpr('user', actionId); }
-      else setExpr(target === 'user' ? 'user' : 'dream', actionId);
-    }
+    if (SOLO_MAP[actionId]) { playSolo(actionId); return; }
+    if (EXPR_MAP[actionId]) setExpr('dream', actionId);
   }
   function triggerManual(actionId) {
     if (DUO_MAP[actionId]) { playDuo(actionId); return; }
-    triggerAction(actionId, state.actTarget === 'user' ? 'user' : 'dream');
+    triggerAction(actionId, 'dream');
   }
 
   // ---- 主 DOM ----
@@ -368,7 +341,6 @@
     root.innerHTML = '<div class="cp-bubble" id="cp-bubble"></div>'
       + '<button class="cp-stage" id="cp-stage" type="button" aria-label="梦角形象，点击打开衣帽与动作" title="点我换装 / 做动作">'
       + '<span class="cp-figs">'
-      + '<span class="cp-figure cp-fig-user" id="cp-fig-user"><span class="cp-art" id="cp-art-user"></span><span class="cp-mood" id="cp-mood-user"></span><span class="cp-name">我</span></span>'
       + '<span class="cp-figure cp-fig-dream" id="cp-fig-dream"><span class="cp-art" id="cp-art-dream"></span><span class="cp-mood" id="cp-mood-dream"></span><span class="cp-name" id="cp-name-dream">沈翊</span></span>'
       + '</span>'
       + '<span class="cp-fx-layer" id="cp-fx-layer"></span>'
@@ -541,9 +513,8 @@
     const wc = state.wardrobeChar;
     const clos = CLOSETS[wc];
     const cur = data.looks[wc];
-    const isDream = DREAM_IDS.indexOf(wc) >= 0;
     const isActive = wc === data.activeChar;
-    const tabs = ALL_IDS.map((id) => '<button type="button" class="cp-wtab' + (wc === id ? ' active' : '') + '" data-wchar="' + id + '">' + CHAR_INFO[id].name + '</button>').join('');
+    const tabs = DREAM_IDS.map((id) => '<button type="button" class="cp-wtab' + (wc === id ? ' active' : '') + '" data-wchar="' + id + '">' + CHAR_INFO[id].name + '</button>').join('');
     const looks = Object.keys(clos.looks).map((id) => {
       const it = clos.looks[id];
       return '<button type="button" class="cp-chip cp-look-chip' + (cur === id ? ' active' : '') + '" data-look="' + id + '">'
@@ -552,7 +523,7 @@
     pane.innerHTML = '<div class="cp-wtabs">' + tabs + '</div>'
       + '<div class="cp-wd-preview"><div class="cp-wd-art" id="cp-wd-art">' + avatarImg(wc) + '</div>'
       + '<div class="cp-wd-meta"><b>' + CHAR_INFO[wc].name + '</b><p>' + esc(clos.title) + ' · 独立存档，不与其他角色共用</p>'
-      + (isDream ? '<button class="cp-btn-soft" type="button" id="cp-wd-set" ' + (isActive ? 'disabled' : '') + '>' + (isActive ? '正在聊天页展示' : '设为当前展示') + '</button>' : '<p class="cp-wd-tip">「我」的形象固定与梦角同台展示</p>')
+      + '<button class="cp-btn-soft" type="button" id="cp-wd-set" ' + (isActive ? 'disabled' : '') + '>' + (isActive ? '正在聊天页展示' : '设为当前展示') + '</button>'
       + '</div></div>'
       + '<div class="cp-row"><div class="cp-row-label">服饰与配饰造型</div><div class="cp-chips">' + looks + '</div></div>'
       + '<p class="cp-hint" id="cp-look-desc">' + esc(clos.looks[cur].desc) + '</p>'
@@ -569,15 +540,11 @@
     const duoChips = DUO_ACTIONS.map((e) => '<button type="button" class="cp-chip cp-chip-duo" data-act="' + e.id + '">' + e.name + '</button>').join('');
     pane.innerHTML = '<div class="cp-act-stage" id="cp-act-stage">'
       + '<div class="cp-figs">'
-      + '<div class="cp-figure cp-fig-user" id="cp-act-user"><span class="cp-art" id="cp-act-art-user"></span><span class="cp-mood" id="cp-act-mood-user"></span><span class="cp-name">我</span></div>'
       + '<div class="cp-figure cp-fig-dream" id="cp-act-dream"><span class="cp-art" id="cp-act-art-dream"></span><span class="cp-mood" id="cp-act-mood-dream"></span><span class="cp-name" id="cp-act-name-dream">' + dreamName + '</span></div>'
       + '</div><div class="cp-fx-layer" id="cp-act-fx"></div></div>'
-      + '<div class="cp-act-target"><span>动作对象</span>'
-      + '<button type="button" class="cp-tchip' + (state.actTarget === 'dream' ? ' active' : '') + '" data-atarget="dream">' + dreamName + '</button>'
-      + '<button type="button" class="cp-tchip' + (state.actTarget === 'user' ? ' active' : '') + '" data-atarget="user">我</button></div>'
-      + '<div class="cp-row"><div class="cp-row-label">表情</div><div class="cp-chips">' + exprChips + '</div></div>'
-      + '<div class="cp-row"><div class="cp-row-label">单人动作（作用于上方所选对象）</div><div class="cp-chips">' + soloChips + '</div></div>'
-      + '<div class="cp-row"><div class="cp-row-label">互动动作（梦角与我一起）</div><div class="cp-chips">' + duoChips + '</div></div>'
+      + '<div class="cp-row"><div class="cp-row-label">表情（' + dreamName + '）</div><div class="cp-chips">' + exprChips + '</div></div>'
+      + '<div class="cp-row"><div class="cp-row-label">单人动作（' + dreamName + '）</div><div class="cp-chips">' + soloChips + '</div></div>'
+      + '<div class="cp-row"><div class="cp-row-label">互动动作（' + dreamName + ' 的贴贴、比心等）</div><div class="cp-chips">' + duoChips + '</div></div>'
       + '<p class="cp-hint">点选项立即触发；聊天时还会按「关键词」和「概率」自动触发。</p>';
     renderPet();
   }
@@ -664,11 +631,7 @@
       return;
     }
     const at = t.closest('[data-atarget]');
-    if (at) {
-      state.actTarget = at.dataset.atarget === 'user' ? 'user' : 'dream';
-      renderActions();
-      return;
-    }
+    if (at) return;
     const act = t.closest('[data-act]');
     if (act) {
       triggerManual(act.dataset.act);
@@ -874,7 +837,7 @@
 
   document.addEventListener('contact-switched', () => {
     data = loadData();
-    state.expr = { dream: 'neutral', user: 'neutral' };
+    state.expr = { dream: 'neutral' };
     stopTimers();
     state.dragMoved = false;
     if (root) {

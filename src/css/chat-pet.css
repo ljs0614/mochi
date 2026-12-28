@@ -8,9 +8,9 @@
   right: 6px;
   bottom: calc(84px + env(safe-area-inset-bottom, 0px));
   z-index: 40;
-  width: 184px;
+  width: 140px;
   display: flex; flex-direction: column; align-items: center;
-  user-select: none; -webkit-user-select: none;
+  -webkit-user-select: none; user-select: none;
   touch-action: none;
   font-family: inherit;
 }
@@ -18,7 +18,7 @@
 
 /* 对话气泡（在形象左侧；拖到左半边时自动翻到右侧） */
 .cp-bubble {
-  position: absolute; right: 188px; bottom: 54px;
+  position: absolute; right: 144px; bottom: 54px;
   width: max-content; max-width: 146px;
   padding: 7px 10px; border-radius: 16px 16px 4px 16px;
   background: rgba(255,253,251,.97); border: 1px solid #fff;
@@ -28,14 +28,14 @@
   transition: opacity .22s, transform .22s;
   pointer-events: none;
 }
-.chat-pet.cp-on-left .cp-bubble { right: auto; left: 188px; border-radius: 16px 16px 16px 4px; }
+.chat-pet.cp-on-left .cp-bubble { right: auto; left: 144px; border-radius: 16px 16px 16px 4px; }
 .cp-bubble.show { opacity: 1; transform: translateY(0); }
 
 /* 形象舞台 */
 .cp-stage {
   position: relative; display: flex; flex-direction: column;
   align-items: center; justify-content: flex-end;
-  width: 184px; height: 132px;
+  width: 140px; height: 132px;
   padding: 0; border: 0; background: transparent; cursor: pointer;
   -webkit-tap-highlight-color: transparent; font-family: inherit;
 }
@@ -54,7 +54,7 @@
   display: block; width: 100%; height: 100%; object-fit: contain;
   filter: drop-shadow(0 6px 9px rgba(95,68,84,.18));
   animation: cpBob 2.8s ease-in-out infinite;
-  pointer-events: none; user-select: none;
+  pointer-events: none; -webkit-user-select: none; user-select: none;
   transition: filter .25s;
 }
 .cp-fig-dream .cp-img { animation-delay: .9s; }
@@ -124,31 +124,23 @@
 .cp-do-stretch { animation: cpStretch .9s ease 1; }
 @keyframes cpStretch { 0%,100% { transform: translateY(0) scaleY(1); } 45% { transform: translateY(-5px) scaleY(1.05); } }
 
-/* ---- 双人互动动画（类挂在 #chat-pet 与动作预览舞台） ---- */
+/* ---- 互动动作动画（类挂在 #chat-pet 与动作预览舞台） ---- */
 .cp-duo-hug .cp-fig-dream { animation: cpHugDream 1.3s ease; }
-.cp-duo-hug .cp-fig-user { animation: cpHugUser 1.3s ease; }
-@keyframes cpHugDream { 0%,100% { transform: translateX(0) rotate(0); } 36%,66% { transform: translateX(-11px) rotate(-5deg); } }
-@keyframes cpHugUser { 0%,100% { transform: translateX(0) rotate(0); } 36%,66% { transform: translateX(11px) rotate(5deg); } }
+@keyframes cpHugDream { 0%,100% { transform: translateX(0) rotate(0); } 36%,66% { transform: translateX(-6px) rotate(-5deg) scale(1.03); } }
 
 .cp-duo-highfive .cp-fig-dream { animation: cpHighDream 1.2s ease; }
-.cp-duo-highfive .cp-fig-user { animation: cpHighUser 1.2s ease; }
-@keyframes cpHighDream { 0%,100% { transform: translate(0,0) rotate(0); } 40% { transform: translate(-8px,-11px) rotate(-5deg); } 70% { transform: translate(-8px,0) rotate(0); } }
-@keyframes cpHighUser { 0%,100% { transform: translate(0,0) rotate(0); } 40% { transform: translate(8px,-11px) rotate(5deg); } 70% { transform: translate(8px,0) rotate(0); } }
+@keyframes cpHighDream { 0%,100% { transform: translateY(0) rotate(0); } 40% { transform: translateY(-11px) rotate(-5deg); } 70% { transform: translateY(0) rotate(0); } }
 
-.cp-duo-heartduo .cp-fig-dream, .cp-duo-heartduo .cp-fig-user { animation: cpHeartDuo 1.1s ease 1; }
+.cp-duo-heartduo .cp-fig-dream { animation: cpHeartDuo 1.1s ease 1; }
 @keyframes cpHeartDuo { 0%,100% { transform: scale(1) rotate(0); } 35% { transform: scale(1.07) rotate(-3deg); } 65% { transform: scale(1.07) rotate(3deg); } }
 
 .cp-duo-headpat .cp-fig-dream { animation: cpPatDream 1.3s ease; }
-.cp-duo-headpat .cp-fig-user { animation: cpPatUser 1.3s ease; }
-@keyframes cpPatDream { 0%,100% { transform: translateX(0) rotate(0); } 35%,70% { transform: translateX(-14px) rotate(-7deg); } }
-@keyframes cpPatUser { 0%,100% { transform: translateY(0) rotate(0); } 40%,70% { transform: translateY(3px) rotate(-3deg); } }
+@keyframes cpPatDream { 0%,100% { transform: translateY(0) rotate(0); } 35%,70% { transform: translateY(4px) rotate(-6deg); } }
 
 .cp-duo-hold .cp-fig-dream { animation: cpHoldDream 1.5s ease; }
-.cp-duo-hold .cp-fig-user { animation: cpHoldUser 1.5s ease; }
-@keyframes cpHoldDream { 0%,100% { transform: translateX(0) rotate(0); } 30%,70% { transform: translateX(-6px) rotate(3deg); } }
-@keyframes cpHoldUser { 0%,100% { transform: translateX(0) rotate(0); } 30%,70% { transform: translateX(6px) rotate(-3deg); } }
+@keyframes cpHoldDream { 0%,100% { transform: translateX(0) rotate(0); } 30%,70% { transform: translateX(-5px) rotate(3deg); } }
 
-.cp-duo-cheer .cp-fig-dream, .cp-duo-cheer .cp-fig-user { animation: cpCheer 1.1s ease 2; }
+.cp-duo-cheer .cp-fig-dream { animation: cpCheer 1.1s ease 2; }
 @keyframes cpCheer { 0%,100% { transform: translateY(0); } 40% { transform: translateY(-13px) rotate(3deg); } 70% { transform: translateY(0); } }
 
 /* ---- 底部面板（衣帽柜 / 动作 / 关键词 / 概率） ---- */
@@ -219,7 +211,6 @@
 .cp-wd-meta { min-width: 0; }
 .cp-wd-meta b { display: block; font-size: 14px; color: #51434f; margin-bottom: 3px; }
 .cp-wd-meta p { margin: 0; font-size: 10px; color: #958692; line-height: 1.55; }
-.cp-wd-tip { margin-top: 6px !important; color: #b39ba7 !important; font-size: 9.5px !important; }
 .cp-btn-soft {
   margin-top: 7px; min-height: 32px; padding: 0 12px; border: 0; border-radius: 10px;
   background: #eee8f5; color: #715d80; font-size: 11px; font-family: inherit; cursor: pointer;
